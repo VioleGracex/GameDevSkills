@@ -85,17 +85,41 @@ moved = [n for n, m in live.items() if max(abs((m - arm.data.bones[n].matrix_loc
 own = [a for a in bpy.data.actions if skeletal(a)]
 clips = {}
 for a in own: clips[a.name] = (a, J["model"])
-lost = []
+lost, posed = [], []
+# a clip file without a body has a posed frame as its rest pose: its keys are only right on its own skeleton, so its real pose is copied over
+def rel(bones, b): return bones[b].matrix_local if not bones[b].parent else bones[b].parent.matrix_local.inverted() @ bones[b].matrix_local
+def other_rest(ca):
+    A, B = arm.data.bones, ca.data.bones; w = arm.matrix_world.to_quaternion().inverted() @ ca.matrix_world.to_quaternion(); worst = 0
+    for n in set(A.keys()) & set(B.keys()):
+        q = rel(A, n).to_quaternion(); k = rel(B, n).to_quaternion(); k = k if B[n].parent else w @ k
+        if bool(A[n].parent) == bool(B[n].parent): t = math.degrees(q.rotation_difference(k).angle); worst = max(worst, min(t, 360 - t))
+    return worst
+def sample(ca, a):
+    cd = ca.animation_data_create(); cd.action = a; ss = [x for x in getattr(a, "slots", []) if x.target_id_type in ("OBJECT", "UNSPECIFIED")]
+    if ss and not cd.action_slot: cd.action_slot = ss[0]
+    order = sorted(arm.pose.bones, key=lambda p: len(p.parent_recursive)); M = {}
+    for f in range(int(a.frame_range[0]), int(round(a.frame_range[1])) + 1):
+        sc.frame_set(f); C = arm.matrix_world.inverted() @ ca.matrix_world; M[f] = m = {}
+        for p in order:
+            c = ca.pose.bones.get(p.name)
+            if c: l, r, _ = (C @ c.matrix).decompose(); m[p.name] = Matrix.LocRotScale(l, r, c.matrix.to_scale())
+            else: m[p.name] = m[p.parent.name] @ rel(arm.data.bones, p.name) if p.parent else p.bone.matrix_local.copy()
+    return a.name, order, M
 for path in J.get("clips", []):
     objs, acts = imp(path); acts = [a for a in acts if skeletal(a)]; stem = os.path.splitext(os.path.basename(path))[0]
     if not acts: lost.append(os.path.basename(path) + ": no clip in it for this skeleton")
+    ca = max((o for o in objs if o.type == "ARMATURE"), key=lambda o: len(set(o.data.bones.keys()) & set(arm.data.bones.keys())), default=None); turn = other_rest(ca) if ca and acts else 0
     for a in acts:
-        a.name = stem if len(acts) == 1 else stem + " " + a.name; clips[a.name] = (a, path)
+        a.name = stem if len(acts) == 1 else stem + " " + a.name
+        if turn > .5: posed.append((sample(ca, a), path)); a.name += " (file)"
+        else: clips[a.name] = (a, path)
+        print("PREP-REST %s: rest pose differs by %.1f degrees%s" % (stem, turn, ", its real pose is copied" if turn > .5 else ""), flush=True)
     for o in objs: bpy.data.objects.remove(o, do_unlink=True)
 want = [w.lower() for w in J.get("actions", [])]
 if want:
     clips = {n: v for n, v in clips.items() if n.lower() in want}
-    if not clips: die("none of these clips is in the file: " + ", ".join(J["actions"]))
+    posed = [x for x in posed if x[0][0].lower() in want]
+    if not clips and not posed: die("none of these clips is in the file: " + ", ".join(J["actions"]))
 # constraints, control rigs and unkeyed poses live only in this file: bake what is on screen into an action
 driven = any(p.constraints for p in arm.pose.bones)
 def clear():
@@ -125,7 +149,8 @@ if driven and clips:
     for n, (a, p) in list(clips.items()):
         slot(a); baked.append((bake(n, int(a.frame_range[0]), int(round(a.frame_range[1]))), p)); a.name = n + " (rig)"
     notes.append("this rig has constraints: every clip was baked to plain bone keys for the check")
-elif not shown and moved and not want: baked.append((bake("current pose", frame, frame), J["model"])); notes.append("the pose on screen is checked as 'current pose'")
+elif not shown and moved and not want and not posed: baked.append((bake("current pose", frame, frame), J["model"])); notes.append("the pose on screen is checked as 'current pose'")
+if posed: baked += posed; notes.append("%d clip files have another rest pose than the model (no body in the file): their real poses were copied onto it" % len(posed))
 if baked:
     for p in arm.pose.bones:
         for c in list(p.constraints): p.constraints.remove(c)

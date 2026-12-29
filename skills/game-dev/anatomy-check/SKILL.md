@@ -51,6 +51,9 @@ The whole result is only as good as its worst line. Exit code 0 = all clear, 1 =
 ## Known limits
 - A head turned far to the side can be read as a sideways tilt, and a bird's toes as fingers (use `--body other`). Look at the picture before fixing.
 - First-person arms often rest with bent wrists, so their twist is only LOOK.
+- A clip file without a body in it has a posed frame as its rest pose. The run copies its real poses onto the model and says so. Reports made with 1.0.0 on such files are wrong: run them again.
+- Animals and machines (`--body other`): joints that come apart, change size or snap are judged. How far each joint may bend is not, so "Clips inside joint limits" never says PASS: judge the pictures.
+- A game keeps the limits it was approved with (`Docs/anatomy/gate.json`), also from an archive drive.
 - Rigs with control bones are copied to plain keys first. The run stops if the copy is not exact.
 - Not in the run: limb volume, bones over the skin, speed and timing of hand clips, balance and aim. They keep their own tools (`human-anatomy`, `fp-hand-posing`).
 

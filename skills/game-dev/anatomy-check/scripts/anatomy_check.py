@@ -18,7 +18,7 @@ Writes <out>/report.html and <out>/summary.json. Exit 0 = every check ran and fo
 A check that crashed, timed out or had nothing to read is NOT CHECKED, never a pass. All limits come from the tools' own files."""
 import argparse, glob, html, io, json, os, re, shutil, subprocess, sys, time, contextlib
 from concurrent.futures import ThreadPoolExecutor
-HERE = os.path.dirname(os.path.abspath(__file__)); SK = os.path.dirname(os.path.dirname(HERE)); GAMES = os.path.dirname(os.path.dirname(SK)); VERSION = "1.0.0"
+HERE = os.path.dirname(os.path.abspath(__file__)); SK = os.path.dirname(os.path.dirname(HERE)); GAMES = os.path.dirname(os.path.dirname(SK)); VERSION = "1.0.1"
 ALIAS = {"rom": "range", "joints": "clips", "limits": "clips", "ring": "rings", "squash": "rings", "colour": "color", "sheets": "color", "zfight": "flicker", "z-fighting": "flicker", "grip": "hands", "hand": "hands", "studio": "hands",
          "clipping": "clips,color,flicker,hands", "motion": "clips,twist,rings,color", "body": "range,rings,color,flicker", "all": "range,clips,twist,rings,color,flicker,hands"}
 def parts(t):
@@ -55,6 +55,10 @@ class Run:
             if bad: print("NOT CHECKED: %s: %s" % (f, bad)); sys.exit(2)      # said at once, not after a wait in the queue
         rel = os.path.relpath(s.model, GAMES).replace("\\", "/").split("/") if s.model[:2].lower() == GAMES[:2].lower() else [".."]
         s.root = os.path.join(GAMES, *(rel[:2] if rel[0] == "_side" else rel[:1])) if rel[0] != ".." and len(rel) > 1 else None
+        up = os.path.dirname(s.model)
+        while not s.root and os.path.dirname(up) != up:          # a game in an archive or on another drive keeps its own limits too
+            if os.path.isfile(os.path.join(up, "Docs", "anatomy", "gate.json")): s.root = up
+            up = os.path.dirname(up)
         s.game = a.game or (os.path.basename(s.root) if s.root else "AnatomyCheck")
         s.out = os.path.abspath(a.out or os.path.join(s.root or os.path.dirname(s.model), "_work", "anatomy_check", s.name)); s.b = find_blender(); s.res = {}; s.faults = []; s.t0 = time.time()
         g = os.path.join(s.root or "", "Docs", "anatomy", "gate.json"); s.rom = "v2"; body = "human"
@@ -103,6 +107,7 @@ def joint(r, mode):
         F.append(dict(clip=clip_of(r, g[1]), frame=int(g[2]), text=g[3]) if g else dict(text=t))
     if F and all("cannot find these joints" in f["text"] or "missing joints" in f["text"] for f in F): return r.put(k, "NOT CHECKED", F[0]["text"][:220])
     note = "; ".join(r.info["lost"]) if mode == "clips" else ""
+    if mode == "clips" and not note and r.a.body == "other": return r.put(k, "FAIL" if F else "LOOK", "an animal or machine: joints that come apart, change size or snap were judged. How far each joint may bend was not: judge that in the pictures", [], F)
     r.put(k, "FAIL" if F else "NOT CHECKED" if note else "PASS", note or ("limits %s" % r.rom if not F else ""), [os.path.join(d, p) if not os.path.isabs(p) else p for p in j.get("sheets", [])] or sorted(glob.glob(d + "/*.jpg")), F)
 def twist(r):
     d = r.sub("twist"); C = r.info["clips"]

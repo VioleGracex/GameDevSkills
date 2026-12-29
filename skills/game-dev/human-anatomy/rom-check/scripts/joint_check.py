@@ -20,6 +20,7 @@ def opt(name, default=None):
         i = A.index(name); v = A[i + 1]; del A[i:i + 2]; return v
     return default
 BODY, JOINTS = opt("--body", "human"), opt("--joints")
+ANIMAL = BODY not in ("human", "arms")  # human bend limits say nothing about a paw or a hoof (they crashed the check on a bear, 30 Dec)
 MODE, RIGFILE, OUT = A[0], A[1], A[2]
 os.makedirs(OUT, exist_ok=True)
 fails, info, sheets = [], [], []
@@ -503,7 +504,7 @@ def check_clips(files):
     U = Vector((0, 0, 1))
     for (role, s), names in base.r.items():
         n = names[-1] if role == "spine" else names[0]; b = arm.data.bones[n]; rest = R(arm, b.matrix_local)
-        if role not in SWING or not b.parent: continue
+        if ANIMAL or role not in SWING or not b.parent: continue
         ref = b.parent
         if role == "head":  # cervical = neck + head together, against the bone below the neck
             nk = base.b("neck"); ref = arm.data.bones[nk].parent if nk and arm.data.bones[nk].parent else b.parent
@@ -540,7 +541,7 @@ def check_clips(files):
         if up and base.b(up, s):
             ub = arm.data.bones[base.b(up, s)]; ax, _ = base.flex_axis(role, s)
             U3 = R(arm, ub.matrix_local).inverted(); hinge[n] = (ub.name, U3 @ ax, U3 @ base.dir(up, s))
-    pairs = joint_pairs(base); d0 = {p: (base.rest[p[0]] - base.rest[p[1]]).length for p in pairs}
+    pairs = joint_pairs(base) if not ANIMAL else [(b.parent.name, b.name) for b in arm.data.bones if b.parent and b.parent.parent and not re.search(r"(^|_)ik(_|$)|prop|weapon", b.name, re.I)]; d0 = {p: (base.rest[p[0]] - base.rest[p[1]]).length for p in pairs}
     # shoulder rhythm: an arm raised high must lift the collarbone with it (see girdle_share)
     rhythm = []
     if BODY == "human":
@@ -550,6 +551,8 @@ def check_clips(files):
             ch = arm.data.bones[cl].parent.name; Rc0 = R(arm, arm.data.bones[ch].matrix_local).inverted()
             dn = Rc0 @ Vector((0, 0, -1)); c0 = Rc0 @ (base.rest[ua] - base.rest[cl]).normalized()
             rhythm.append((sd, cl, ua, lo, ch, dn, math.degrees(math.asin(max(-1, min(1, c0.dot(-dn)))))))
+    turn_max = json.load(open(os.path.join(ROOT, "_shared", "JointROM", "joint_rom.json"), encoding="utf-8"))["couplings"]["joint_speed"]["params"]["fast_dps"]
+    if ANIMAL: info.append("animal or machine: joint distances, bone size and snaps were judged; how far each joint may bend was not")
     seen = 0
     for path in files:
         old = set(bpy.data.actions); objs = load(path); a2, _ = skinned(objs); tag = os.path.basename(path)
@@ -568,6 +571,7 @@ def check_clips(files):
             if cs and abs(cs / base_span - 1) > 0.15:
                 fail("%s: its skeleton has other body proportions: shoulder-to-hip span %.2f, this character %.2f (%s). Put the character on the clip set's skeleton, or use clips made for this build"
                      % (tag, cs, base_span, "clip skeleton is narrower at the shoulders or wider at the hips" if cs < base_span else "clip skeleton is broader at the shoulders or narrower at the hips"))
+        d_bones = [x.name for x in a2.data.bones if x.parent and x.name in base.rest and not re.search(r"(^|_)ik(_|$)|prop|weapon", x.name, re.I)]
         for act in own:
             # shape-key (KE) or mesh actions in the same file are not skeleton clips: skip them, never crash on them
             if getattr(act, "slots", None) and len(act.slots) and getattr(act.slots[0], "target_id_type", "OBJECT") != "OBJECT": continue
@@ -592,6 +596,16 @@ def check_clips(files):
                 for p in d:  # unit: the clip file may be in other units than the rig
                     off = abs(d[p] / unit - d0[p]); mm = base.height / 1700.0 if BODY == "human" else base.size / 700.0
                     if off > max(DIST["joint_drift_mm"] * mm, d0[p] * 0.03): note(("gap",) + p, off / d0[p], f, "%s and %s are %.0f%% off their distance (dislocated)" % (p[0], p[1], 100 * off / d0[p]))
+                if ANIMAL:
+                    fps = bpy.context.scene.render.fps / max(1e-6, bpy.context.scene.render.fps_base)
+                    for n in d_bones:
+                        q = P[n]; sc, ps = q.matrix.to_scale(), q.parent.matrix.to_scale()
+                        if max(abs(sc[i] / max(1e-6, ps[i]) - 1) for i in range(3)) > DIST["bone_scale_tol"] + 0.01: note(("scale", n), 1, f, "%s changes size" % n)
+                        ql = (q.parent.matrix.to_3x3().normalized().inverted() @ q.matrix.to_3x3().normalized()).to_quaternion()
+                        if n in prev:
+                            t = math.degrees(prev[n].rotation_difference(ql).angle); t = min(t, 360 - t) * fps
+                            if t > turn_max: note(("jump", n), t, f, "%s snaps round: %.0f degrees a second, limit %d" % (n, t, turn_max))
+                        prev[n] = ql
                 st, pend = {}, []
                 for n, (role, s, ld) in limb.items():
                     q = P[n]; sc = q.matrix.to_scale(); ps = q.parent.matrix.to_scale() if q.parent else sc
@@ -621,21 +635,21 @@ def check_clips(files):
                     for rule, text, ra in cf: note(("coup", rule, sd), ra, f, "%s side: %s" % ({"l": "left", "r": "right"}.get(sd, "centre"), text))
                 for (s2, jn, axn, key, e, text) in pend:
                     if s2 not in st: note(key, e, f, text)
-                for n, cap in segs:  # one bone may not take a whole chain's bend
+                for n, cap in () if ANIMAL else segs:  # one bone may not take a whole chain's bend
                     if n in P and P[n].parent:
                         ang = math.degrees((seg0[n].inverted() @ (P[n].parent.matrix.to_3x3().inverted() @ P[n].matrix.to_3x3())).to_quaternion().angle)
                         ang = min(ang, 360 - ang)
                         if ang > cap + 1: note(("seg", n), ang / cap, f, "%s alone bends %.0f degrees, limit %d: spread the bend over the chain" % (n, ang, cap))
                 fps = bpy.context.scene.render.fps / max(1e-6, bpy.context.scene.render.fps_base)
                 vmax = SPD["fast_dps"] if any(w in act.name.lower() or w in tag.lower() for w in SPD["fast_words"]) else SPD["max_dps"]
-                for n in spd_bones:
+                for n in () if ANIMAL else spd_bones:
                     if n not in P or not P[n].parent: continue
                     Ql = (P[n].parent.matrix.to_3x3().inverted() @ P[n].matrix.to_3x3()).to_quaternion()
                     if n in qprev:
                         dps = math.degrees(qprev[n].rotation_difference(Ql).angle); dps = min(dps, 360 - dps) * fps
                         if dps > vmax: note(("speed", n), dps / vmax, f, "%s turns %.0f degrees/s, limit %d (a pop or a too-fast key)" % (n, dps, vmax))
                     qprev[n] = Ql
-                if unit:
+                if unit and not ANIMAL:
                     # floor = world z 0; each joint compared with its own rest height on the approved rig (a clip's
                     # bind is posed, so its rest feet are not the floor). Feet above the floor in a grounded clip = floating.
                     g_ = GND * base.height / 1.75; low = None
