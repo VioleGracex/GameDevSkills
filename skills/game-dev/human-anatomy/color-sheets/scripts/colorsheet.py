@@ -124,6 +124,10 @@ def classify(arm):
             p = b.parent
             while p and not res[p.name][1]: p = p.parent
             if p and res[p.name][1] not in ("spine",): res[b.name][1] = res[p.name][1]
+    # control and helper bones move no skin: they must not pull a hand's centre or a limb's direction away
+    if any(b.use_deform for b in bones):
+        for b in bones:
+            if not b.use_deform and re.match(r"(ctrl|mch|ik|fk|wgt|pole|target|org)[-_. ]", b.name.lower()): res[b.name] = ["", "control"]
     # topology fallback for creatures / unnamed rigs: limb chains hanging off the spine
     for b in bones:
         if res[b.name][1]: continue
@@ -273,11 +277,12 @@ def inside_depth(bvh, p):
     """Depth (cm) of p inside the body, else 0. Inside = the first surface hit is a back face in at least 7 of 8 ray
     directions (robust for layered clothes and open armour, where a nearest-normal test fails). Depth = distance to the
     nearest surface, so a point far from every surface (gap between separate parts) never counts."""
-    back = 0
+    miss = 0
     for d in RAYS:
         loc, nrm, _, _ = bvh.ray_cast(p + d * 1e-4, d, 2.0)
-        if loc is not None and nrm.dot(d) > 0: back += 1
-    if back < 7: return 0
+        if loc is None or nrm.dot(d) <= 0:
+            miss += 1
+            if miss > 1: return 0          # 7 of 8 can no longer be reached
     hit = bvh.find_nearest(p)
     return hit[3] * 100 if hit and hit[3] is not None and hit[3] < LIM.get("max_depth_m", .15) else 0
 # neighbours a segment may touch on the SAME side (keys carry the side, so thigh_L vs thigh_R is checked)
@@ -291,6 +296,21 @@ def _neighbour(k, x):
     if x == k: return True
     if sx not in ADJ.get(sk, set()): return False
     return side == sidex or not side or not sidex
+SORTED = {}
+def sorted_tris(a, k, ev):
+    """triangles that part k of character a may not enter, and torso triangles near its root. Skin never changes part, so this is worked out once per clip run"""
+    size = tuple((o.name, len(pts), len(tris)) for o, pts, tris in ev)
+    if (a, k, size) in SORTED: return SORTED[(a, k, size)]
+    seg = _sd(k)[0]; T, Tr, off, kind = [], [], 0, {}
+    for o, opts, tris in ev:
+        vs = json.loads(o.get("acs_vseg") or "[]")
+        if len(vs) != len(opts): continue
+        for x, y, z in tris:
+            ks = (vs[x], vs[y], vs[z]); q = kind.get(ks)
+            if q is None: q = kind[ks] = 1 if all(not _neighbour(k, i) for i in ks) else 2 if seg in ROOT_OK and all(_sd(i)[0] == "spine" for i in ks) else 0
+            if q: (T if q == 1 else Tr).append((x + off, y + off, z + off))
+        off += len(opts)
+    SORTED[(a, k, size)] = T, Tr; return T, Tr
 def measure(f, phase):
     out = []; names = [c["name"] for c in cfg["characters"]]; hero = names[0]
     ev = {n: evaluated(MESHES[n]) for n in names}; segs = {}
@@ -308,20 +328,13 @@ def measure(f, phase):
                 if "other" in k: continue
                 deep = max(((inside_depth(bv, p), p) for p in pts), default=(0, None), key=lambda t: t[0])
                 if deep[0] > LIM["penetration_cm"]: out.append({"kind": "limb_in_body", "who": a, "part": k, "into": b, "value_cm": round(deep[0], 1), "limit_cm": LIM["penetration_cm"], "point": list(deep[1])})
+    PTS = {}
     # 2 every part inside the same character (arm in chest, crossed knees, hand in head, foot in shin...)
     for a in names:
         for k, pts in segs[a].items():
             seg = _sd(k)[0]
             if "other" in k: continue
-            P, T, Tr = [], [], []
-            for o, opts, tris in ev[a]:
-                vs = json.loads(o.get("acs_vseg") or "[]")
-                if len(vs) != len(opts): continue
-                off = len(P); P += opts
-                for tr in tris:
-                    ks = [vs[i] for i in tr]
-                    if all(not _neighbour(k, x) for x in ks): T.append((tr[0] + off, tr[1] + off, tr[2] + off))
-                    elif seg in ROOT_OK and all(_sd(x)[0] == "spine" for x in ks): Tr.append((tr[0] + off, tr[1] + off, tr[2] + off))
+            T, Tr = sorted_tris(a, k, ev[a]); P = [p for o, opts, _ in ev[a] if len(json.loads(o.get("acs_vseg") or "[]")) == len(opts) for p in opts] if a not in PTS else PTS[a]; PTS[a] = P
             for tris_, lim in ((T, LIM["penetration_cm"]), (Tr, ROOT_OK.get(seg, 0))):
                 if not tris_: continue
                 bv = BVHTree.FromPolygons(P, tris_, all_triangles=True)
@@ -345,7 +358,12 @@ def measure(f, phase):
         for k in hands:
             hp_ = segs[hero][k]
             if not hp_ or not ppts: continue
-            g = min(((a - b).length, a, b) for a in hp_[::2] for b in ppts[::2])
+            pb_ = bvh_of(pe); g = None
+            if pb_:       # to the item's surface, not to its corner points: a plain rod has corners only at its ends
+                for a in hp_[::2]:
+                    q = pb_.find_nearest(a)
+                    if q[0] is not None and (g is None or q[3] < g[0]): g = (q[3], a, q[0])
+            if g is None: continue
             if g[0] * 100 > LIM["contact_gap_cm"]: out.append({"kind": "prop_gap", "who": hero, "part": k, "into": hp["prop"], "value_cm": round(g[0] * 100, 1), "limit_cm": LIM["contact_gap_cm"], "point": list((g[1] + g[2]) / 2)})
     # 4 joint bends (from bone directions)
     for n in names:
@@ -392,7 +410,7 @@ def tile(ims, out, cols):
     sheet.pixels = px; sheet.filepath_raw = out; sheet.file_format = "JPEG"; sheet.save(); bpy.data.images.remove(sheet)
 
 # ---------------------------------------------------------------- main loop
-allf = []; sheets = []
+allf = []; sheets = []; SEEN = {}
 for ph in cfg["phases"]:
     rng = None
     acts = ph.get("actions") or {}   # no actions = a static pose: the file's own pose at its current frame
@@ -405,13 +423,20 @@ for ph in cfg["phases"]:
         ims = []; marks = []; cols = sum(2 if v in area.get("xray", []) else 1 for v in area["views"])
         for fi, f in enumerate(frames):
             sc.frame_set(f); bpy.context.view_layer.update()
-            fnd = measure(f, ph) if area.get("measure", True) else []
+            if area.get("measure", True) and (ph["name"], f) not in SEEN: SEEN[(ph["name"], f)] = measure(f, ph)   # one measurement per frame, shared by every area
+            fnd = SEEN[(ph["name"], f)] if area.get("measure", True) else []
             for x in fnd:
                 if x not in allf: allf.append(x)
             pts = [bone_point(s) for s in area["focus"]]; at = sum(pts, Vector()) / len(pts) + Vector(area.get("offset", (0, 0, 0)))
-            ci = 0
+            ci = 0; wide = area.get("scale", 1.0)
+            if area.get("fit"):       # frame the focus parts as they are in this frame (first-person arms: body height says nothing)
+                fw_, le_, up_ = frame_basis(heroarm()); near = []
+                for s_ in area["focus"]:
+                    who_, b_ = s_.split(":", 1); seg_, _, sd_ = b_.lstrip("@").partition("_")
+                    near += [ARMS[who_].matrix_world @ ARMS[who_].pose.bones[n_].head for n_, (q_, g_) in RIG[who_].items() if g_ == seg_ and q_ == sd_]
+                if near: at = Vector([(min(p_[i_] for p_ in near) + max(p_[i_] for p_ in near)) / 2 for i_ in range(3)]); wide = 2.6 * max((p_ - at).length for p_ in near)
             for v in area["views"]:
-                place(v, at, area.get("scale", 1.0))
+                place(v, at, wide)
                 for xr in ([False, True] if v in area.get("xray", []) else [False]):
                     bpy.context.view_layer.update(); sh.show_xray = xr
                     r.stamp_note_text = "%s | %s f%03d (%.2f s) | %s%s" % (ph["name"], (list(acts.values()) or ["pose"])[0], f, f / FPS, v, " xray" if xr else "")

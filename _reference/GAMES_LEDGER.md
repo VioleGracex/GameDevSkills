@@ -1,4 +1,4 @@
-# Games ledger (2026-12-28 21:57)
+# Games ledger (2026-12-30 01:27)
 
 Every game we made. Built by `python _tools/games_ledger.py scan`; search reuse with `find "<words>"`.
 Accepted games are the style and technique references; their code is mirrored in `_library/Reuse/<Game>/`.
@@ -23,10 +23,13 @@ Accepted games are the style and technique references; their code is mirrored in
 | WyrmDerby | accepted | TOSHIBA EXT | downhill ski race on a dragon's back | 3rd | toon cel-shaded | humanoid: dragon-kin skier (Quaternius) | 86.7 | 5 | 13 | 147 |
 | BlossomVolley | in progress | Elements |  |  |  | :  | 43.9 | 1 | 13 | 74 |
 | ChalklineClimb | in progress | Elements | climb against a rising eraser, stack props | 3rd | papercraft | object: chalk stick, no hands | 137.1 | 3 | 14 | 190 |
+| CloudstepSpear | in progress | TOSHIBA EXT |  |  |  | :  | 35.6 | 0 | 16 | 227 |
+| Deadstep | in progress | TOSHIBA EXT |  |  |  | :  | 165.1 | 2 | 14 | 172 |
 | DeckOfDrownedStreets | in progress | D: | card voyage ferrying passengers by boat | 3rd | watercolour | vehicle: sampan boat | 189.3 | 7 | 12 | 225 |
 | FalseRelief | in progress | Elements |  |  |  | :  | 36.9 | 2 | 8 | 151 |
 | FangsInFourFour | in progress | Elements |  |  |  | :  | 56.7 | 2 | 10 | 252 |
 | FrameRush | in progress | Elements | isometric salvage escape from a burning gallery | isometric | 1941 museum | human: porter (Rocketbox) | 30.1 | 1 | 15 | 212 |
+| JanusAtMatchPoint | in progress | TOSHIBA EXT |  |  |  | :  | 117.2 | 0 | 14 | 185 |
 | Lanternwake | in progress | Elements | lantern survival, ferry shades to a gate | 1st | noir | human: lantern-bearer, FP | 155.2 | 6 | 16 | 656 |
 | LevelMinusFour | in progress | Elements |  |  |  | :  | 35.9 | 4 | 10 | 122 |
 | PatchTheColossus | in progress | Elements |  |  |  | :  | 71.5 | 1 | 14 | 220 |
@@ -45,9 +48,9 @@ Accepted games are the style and technique references; their code is mirrored in
 - **hud-ui**: `BSHUD` (BarrowSun), `BSLayout` (BarrowSun), `BSLevelBuilder` (BarrowSun), `CTHUD` (ChoirOfTeeth), `ECHUD` (ExorcistsCut), `FMHUD` (FatesMiddleManager), `FDKHUD` (FeatherDaedalusKept), `FAHUD` (FrostOnTheAllotment), `GHHUD` (GrannyHatchback), `LBHUD` (LongbowAtTheBreach)
 - **menu-settings**: `BSGameInstance` (BarrowSun), `CTSettings` (ChoirOfTeeth), `ECSettings` (ExorcistsCut), `FMGameInstance` (FatesMiddleManager), `FAGameInstance` (FrostOnTheAllotment), `GHGameInstance` (GrannyHatchback), `LBSettings` (LongbowAtTheBreach), `PPGameInstance` (PegasusParking), `PPPGameInstance` (PipsPineconePicnic), `SCGameInstance` (SedanCharge)
 - **camera**: `FDKCameraRig` (FeatherDaedalusKept), `PPPArmCam` (PipsPineconePicnic), `SASCameraRules` (SocksAndSuspects), `SASCameraTour` (SocksAndSuspects)
-- **movement**: `FDKMovementComponent` (FeatherDaedalusKept), `FDKWaterSkin` (FeatherDaedalusKept), `SASFerretGait` (SocksAndSuspects), `WDSkier` (WyrmDerby), `WDSkierMesh` (WyrmDerby), `SSKit` (SpliceSprawl)
+- **movement**: `FDKMovementComponent` (FeatherDaedalusKept), `FDKWaterSkin` (FeatherDaedalusKept), `SASFerretGait` (SocksAndSuspects), `WDSkier` (WyrmDerby), `WDSkierMesh` (WyrmDerby), `JMSkirt` (JanusAtMatchPoint), `SSKit` (SpliceSprawl)
 - **water**: `FDKWaterSkin` (FeatherDaedalusKept), `STFxShockwave` (SphinxTapsTwice), `TMDrown` (TideInHerMirror), `DDBoat` (DeckOfDrownedStreets), `SFLake` (SkimmingForTheSpring)
-- **vfx**: `CTFx` (ChoirOfTeeth), `FDKFireTrap` (FeatherDaedalusKept), `FDKMeltFX` (FeatherDaedalusKept), `SASDebris` (SocksAndSuspects), `SASCombatFX` (SocksAndSuspects), `STFxPuff` (SphinxTapsTwice), `STFxShockwave` (SphinxTapsTwice), `TMFx` (TideInHerMirror), `LWFX` (Lanternwake), `PTCFx` (PatchTheColossus)
+- **vfx**: `CTFx` (ChoirOfTeeth), `FDKFireTrap` (FeatherDaedalusKept), `FDKMeltFX` (FeatherDaedalusKept), `SASDebris` (SocksAndSuspects), `SASCombatFX` (SocksAndSuspects), `STFxPuff` (SphinxTapsTwice), `STFxShockwave` (SphinxTapsTwice), `TMFx` (TideInHerMirror), `CSPFx` (CloudstepSpear), `LWFX` (Lanternwake)
 - **audio**: `BSAudio` (BarrowSun), `BSCaptureAudio` (BarrowSun), `FMAudioCapture` (FatesMiddleManager), `FAAudioCapture` (FrostOnTheAllotment), `PPPAudioCapture` (PipsPineconePicnic), `SCAudioCapture` (SedanCharge), `SASFootstepAudio` (SocksAndSuspects), `SASCaptureAudio` (SocksAndSuspects), `WDAudioCapture` (WyrmDerby), `BVAudioCapture` (BlossomVolley)
 - **autoplay**: `BSRunDirector` (BarrowSun), `FDKBot` (FeatherDaedalusKept), `SASQARunner` (SocksAndSuspects), `SASEncounterDirector` (SocksAndSuspects), `TMAutoplay` (TideInHerMirror), `FRDirector` (FrameRush), `LWDirector` (Lanternwake), `PTCDirector` (PatchTheColossus), `RSCAutoplay` (RampartCharge)
 - **qa**: `BSCaptureAudio` (BarrowSun), `BSCaptureRules` (BarrowSun), `FMAudioCapture` (FatesMiddleManager), `FAAudioCapture` (FrostOnTheAllotment), `PPPAudioCapture` (PipsPineconePicnic), `SCAudioCapture` (SedanCharge), `SASCaptureAudio` (SocksAndSuspects), `SASCaptureRules` (SocksAndSuspects), `SASLayoutCheck` (SocksAndSuspects), `SASQARunner` (SocksAndSuspects)

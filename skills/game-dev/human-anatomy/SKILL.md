@@ -6,6 +6,8 @@ argument-hint: "[sheets|rings|rom] <model, clip or picture>"
 
 # Human anatomy: checks before you call it done
 
+**All checks in one run:** `anatomy-check` skill (`/anatomy-check <model> [clips]`): range of motion, clip limits, twist, rings, colour sheets, clipping, flicker and hand grip, one report. Use the single tools below only while fixing.
+
 Evidence and pictures for every line: `_reference/ANATOMY_MISTAKES.md` (89 rows of past faults, gallery in `_reference/anatomy_gallery/`). Open the matching section before starting the work, not after a rejection.
 Workflow for any clip: `_reference/ANIMATION_PLAYBOOK.md` (lock base → clip catalogue search → retarget → layer fix → hand-key last). Search `_tools/clip_catalog/clip_search.py "<action> <species>"` before choosing a clip source.
 

@@ -12,10 +12,11 @@ Skills that run a script in `_tools/` or `_shared/` still need those folders fro
 ## Update
 Run `python sync.py`, then commit and push.
 
-## game-dev (60)
+## game-dev (61)
 
 | Skill | What it does |
 |---|---|
+| [anatomy-check](skills/game-dev/anatomy-check/SKILL.md) | Ultimate anatomy check: every check in ONE run with one report and fix list: rings, colour sheets, clipping, range of motion, twist, clip limits, flicker, hand grip. Run on any finished or changed 3D character, clip or grip. Also a Blender panel. |
 | [human-anatomy](skills/game-dev/human-anatomy/SKILL.md) | Anatomy check for 3D bodies: verify a character, hand, pose, animation clip, outfit or concept image. Load before making or judging any, or saying "fixed". Tools: colour sheets, ring check (squashed limbs), range of motion. First-person hands: fp-hand-posing. |
 | [human-anatomy-2d](skills/game-dev/human-anatomy-2d/SKILL.md) | Anatomy check for 2D characters: sprites, sheets, GIFs, chibi, portraits, Spine, pixel art. Load before making or judging any. Draws a red-pen fix list. |
 | [fp-hand-posing](skills/game-dev/fp-hand-posing/SKILL.md) | Hands and grips (FP Hand Studio): pose first-person hands or any character holding an item, then check contact and clipping. |

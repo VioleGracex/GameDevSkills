@@ -51,6 +51,7 @@ Not only first-person hands: every grip of every character (hero, NPC, enemy) is
 - The camera can read what the item is and the part that matters.
 
 ## Check every held pose
+When the clip is done, `anatomy-check` runs the grip check together with every other anatomy check (`--only grip` for the grip alone). It looks at the first, middle and last frame of each clip; the steps below still cover the frames in between.
 Run all four, on each hand that holds something, on every key pose and several in-between frames.
 
 1. **Contact check:** `check_grip_contact` with `side`, `grip_type` (`pinch` = thumb and finger squeeze; `hold` = two or more contacts carry or squeeze it) and `target_prop_name`; add `extra_held` for extra parts of the same item. It measures skin contact and clipping only (limits in `grip_limits.py`). It knows nothing about mass or balance, so `passed` does not prove the item would stay put. Never call a pose passed while it fails, or with `check_environment=false`.

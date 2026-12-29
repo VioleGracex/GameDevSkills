@@ -5,7 +5,7 @@ twist bones: the elbow skin wrung into a spiral. JOINT_LIMITS.md already said lo
 
 Run (through the gate) on exported FBX clips or a .blend with actions:
   python _tools/heavy_lock.py --game <Game> -- <blender.exe> -b -P _tools/twist_check.py -- [--rest <rig>] <file.fbx|file.blend> [...]
-Prints one line per violation and exits 1 if any (TWIST-FAIL), 0 if clean (TWIST-OK), 2 if a clip cannot be judged.
+Prints one line per violation and exits 1 if any (TWIST-FAIL), 0 if clean (TWIST-OK), 2 if a clip cannot be judged or nothing was measured.
 
 --rest <skinned .fbx | rig .blend>: the character's bind pose. NEEDED for animation-only FBX clips (no mesh): Blender's
 FBX importer has no bind pose for them and builds the rest skeleton from the clip's first frame, so matrix_basis twist
@@ -93,6 +93,7 @@ def limit_for(name, has_twist_bones):
 
 bad = 0
 unknown = 0
+measured = 0
 for path in args:
     bpy.ops.wm.read_factory_settings(use_empty=True)
     ref = None
@@ -118,12 +119,16 @@ for path in args:
         has_tw = any("twist" in b.lower() and ("arm" in b.lower()) for b in names)
         lim = {b: limit_for(b, has_tw) for b in names}
         lim = {b: v for b, v in lim.items() if v is not None}
+        skin = {b: v for b, v in lim.items() if rig.data.bones[b].use_deform}      # control and helper bones move no skin
+        lim = skin or lim
         acts = [a for a in bpy.data.actions if not (REST and a in ref_acts)] or [None]
         for act in acts:
             if act is None:
                 continue
             rig.animation_data_create()
             rig.animation_data.action = act
+            if getattr(act, 'slots', None) and not rig.animation_data.action_slot:      # Blender 4.4+: without its slot an action plays nothing
+                rig.animation_data.action_slot = act.slots[0]
             f0, f1 = (int(x) for x in act.frame_range)
             prev = {}
             worst = {}
@@ -145,6 +150,7 @@ for path in args:
                         print(f"TWIST-FAIL {path} {act.name} f{f} {b} jump {t - prev[b]:.1f}deg > 30")
                         bad += 1
                     prev[b] = t
+            measured += len(worst)
             for b, (t, f) in worst.items():
                 L = lim[b]
                 status = "FAIL" if abs(t) > L else "ok"
@@ -154,5 +160,7 @@ for path in args:
                           + ("" if has_tw else " (rig has no arm twist bones: take the roll at the shoulder)"))
                     bad += 1
 
+if not bad and not unknown and not measured:      # an empty check is never a pass
+    print("TWIST-UNKNOWN nothing measured: no clip, or no arm bones with known names"); sys.exit(2)
 print("TWIST-FAIL total %d" % bad if bad else ("TWIST-UNKNOWN %d file(s)" % unknown if unknown else "TWIST-OK"))
 sys.exit(1 if bad else (2 if unknown else 0))

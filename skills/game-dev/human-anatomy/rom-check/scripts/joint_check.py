@@ -654,10 +654,10 @@ def check_clips(files):
                         hc = hc + (a2.matrix_world @ P[hd].tail - hc) * 0.5
                         for sd in "lr":
                             hn = base.b("hand", sd)
-                            if hn in P and (a2.matrix_world @ P[hn].head - hc).length < hr * SC["head_frac"]: note(("inhead", sd), 1, f, "the %s wrist is inside the head" % ("left" if sd == "l" else "right"))
+                            if hn and hn in P and (a2.matrix_world @ P[hn].head - hc).length < hr * SC["head_frac"]: note(("inhead", sd), 1, f, "the %s wrist is inside the head" % ("left" if sd == "l" else "right"))
                     for sd, od in (("l", "r"), ("r", "l")):
                         fo, ca, fo2 = base.b("foot", sd), base.b("calf", od), base.b("foot", od)
-                        if all(x in P for x in (fo, ca, fo2)):
+                        if all(x and x in P for x in (fo, ca, fo2)):
                             A_, B_ = a2.matrix_world @ P[ca].head, a2.matrix_world @ P[fo2].head; X_ = a2.matrix_world @ P[fo].head
                             t_ = max(0.0, min(1.0, (X_ - A_).dot(B_ - A_) / max(1e-9, (B_ - A_).length_squared)))
                             dd = (X_ - (A_ + (B_ - A_) * t_)).length / unit * 1.75 / base.height

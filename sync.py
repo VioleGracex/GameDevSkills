@@ -18,6 +18,8 @@ SECRET = re.compile(r"ghp_\w{20,}|github_pat_\w{20,}|(?<![\w-])sk-(?:ant-|proj-)
 MAIL = re.compile(r"\b(?:ouiki|khaild)[\w.+-]*@[\w-]+\.com", re.I)     # the owner's own addresses only
 TEXT = {".md", ".txt", ".py", ".js", ".mjs", ".ts", ".json", ".yml", ".yaml", ".sh", ".ps1", ".html", ".css", ".cs", ".cpp", ".h", ".toml", ".ini", ".bat"}
 
+EXTRA = [(Path("D:/UnrealProjects/_tools/zfight/zfight_check.py"), "game-dev/anatomy-check/scripts/tools/zfight_check.py")]
+
 def main():
     out = HERE/"skills"
     if out.exists(): shutil.rmtree(out)
@@ -30,6 +32,8 @@ def main():
         if not src: missing.append(n); continue
         shutil.copytree(src, out/FOLDER[g]/n, ignore=SKIP)
         rows.append((FOLDER[g], g, n, d.removeprefix("HIDE").strip()))
+    for a, b in EXTRA:                                  # shared tools a skill needs to work on another computer
+        d = out/b; d.parent.mkdir(parents=True, exist_ok=True); shutil.copy2(a, d)
     # Unity versions of skills that also exist for Unreal
     for s in sorted(N.iterdir()):
         if (s/"SKILL.md").exists() and not (out/"unity"/s.name).exists():
