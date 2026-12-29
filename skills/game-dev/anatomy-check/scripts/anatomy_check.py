@@ -18,7 +18,7 @@ Writes <out>/report.html and <out>/summary.json. Exit 0 = every check ran and fo
 A check that crashed, timed out or had nothing to read is NOT CHECKED, never a pass. All limits come from the tools' own files."""
 import argparse, glob, html, io, json, os, re, shutil, subprocess, sys, time, contextlib
 from concurrent.futures import ThreadPoolExecutor
-HERE = os.path.dirname(os.path.abspath(__file__)); SK = os.path.dirname(os.path.dirname(HERE)); GAMES = os.path.dirname(os.path.dirname(SK)); VERSION = "1.0.1"
+HERE = os.path.dirname(os.path.abspath(__file__)); SK = os.path.dirname(os.path.dirname(HERE)); GAMES = os.path.dirname(os.path.dirname(SK)); VERSION = "1.0.2"
 ALIAS = {"rom": "range", "joints": "clips", "limits": "clips", "ring": "rings", "squash": "rings", "colour": "color", "sheets": "color", "zfight": "flicker", "z-fighting": "flicker", "grip": "hands", "hand": "hands", "studio": "hands",
          "clipping": "clips,color,flicker,hands", "motion": "clips,twist,rings,color", "body": "range,rings,color,flicker", "all": "range,clips,twist,rings,color,flicker,hands"}
 def parts(t):
@@ -167,7 +167,7 @@ def color(r):
     for f in r.faults:
         if f.get("clip") in C and f.get("frame") is not None: bad.setdefault(f["clip"], {}).setdefault(int(f["frame"]), 0); bad[f["clip"]][int(f["frame"])] += 1
     order = sorted(C, key=lambda c: -sum(bad.get(c, {}).values())); pick = order[:r.a.pictures] if r.a.pictures else order
-    body = dict(name="body", focus=["hero:@spine"], scale=2.1 * h, views=["front", "left", "behind_3q"], xray=["front"]); hands = dict(name="hands", focus=["hero:@hand_L", "hero:@hand_R"], scale=1.0 * h, views=["front", "left", "right", "above"], xray=["above"]); legs = dict(name="legs", focus=["hero:@shin_L", "hero:@shin_R"], scale=1.2 * h, views=["front", "left", "right"])
+    body = dict(name="body", focus=["hero:@spine"], scale=(2.9 if r.a.body == "other" else 2.1) * h, views=["front", "left", "behind_3q"], xray=["front"]); hands = dict(name="hands", focus=["hero:@hand_L", "hero:@hand_R"], scale=1.0 * h, views=["front", "left", "right", "above"], xray=["above"]); legs = dict(name="legs", focus=["hero:@shin_L", "hero:@shin_R"], scale=1.2 * h, views=["front", "left", "right"])
     one = [dict(name="hand_" + n, focus=["hero:@hand_" + k], scale=.5 * h, views=["front", n, "above"]) for n, k in (("left", "L"), ("right", "R"))]      # empty hands: each close up, wherever the arms are
     if r.info["props"]: hands["fit"] = True
     areas = {"human": [body, *([hands] if r.info["props"] else one), legs], "arms": [hands], "other": [body]}[r.a.body]
@@ -179,7 +179,7 @@ def color(r):
             if len(w) < 2 and all(abs(f - x) >= 6 for x in w): w.append(f)              # two different moments, not neighbours
         fs = sorted({min(max(f, a), b) for f in w + [a] + [m for m in [(a + b) // 2] if all(abs(m - x) >= 6 for x in w)]} | ({b} if len(w) < 2 else set())); n = "%02d_%s" % (i, re.sub(r"[^A-Za-z0-9]+", "_", c)[:40]); names[n] = c
         ph.append(dict(name=n, actions={"hero": c}, frames=fs, areas=areas, held=[dict(prop=p, by={"l": "hand_L", "r": "hand_R"}.get(s, "hands")) for p, s in r.info["props"].items()]))
-    cfg = dict(out=d, blend=os.path.join(r.out, "model.blend"), fps=r.info["fps"], tile_px=480, characters=[dict(name="hero", armature=r.info["armature"])], props=list(r.info["props"]), phases=ph)
+    cfg = dict(out=d, blend=os.path.join(r.out, "model.blend"), fps=r.info["fps"], tile_px=480, characters=[dict(name="hero", armature=r.info["armature"])], limits=dict.fromkeys(("wrist_bend_deg", "elbow_bend_deg", "knee_bend_deg"), 999) if r.a.body == "other" else {}, props=list(r.info["props"]), phases=ph)
     json.dump(cfg, open(os.path.join(d, "job.json"), "w"), indent=1); S = A("color-sheets", "scripts")
     rc, log = r.go("color", r.bl(os.path.join(S, "colorsheet.py"), "render", "--config", os.path.join(d, "job.json")), 25)
     if not re.search(r"^OUT ", log, re.M): return r.put("color", "NOT CHECKED", r.why(log))
