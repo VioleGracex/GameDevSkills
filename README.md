@@ -78,7 +78,7 @@ Run `python sync.py`, then commit and push.
 | [video-watch](skills/game-dev/video-watch/SKILL.md) | Look through a video as frames and timestamps, for motion reference. |
 | [workspace-authoring](skills/game-dev/workspace-authoring/SKILL.md) | Workspace cards, report tabs and Markdown reports. |
 
-## unreal (53)
+## unreal (54)
 
 | Skill | What it does |
 |---|---|
@@ -100,6 +100,7 @@ Run `python sync.py`, then commit and push.
 | [ue-tool-rigify](skills/unreal/ue-tool-rigify/SKILL.md) | Rig a generated or scanned humanoid with Rigify for Unreal. |
 | [ue-tool-surge-xt](skills/unreal/ue-tool-surge-xt/SKILL.md) | Synthesised game sounds, loudness and click checks (Surge XT). |
 | [ue-tool-unreal-insights](skills/unreal/ue-tool-unreal-insights/SKILL.md) | Low fps: find what a frame costs with Unreal Insights. |
+| [ue-settings-and-power](skills/unreal/ue-settings-and-power/SKILL.md) | Settings menus and optimization: sliders that do nothing, sound too quiet, 60 fps that is not smooth, high power use. |
 | [ue5-pcg-building](skills/unreal/ue5-pcg-building/SKILL.md) | Modular buildings with PCG and Shape Grammar. |
 | [unhobblex-physics-perf](skills/unreal/unhobblex-physics-perf/SKILL.md) | Physics hitches: debris, cloth, fluid and sleeping bodies (Unreal, Unity). |
 | [ue-akil-character-movement](skills/unreal/ue-akil-character-movement/SKILL.md) | Copy of ue-character-movement with our folder's rules on top. |

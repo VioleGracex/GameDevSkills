@@ -44,6 +44,7 @@ Style bars live in [QUALITY_STANDARDS.md](QUALITY_STANDARDS.md); the detail per 
 | 23 | Exhaustive QA, films or autoplay runs nobody asked for | Socks, Exorcist, Barrow, Feather | Socks P/2026-11-17_16 ("dont run QA at all exhaustive"); Exorcist ("dont run autoplay too much") | A card the person didn't ask for gets their OK first | CLAUDE.md No exhaustive QA |
 | 24 | Blocked by image generation (BEI timeouts or quota) | Seed, Choir, Feather, Frost, Wyrm | Seed T-1/T-22; Choir N-7/N-16 | One retry, then a scripted or Blender fallback the same hour | Never wait on BEI for a critical-path card |
 | 25 | Autoplay bot can't win and eats hours | Feather, Barrow, Exorcist | Feather T144 (230 min) | Bot reaches the win once per merge round | Bot uses the level's own path data, not hand timings |
+| 26 | Settings that do nothing, sound too quiet, uneven frames at 60 fps, high power use: found by a friend in the packaged build, not by us | Tide | Tide P/P-1230-003147.md | The checklist in `rules/SETTINGS_OPTIMIZATION.md`, on the packaged build, from the pause menu | [rules/SETTINGS_OPTIMIZATION.md](rules/SETTINGS_OPTIMIZATION.md) |
 
 ## What the moderator praised (repeat these)
 - **Concept and flow.**
