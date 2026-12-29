@@ -1,0 +1,50 @@
+{
+ "project": "My Game",
+ "out": "../MyGame_UI_Iteration_Hub.html",
+ "theme": "dark-crimson",
+ "storageKey": "sample_ui_hub_v1",
+ "title": "My Game: UI Iteration Hub",
+ "subtitle": "Sample project. Every picture here is a placeholder.",
+ "links": [],
+ "items": [
+  {
+   "id": "main_menu",
+   "title": "Main Menu",
+   "cat": "Menus",
+   "status": "approved",
+   "note": "Round 2: title and buttons moved left so the art stays visible.",
+   "versions": [
+    {
+     "label": "Main menu",
+     "glob": "ui/main_menu_v*.svg"
+    }
+   ]
+  },
+  {
+   "id": "battle_hud",
+   "title": "Battle HUD",
+   "cat": "Battle",
+   "status": "iterate",
+   "note": "Round 2: one health bar instead of three texts. Next: bigger cards.",
+   "versions": [
+    {
+     "label": "HUD",
+     "glob": "ui/battle_hud_v*.svg"
+    }
+   ]
+  },
+  {
+   "id": "shop",
+   "title": "Shop",
+   "cat": "Menus",
+   "status": "pending",
+   "note": "",
+   "versions": [
+    {
+     "label": "Shop",
+     "glob": "ui/shop_v*.svg"
+    }
+   ]
+  }
+ ]
+}

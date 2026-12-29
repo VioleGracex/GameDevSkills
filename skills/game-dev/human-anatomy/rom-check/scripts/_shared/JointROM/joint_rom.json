@@ -1,0 +1,871 @@
+{
+ "_about": "Shared human joint range of motion. 'pose' = what posing tools may use (inside normal active ROM); 'limit' = hard stop / tolerances. Degrees. Read by _tools/fp_hand_studio/hand_kinematics.py through joint_rom.py. Body section: per-axis limits from the anatomical neutral (standing, arms hanging, palms to thighs, feet forward). 'pose' = active normal ROM (AAOS) that posing and model sweeps use; 'limit' = hard stop the gates refuse (passive end range for clips). Read by joint_check.py, hand_kinematics.py and _shared/JointROM/body_rom.py; JOINT_LIMITS.md and PFXAnatomyQA.h copy these numbers.",
+ "_sources": {
+  "AAOS": "American Academy of Orthopaedic Surgeons, Joint Motion: Method of Measuring and Recording (normal finger ROM: MCP 0-90, PIP 0-100, DIP 0-90, thumb MCP 0-50, IP 0-80)",
+  "Hume1990": "Hume et al. 1990, Functional range of motion of the joints of the hand (J Hand Surg 15A): daily tasks use MCP 61, PIP 60, DIP 39 of flexion",
+  "PMC4372184": "Pooled finger ROM table: MCP flexion index 80, middle 85, ring 87, little 86 (SD 13-17) https://pmc.ncbi.nlm.nih.gov/articles/PMC4372184/table/tbl3",
+  "PMC6436119": "Cascade sign: flexed fingers converge toward the scaphoid tubercle https://pmc.ncbi.nlm.nih.gov/articles/PMC6436119",
+  "Kenhub_MCP": "MCP abduction-adduction about 25-30 deg total in extension; none in flexion (collateral ligaments taut in flexion, cam effect) https://kenhub.com/en/library/anatomy/metacarpophalangeal-mcp-joints",
+  "modelled": "Coupled MCP axial rotation has no tabulated value in these sources: it is modelled per finger so flexed fingers satisfy the cascade sign (index-pinky DIP spacing / knuckle spacing about 0.8-0.9 in a fist), sign and size set by _tools/fp_hand_studio/tests/finger_hinge_check.py (studio +Y convention), inside the passive MCP axial range",
+  "AAOS1965": "AAOS, Joint Motion: Method of Measuring and Recording (1965; reprinted 1994 as Greene & Heckman, The Clinical Measurement of Joint Motion). Active normal ROM: shoulder flex 180 ext 60 abd 180 ER 90 IR 70; elbow 0-150 (Greene: 146); forearm pron 80 sup 80; wrist flex 80 ext 70 radial 20 ulnar 30; hip flex 120 ext 30 abd 45 add 30 IR 45 ER 45; knee 0-135; ankle dorsi 20 plantar 50; hindfoot inversion 35 eversion 15; thoracolumbar flex 80 ext 25 lat 35 rot 45; cervical flex 45 ext 45 lat 45 rot 60",
+  "NorkinWhite": "Norkin & White, Measurement of Joint Motion: A Guide to Goniometry, 5th ed. (F.A. Davis 2016): same AAOS norm tables with method per axis",
+  "Soucie2011": "Soucie et al. 2011, Range of motion measurements: reference values and a database for comparison studies, Haemophilia 17(3):500-507 (674 healthy subjects, passive goniometry; CDC Joint ROM study) https://archive.cdc.gov/www_cdc_gov/ncbddd/jointrom/index.html | adult 20-44 passive means F/M: hip flex 134/130 ext 18/17; knee flex 142/138 ext 1.6/1.0; ankle dorsi 14/13 plantar 62/55; shoulder flex 172/169; elbow flex 150/145 ext 4.7/0.8; pron 82/77 sup 91/85 (ages 2-8 elbow ext up to 6.8). Limits set at or above the adult female mean: hip flex 135, plantar 65, elbow 155 / hyperext 10, sup 95",
+  "Youdas1992": "Youdas et al. 1992, Normal range of motion of the cervical spine: an initial goniometric study, Phys Ther 72:770-780 (CROM, 337 subjects; young adults exceed AAOS: flex ~60, ext ~75, lat ~45, rot ~80) https://experts.umn.edu/en/publications/normal-range-of-motion-of-the-cervical-spine-an-initial-goniometr/",
+  "Hemmerich2006": "Hemmerich et al. 2006, Hip, knee, and ankle kinematics of high range of motion activities of daily living, J Orthop Res 24(4):770-781: heels-up squat needs knee flexion 157 +-6; heels-flat squat hip flexion 95 +-27 (passive end range used by deep squat / kneel clips) https://doi.org/10.1002/jor.20114",
+  "Bennell1998": "Bennell et al. 1998, weight-bearing lunge measure of ankle dorsiflexion, Aust J Physiother 44(3):175-180; loaded dorsiflexion in healthy adults commonly 35-45, under 34 flagged as restricted (injury-risk cut-off) https://pubmed.ncbi.nlm.nih.gov/11676731/",
+  "Inman1944": "Inman, Saunders & Abbott 1944, Observations on the function of the shoulder joint, JBJS 26:1-30: scapulohumeral rhythm about 2:1 (glenohumeral about 120 of 180 elevation; the girdle supplies the rest; clavicle elevates about 30-35)",
+  "KrishnanChipchase1997": "Krishnan & Chipchase 1997, Passive axial rotation of the metacarpophalangeal joint, J Hand Surg Br 22(2):270-273 (100 subjects; supination > pronation, ring and little larger) https://researchprofiles.canberra.edu.au/en/publications/passive-axial-rotation-of-the-metacarpophalangeal-joint/",
+  "ThumbCMC100": "Thumb CMC palmar abduction 61 +-4 (50-71), radial abduction 63 +-4 (53-71), retroposition 31 +-4 in 100 healthy adults (J Plast Surg Hand Surg 2020) https://informahealthcare.com/doi/full/10.1080/2000656X.2020.1828899",
+  "rig_skin": "Not anatomical: skin caps of game rigs. A forearm without twist bones candy-wrappers past 35 of hand roll; with weighted lowerarm_twist bones 60 (FP Hand Studio 2.2.9)",
+  "PerryBurnfield2010": "Perry J, Burnfield JM. Gait Analysis: Normal and Pathological Function, 2nd ed. 2010 (MTP 1st toe dorsiflexion ~55-60 in terminal stance; ankle closed chain)",
+  "Buell1988": "Buell T et al. 1988, Clin Orthop: first MTP dorsiflexion during gait and heel rise ~65-75",
+  "Inman1944b": "Inman VT et al. 1944 (scapulohumeral rhythm 2:1 above 30 deg)",
+  "Panjabi1990": "White AA, Panjabi MM. Clinical Biomechanics of the Spine 2nd ed. 1990 (per-segment ranges; lumbar flex ~12-17 per level, coupled lateral bend/rotation)",
+  "Leigh2015": "Leigh RJ, Zee DS. The Neurology of Eye Movements 5th ed. 2015 (comfortable gaze within +-35 horizontal, 25 up, 35 down; saccades up to ~500 deg/s)",
+  "Ostry1992": "Mandible: max opening ~50 mm incisal = ~30 deg jaw rotation (Okeson, Management of TMD 2013)",
+  "Shimokochi2010": "Tibial rotation vs knee flexion: ~0 locked at full extension (screw-home), 40-45 total at 90 flex (Mossberg & Smith 1983, JOSPT; Shimokochi 2010)",
+  "Kendall2005": "Kendall FP et al. Muscles: Testing and Function 5th ed. 2005 (Thomas/Ely: rectus femoris limits hip extension with knee flexed to ~10-15)",
+  "Simoneau1998": "Hip rotation sitting (hip 90) vs prone: IR 35-45 / ER 40-50 (Simoneau et al. 1998, JOSPT 28:158)",
+  "HorizAdd": "Horizontal adduction of the shoulder ~130 from horizontal abduction 45 (AAOS1965; NorkinWhite)",
+  "Tenodesis": "Tenodesis: wrist flexion opens the fingers, wrist extension closes them (Su et al. 2005, Clin Biomech; active fist needs wrist in ~0-35 ext)",
+  "Fleisig1995": "Joint speed: pitching peaks ~2300 deg/s elbow ext, ~7000 deg/s shoulder IR (Fleisig 1995); everyday and combat clips stay under ~1000 deg/s (Winter, Biomechanics of Human Movement 2009)",
+  "HandBehindBack": "Apley scratch / hand-behind-back: shoulder extension + internal rotation (Kendall2005; Ludewig 2009 JOSPT scapulothoracic kinematics)",
+  "Ludewig2009": "Ludewig PM et al. 2009, J Bone Joint Surg 91A: clavicle protracts ~10-15 deg with humeral elevation/reach",
+  "HumanoitMIT": "Humanoit by Avetis Zakharyan (MIT License, https://github.com/azakhary/humanoit): src/extremities/angles.js, src/extremities/controls.js, src/body/parameters.js, src/posing/clearance.js — MIT-licensed procedural digit coupling, toe flexion budgets, and broad-body clearance math (no Epic/DNA binary assets)"
+ },
+ "fingers": {
+  "pose": {
+   "MCP": [
+    -10,
+    90
+   ],
+   "MCP_pinky": [
+    -10,
+    95
+   ],
+   "PIP": [
+    0,
+    100
+   ],
+   "DIP": [
+    -5,
+    80
+   ],
+   "spread": 20,
+   "spread_at_90": 3,
+   "axial_coupled_at_90": {
+    "index": 8,
+    "middle": 0,
+    "ring": -6,
+    "pinky": -12
+   }
+  },
+  "limit": {
+   "MCP": [
+    -20,
+    95
+   ],
+   "PIP": [
+    -2,
+    105
+   ],
+   "DIP": [
+    -8,
+    90
+   ],
+   "spread": 25,
+   "twist_tolerance": 5,
+   "axial_passive": {
+    "pronation": 10,
+    "supination": 20,
+    "_src": "KrishnanChipchase1997: passive axial range, supination larger than pronation; coupled values above stay well inside"
+   }
+  },
+  "_src": "AAOS1965, Hume1990, PMC4372184, Kenhub_MCP, KrishnanChipchase1997 (axial is coupled, inside the passive range), modelled (cascade test)"
+ },
+ "thumb": {
+  "pose": {
+   "CMC_swing": 65,
+   "CMC_roll": [
+    -10,
+    55
+   ],
+   "MCP": [
+    0,
+    55
+   ],
+   "IP": [
+    -10,
+    75
+   ],
+   "CMC_palmar_abd": 60,
+   "CMC_radial_abd": 60,
+   "CMC_retro": 30
+  },
+  "limit": {
+   "CMC_swing": 70,
+   "CMC_roll": [
+    -15,
+    60
+   ],
+   "MCP": [
+    -5,
+    60
+   ],
+   "IP": [
+    -15,
+    80
+   ],
+   "CMC_palmar_abd": 70,
+   "CMC_radial_abd": 70,
+   "CMC_retro": 35
+  },
+  "_src": "CMC: ThumbCMC100 (palmar 61, radial 63, retro 31; ranges up to 71); MCP 0-50 / IP 0-80: AAOS1965; the 65 deg cone is the envelope of palmar and radial abduction (both 60-63), so it equals the per-axis limit in every abduction direction"
+ },
+ "distances": {
+  "_about": "Joint separation, bone stretch/scale, and skin edge stretch limits relative to rest pose. Read by FP Hand Studio 2.2.9+.",
+  "joint_drift_mm": 2.0,
+  "joint_drift_pct": 3.0,
+  "bone_stretch_pct": 2.5,
+  "bone_scale_tol": 0.02,
+  "skin_edge_stretch_max": 1.9
+ },
+ "body": {
+  "cervical": {
+   "_src": "AAOS1965 (pose), Youdas1992 young adults (limit)",
+   "_neutral": "head bone against the top spine bone, chain neck+head",
+   "pose": {
+    "flex": 45,
+    "ext": 45,
+    "lat": 45,
+    "rot": 60
+   },
+   "limit": {
+    "flex": 60,
+    "ext": 75,
+    "lat": 45,
+    "rot": 80
+   }
+  },
+  "thoracolumbar": {
+   "_src": "AAOS1965, NorkinWhite",
+   "_neutral": "top spine bone against the pelvis, whole chain",
+   "pose": {
+    "flex": 80,
+    "ext": 25,
+    "lat": 35,
+    "rot": 45
+   },
+   "limit": {
+    "flex": 90,
+    "ext": 30,
+    "lat": 35,
+    "rot": 45
+   }
+  },
+  "clavicle": {
+   "_src": "Inman1944, AAOS1965 (shoulder girdle)",
+   "_neutral": "collarbone against the chest",
+   "pose": {
+    "elev": 30,
+    "dep": 5,
+    "prot": 15,
+    "retr": 15
+   },
+   "limit": {
+    "elev": 35,
+    "dep": 10,
+    "prot": 20,
+    "retr": 20
+   }
+  },
+  "shoulder": {
+   "_src": "AAOS1965 totals, Inman1944 2:1 rhythm; the upper-arm bone carries 180 minus the 30 collarbone lift",
+   "_neutral": "upper arm hanging, measured against the clavicle bone",
+   "pose": {
+    "flex": 120,
+    "ext": 60,
+    "abd": 120,
+    "add": 30,
+    "rot_ext": 90,
+    "rot_int": 70
+   },
+   "limit": {
+    "flex": 150,
+    "ext": 65,
+    "abd": 150,
+    "add": 45,
+    "rot_ext": 90,
+    "rot_int": 80
+   }
+  },
+  "elbow": {
+   "_src": "AAOS1965 (0-150; Greene 146), NorkinWhite; checked against Soucie2011 dataset",
+   "_neutral": "straight forearm, against the upper arm",
+   "pose": {
+    "flex": 145,
+    "ext": 0,
+    "lat": 5,
+    "twist": 20
+   },
+   "limit": {
+    "flex": 155,
+    "ext": 10,
+    "lat": 10,
+    "twist": 20,
+    "twist_with_twist_bones": 45
+   }
+  },
+  "forearm": {
+   "_src": "AAOS1965, NorkinWhite (elbow at 90, thumb up neutral); checked against Soucie2011 dataset",
+   "_neutral": "thumb up, palm to the thigh",
+   "pose": {
+    "pron": 80,
+    "sup": 80
+   },
+   "limit": {
+    "pron": 85,
+    "sup": 95
+   }
+  },
+  "wrist": {
+   "_src": "AAOS1965 (flex 80 ext 70 radial 20 ulnar 30); roll caps rig_skin",
+   "_neutral": "hand in line with the forearm, against the lowerarm",
+   "pose": {
+    "flex": 80,
+    "ext": 70,
+    "rad": 20,
+    "uln": 30,
+    "held_grip": 15
+   },
+   "limit": {
+    "flex": 85,
+    "ext": 75,
+    "rad": 25,
+    "uln": 35,
+    "roll": 35,
+    "roll_with_twist_bones": 60
+   }
+  },
+  "hip": {
+   "_src": "AAOS1965 (flex 120 ext 30 abd 45 add 30 rot 45/45); Hemmerich2006 squat hip flexion within it; checked against Soucie2011 dataset",
+   "_neutral": "thigh straight down, against the pelvis",
+   "pose": {
+    "flex": 120,
+    "ext": 30,
+    "abd": 45,
+    "add": 30,
+    "rot_ext": 45,
+    "rot_int": 45
+   },
+   "limit": {
+    "flex": 135,
+    "ext": 30,
+    "abd": 50,
+    "add": 30,
+    "rot_ext": 50,
+    "rot_int": 45
+   }
+  },
+  "knee": {
+   "_src": "AAOS1965 0-135 (pose); Hemmerich2006 heels-up squat 157 +-6 (limit for squat/kneel clips); hyperextension: Soucie2011",
+   "_neutral": "straight shin, against the thigh",
+   "pose": {
+    "flex": 135,
+    "ext": 0,
+    "lat": 5,
+    "twist": 8
+   },
+   "limit": {
+    "flex": 160,
+    "ext": 10,
+    "lat": 10,
+    "twist": 8
+   }
+  },
+  "ankle": {
+   "_src": "AAOS1965 dorsi 20 plantar 50, inversion 35 eversion 15, forefoot abd 10 add 20; Bennell1998 loaded dorsiflexion (limit); checked against Soucie2011 dataset",
+   "_neutral": "foot square to the shin, toes forward",
+   "pose": {
+    "dorsi": 20,
+    "plantar": 50,
+    "inv": 35,
+    "ev": 15,
+    "abd": 10,
+    "add": 20
+   },
+   "limit": {
+    "dorsi": 40,
+    "plantar": 65,
+    "inv": 35,
+    "ev": 20,
+    "abd": 15,
+    "add": 25
+   }
+  }
+ },
+ "body_status": "pending",
+ "_body_status_about": "pending = 'body' per-axis limits (ROM v2) are not used by any game yet. Set to 'verified' when the person approves; only games created after that (anatomy_gate init) get rom v2. Older games keep v1 (joint_check_v1.py, legacy FP Hand Studio arm limits, v1 PFXAnatomyQA.h).",
+ "couplings": {
+  "_about": "Limits that depend on another joint (person, 19 Dec: 'when it changes the values of other stuff changes'). Each rule: when 'when' holds, 'then' must hold. Used by the ROM viewer and by posing tools; gates enforce the ones marked gate:true. Part of ROM v2 (pending).",
+  "thumb_cmc_opposition": {
+   "when": "thumb CMC palmar abduction a > 0",
+   "then": "the thumb metacarpal also pronates (rolls) about its own axis by 0.4..0.7 x a, and moves away from the palm plane, never through the index ray",
+   "src": "Hollister et al. 1992 (thumb CMC axes, J Hand Surg 17A); Crisco et al. 2015 (in vivo CMC kinematics, J Biomech): abduction and flexion are coupled with pronation",
+   "gate": false
+  },
+  "thumb_cmc_adduction_stop": {
+   "when": "thumb CMC adduction or radial-plane swing toward the fingers",
+   "then": "stops when the thumb touches the index ray (contact, not an angle)",
+   "src": "Kapandji, The Physiology of the Joints vol.1 (thumb column)",
+   "gate": false
+  },
+  "finger_spread_vs_flexion": {
+   "when": "MCP flexion f",
+   "then": "spread <= spread_straight + (spread_at_90 - spread_straight) * f/90 (20 straight to 3 at 90)",
+   "src": "Kenhub_MCP (collateral ligament cam effect)",
+   "gate": true
+  },
+  "finger_dip_vs_pip": {
+   "when": "active finger flexion",
+   "then": "DIP is about 0.67 x PIP (independent DIP flexion with PIP straight is not active motion)",
+   "src": "Hahn et al. 1995 / Leijnse 2010: DIP-PIP coupling about 2:3 through the oblique retinacular ligament and FDP",
+   "gate": false
+  },
+  "finger_axial_vs_flexion": {
+   "when": "MCP flexion f",
+   "then": "axial rotation = axial_coupled_at_90 x f/90 (+-5); no free twist",
+   "src": "PMC6436119 cascade sign; KrishnanChipchase1997",
+   "gate": true
+  },
+  "hip_flexion_vs_knee": {
+   "when": "knee straight (flex < 20)",
+   "then": "hip flexion <= 80 (hamstrings); full 120-135 needs the knee bent",
+   "src": "Straight-leg-raise norms about 70-80 deg (Youdas et al. 2005, J Orthop Sports Phys Ther 35:246)",
+   "gate": true,
+   "params": {
+    "knee_straight_below": 20,
+    "hip_flex_max": 80
+   }
+  },
+  "ankle_dorsi_vs_knee": {
+   "when": "knee straight",
+   "then": "dorsiflexion <= 20 (gastrocnemius); up to the 40 loaded limit needs the knee bent",
+   "src": "AAOS1965 (knee straight 20); Bennell1998 (knee bent lunge 35-45)",
+   "gate": true,
+   "params": {
+    "knee_straight_below": 20,
+    "dorsi_max": 20
+   }
+  },
+  "shoulder_abduction_vs_rotation": {
+   "when": "shoulder abduction > 90",
+   "then": "the humerus must be externally rotated (about 30-50), or the greater tuberosity hits the acromion; clavicle lifts (E-30)/5",
+   "src": "Inman1944; Stokdijk et al. 2003 (obligatory external rotation in elevation)",
+   "gate": true,
+   "params": {
+    "abd_above": 100,
+    "min_ext_rot": -10
+   }
+  },
+  "wrist_deviation_vs_flexion": {
+   "when": "wrist flexed or extended past half range",
+   "then": "radial/ulnar deviation shrinks toward half its neutral range (elliptical envelope, already how body_rom judges it)",
+   "src": "Ryu et al. 1991 (functional wrist ROM, J Hand Surg 16A); circumduction envelope is elliptical",
+   "gate": true
+  },
+  "foot_ground_contact": {
+   "when": "the foot carries weight (planted: sole within 3 cm of the floor, not sliding)",
+   "then": "no foot vertex below the floor (5 cm sink = fail). The ankle numbers then come from the SHIN moving over a flat foot (closed chain): dorsiflexion = shin leaning forward over the foot (up to 40 loaded); plantar flexion only as a heel rise with the toe joint bending and the ball of the foot staying on the floor; inversion/eversion only as edge rolling with the other edge on the floor (stance up to about 10-15). The full open-chain ranges (dorsi 20 knee straight, plantar 50-65, inv 35, ev 20) apply only to a lifted foot (swing phase, kick, sitting with feet off the floor).",
+   "src": "Bennell1998 (loaded lunge = closed-chain dorsiflexion); Perry & Burnfield, Gait Analysis 2nd ed. 2010 (stance ankle 10 dorsi..15-20 plantar, heel rise with MTP extension); AAOS1965 open-chain values",
+   "gate": true,
+   "runtime": "PFXAnatomyQA FootSinkCm 5 / FootContactCm 3 / FootSlideCmPerFrame 2 already log feet in the floor and sliding in game",
+   "params": {
+    "below_floor_cm": 3
+   }
+  },
+  "knee_twist_vs_flexion": {
+   "when": "knee flexion f",
+   "then": "tibial twist <= 2 + 38 x min(f,90)/90 each way (locked when straight)",
+   "params": {
+    "at0": 2,
+    "at90": 38
+   },
+   "src": "Shimokochi2010",
+   "gate": true
+  },
+  "hip_extension_vs_knee": {
+   "when": "knee flexion > 90",
+   "then": "hip extension <= 15 (rectus femoris)",
+   "params": {
+    "knee_bent_above": 90,
+    "hip_ext_max": 15
+   },
+   "src": "Kendall2005",
+   "gate": true
+  },
+  "hip_rotation_vs_flexion": {
+   "when": "hip flexion > 60 (sitting, crouch)",
+   "then": "rotation limits become the seated ones: IR 45, ER 50 (standing values still apply below 60)",
+   "params": {
+    "flex_above": 60,
+    "rot_int": 45,
+    "rot_ext": 50
+   },
+   "src": "Simoneau1998",
+   "gate": true
+  },
+  "hip_abduction_vs_flexion": {
+   "when": "hip flexion > 60",
+   "then": "abduction may reach 60 (frog/crouch); standing limit 50",
+   "params": {
+    "flex_above": 60,
+    "abd_max": 60
+   },
+   "src": "NorkinWhite (abduction in flexion)",
+   "gate": true
+  },
+  "shoulder_horizontal_adduction": {
+   "when": "shoulder flexion > 60 (arm in front)",
+   "then": "adduction across the chest may reach 75 measured from hanging (horizontal adduction 130 from the side)",
+   "params": {
+    "flex_above": 60,
+    "add_max": 75
+   },
+   "src": "HorizAdd",
+   "gate": true
+  },
+  "wrist_flexion_vs_grip": {
+   "when": "wrist flexion > 40",
+   "then": "a closed fist or power grip is not possible: fingers open (MCP+PIP sum <= 120) unless the wrist is near neutral",
+   "params": {
+    "wrist_flex_above": 40,
+    "finger_sum_max": 120
+   },
+   "src": "Tenodesis",
+   "gate": false,
+   "note": "hand tools (FP Hand Studio) should apply it; the body clip gate has no finger frame"
+  },
+  "spine_lateral_vs_rotation": {
+   "when": "thoracolumbar lateral bend b",
+   "then": "some axial rotation goes with it (about 0.2-0.5 x b, lumbar opposite side, thoracic same side): a pure side bend with zero twist looks robotic. Style guide, not a hard stop",
+   "src": "Panjabi1990",
+   "gate": false
+  },
+  "scapulohumeral_rhythm": {
+   "when": "arm elevation e > 30",
+   "then": "clavicle/scapula carry about (e-30)/3 of it; above 110 elevation the collarbone must lift (gate: rhythm check, already in joint_check)",
+   "src": "Inman1944b",
+   "gate": true
+  },
+  "joint_speed": {
+   "when": "any frame",
+   "then": "a bone turns at most 1000 deg/s against its parent (1 frame at 30 fps = 33 deg); clips named throw/punch/kick/swing/strike may reach 2500 (attack, parry, dodge and cast clips count as fast: sword tips reach 14 m/s, Merkert 2019; uppercut shoulder 1070 deg/s)",
+   "params": {
+    "max_dps": 1000,
+    "fast_dps": 2500,
+    "fast_words": [
+     "throw",
+     "punch",
+     "kick",
+     "swing",
+     "strike",
+     "slash",
+     "jab",
+     "hit",
+     "light",
+     "heavy",
+     "thrust",
+     "pierce",
+     "cleave",
+     "chop",
+     "bash",
+     "sweep",
+     "lunge",
+     "kesa",
+     "men",
+     "yoko",
+     "fire",
+     "cast",
+     "bolt",
+     "dodge",
+     "parry",
+     "block",
+     "release",
+     "dash",
+     "slam",
+     "cross",
+     "stab"
+    ]
+   },
+   "src": "Fleisig1995",
+   "gate": true
+  },
+  "ground_contact_all": {
+   "when": "any frame",
+   "then": "no foot, toe, knee or hand joint goes more than 3 cm below the floor (rest-pose sole height); kneeling, crawling and push-ups rest on the floor, never through it In a grounded clip (not jump/fall/dodge/roll/land) the lowest foot is never more than 3 cm above the floor (floating).",
+   "params": {
+    "below_floor_cm": 3,
+    "float_cm": 3
+   },
+   "src": "rig_skin; PerryBurnfield2010",
+   "gate": true
+  },
+  "self_contact": {
+   "when": "any frame",
+   "then": "a wrist never enters the head (within 0.6 head radius of its centre), an ankle never passes through the other shin (closer than 4 cm), no part of the arm (upper arm, elbow, forearm, hand) more than 15% inside the torso, hips or legs: covers arms through the back, hands through the hips",
+   "params": {
+    "head_frac": 0.6,
+    "ankle_shin_cm": 4,
+    "inbody_frac": 0.15
+   },
+   "src": "rig_skin",
+   "gate": true
+  },
+  "hand_behind_back": {
+   "when": "shoulder extension > 30 (hand behind the body)",
+   "then": "the arm is turned in (internal rotation), never turned out more than 20: an outward-turned arm behind the back points the elbow forward and twists",
+   "params": {
+    "ext_above": 30,
+    "max_ext_rot": 20
+   },
+   "src": "HandBehindBack",
+   "gate": true
+  },
+  "reach_protraction": {
+   "when": "shoulder flexion >= 100 with the elbow nearly straight (< 20): a long forward/overhead reach or push",
+   "then": "the collarbone comes forward at least 5 (protraction; normal 10-15), or the arm looks stuck on the body",
+   "params": {
+    "flex_above": 100,
+    "elbow_straight_below": 20,
+    "min_prot": 5
+   },
+   "src": "Ludewig2009",
+   "gate": true
+  },
+  "wrist_ext_vs_elbow_fingers": {
+   "when": "elbow nearly straight (< 20) and fingers closed (MCP+PIP > 120)",
+   "then": "wrist extension <= 60 (finger flexors are stretched across elbow, wrist and fingers); open fingers allow the full 75",
+   "params": {
+    "elbow_straight_below": 20,
+    "finger_sum_above": 120,
+    "wrist_ext_max": 60
+   },
+   "src": "Kendall2005 (flexor digitorum length test)",
+   "gate": false,
+   "note": "enforced by FP Hand Studio (needs finger angles)"
+  }
+ },
+ "segments": {
+  "_about": "Per-bone caps inside a chain (ROM v2, pending). A chain limit (spine, neck) must be spread over its bones; no single bone may take more than its cap. Measured as the bone's total rotation against its parent from the rig's rest. Extra bones (toes, eyes, jaw) are checked only if the rig has them.",
+  "spine_bone": {
+   "max_deg": 40,
+   "match": [
+    "spine",
+    "chest"
+   ],
+   "src": "Panjabi1990 (no single level near the whole-chain 90)"
+  },
+  "neck_bone": {
+   "max_deg": 50,
+   "match": [
+    "neck"
+   ],
+   "src": "Panjabi1990; cervical chain 60 flex / 80 rot shared by 2+ bones"
+  },
+  "toe": {
+   "pose": {
+    "dorsi": 60,
+    "plantar": 30
+   },
+   "limit": {
+    "dorsi": 75,
+    "plantar": 40
+   },
+   "max_deg": 75,
+   "match": [
+    "ball",
+    "toe"
+   ],
+   "src": "Buell1988, PerryBurnfield2010, AAOS1965 (MTP ext 70, flex 45)"
+  },
+  "eye": {
+   "max_deg": 35,
+   "limit": {
+    "horizontal": 35,
+    "up": 25,
+    "down": 35
+   },
+   "match": [
+    "eye"
+   ],
+   "src": "Leigh2015"
+  },
+  "jaw": {
+   "max_deg": 30,
+   "limit": {
+    "open": 30,
+    "side": 8,
+    "protrude": 5
+   },
+   "match": [
+    "jaw"
+   ],
+   "src": "Ostry1992"
+  },
+  "pelvis": {
+   "limit": {
+    "tilt_ant": 15,
+    "tilt_post": 15,
+    "obliquity": 10,
+    "rotation": 15
+   },
+   "gate": false,
+   "note": "relative to the legs and trunk in a standing clip; not gated because a lying, falling or seated clip legitimately turns the whole pelvis",
+   "src": "NorkinWhite; PerryBurnfield2010 (gait: tilt 4, obliquity 8, rotation 10)"
+  }
+ },
+ "_couplings_status": "pending with body_status",
+ "toes": {
+  "_about": "Individual toe ray limits and lift/curl flexion budgets (degrees). Complements the single-bone 'segments.toe' cap when a rig has per-toe bones. Adapted from Humanoit src/extremities/angles.js & controls.js (MIT).",
+  "_src": "HumanoitMIT",
+  "order": [
+   "bigtoe",
+   "indextoe",
+   "middletoe",
+   "ringtoe",
+   "littletoe"
+  ],
+  "limit": {
+   "MTP": {
+    "bigtoe": [
+     -32,
+     63
+    ],
+    "indextoe": [
+     -23,
+     63
+    ],
+    "middletoe": [
+     -23,
+     63
+    ],
+    "ringtoe": [
+     -23,
+     63
+    ],
+    "littletoe": [
+     -23,
+     63
+    ]
+   },
+   "IP": {
+    "bigtoe": [
+     -20,
+     60
+    ],
+    "indextoe": [
+     -20,
+     43
+    ],
+    "middletoe": [
+     -20,
+     43
+    ],
+    "ringtoe": [
+     -20,
+     42
+    ],
+    "littletoe": [
+     -20,
+     37
+    ]
+   },
+   "DIP_active_max": {
+    "indextoe": 34,
+    "middletoe": 34,
+    "ringtoe": 34,
+    "littletoe": 26
+   },
+   "spread_fan_deg": [
+    -9,
+    -4,
+    0,
+    5,
+    11
+   ],
+   "axial_roll": [
+    -12,
+    12
+   ]
+  },
+  "couplings": {
+   "lift_MTP_deg": [
+    37,
+    35,
+    32,
+    28,
+    24
+   ],
+   "curl_MTP_deg": [
+    -16,
+    -20,
+    -21,
+    -22,
+    -23
+   ],
+   "curl_IP_deg": [
+    20,
+    30,
+    33,
+    35,
+    35
+   ],
+   "lift_IP_deg": -4,
+   "deep_flex_fan_clearance": 0.62,
+   "toe_support_chain_ratio_lat": 1.23,
+   "toe_support_chain_ratio_med": 1.3
+  }
+ },
+ "digit_couplings": {
+  "_about": "Procedural hand/finger grip, palmar cup, precision pinch, and neighboring-ray splay push parameters (degrees, normalized 0..1 grip/opposition/cup/spread). Adapted from Humanoit src/extremities/angles.js (MIT). Data-only reference for posing tools (FP Hand Studio) and retargeting.",
+  "_src": "HumanoitMIT",
+  "finger_order": [
+   "index",
+   "middle",
+   "ring",
+   "pinky"
+  ],
+  "grip_closure_deg": {
+   "palmar_cup_metacarpal": [
+    0,
+    1,
+    6,
+    11
+   ],
+   "MCP_flex": [
+    45,
+    45,
+    43,
+    42
+   ],
+   "PIP_flex": [
+    62,
+    57,
+    53,
+    57
+   ],
+   "DIP_flex": [
+    40,
+    44,
+    42,
+    41
+   ],
+   "close_bonus_range": [
+    0.74,
+    1.0
+   ],
+   "close_bonus_MCP": [
+    4,
+    5,
+    4,
+    4
+   ],
+   "close_bonus_PIP": 16,
+   "close_bonus_DIP": 16,
+   "close_bonus_roll": [
+    -1,
+    0,
+    1,
+    6
+   ],
+   "spread_converge_deg": [
+    11,
+    3,
+    -5,
+    -15
+   ],
+   "spread_grip_weight": 0.46,
+   "spread_close_weight": 0.08
+  },
+  "thumb_opposition": {
+   "min_opp_from_grip": 0.9,
+   "CMC_roll_per_opp": -24,
+   "CMC_spread_per_opp": 19,
+   "CMC_spread_per_grip_sq": 4.2,
+   "CMC_arc_peak_deg": 4.25,
+   "CMC_arc_grip_window": [
+    0.59,
+    0.76,
+    0.87,
+    0.99
+   ],
+   "CMC_base_per_opp": 14,
+   "MCP_per_grip": 9,
+   "MCP_per_opp": 13,
+   "IP_per_grip": 14,
+   "IP_per_opp": 5
+  },
+  "precision_pinch_deg": {
+   "thumbSpread": 7,
+   "thumbRoll": -15,
+   "thumbBase": 9,
+   "thumbMcp": 9,
+   "thumbIp": 7,
+   "indexMcp": 30,
+   "indexPip": 53,
+   "indexDip": 17,
+   "middleMcp": 10,
+   "ringMcp": 14,
+   "pinkyMcp": 18,
+   "palmCup": 24
+  },
+  "neighbor_splay_push": {
+   "_note": "When an inward splay moves a finger into its neighbor, propagate displacement scaled by phalanx length ratios so fingertip gaps stay nearly constant.",
+   "phalanx_lengths_mm": [
+    88,
+    96,
+    92,
+    70
+   ],
+   "slack": 1.85
+  }
+ },
+ "soft_tissue_clearance": {
+  "_about": "Broad-body arm/thigh abduction clearance coefficients (radians) for keeping arms clear of the rib cage and thighs clear of each other on bulky/muscular builds. Adapted from Humanoit src/body/parameters.js (MIT). Inputs are normalized [-1..1] build offsets.",
+  "_src": "HumanoitMIT",
+  "arm_abduction_room_rad": {
+   "base": 0.157,
+   "min": 0.068,
+   "max": 0.625,
+   "fullness": 0.235,
+   "muscle": 0.096,
+   "upper_arms": 0.09,
+   "chest": 0.082,
+   "chest_excess_above_0_1": 0.178,
+   "shoulders": -0.103,
+   "frame": -0.023,
+   "muscle_excess_above_0_7": 0.22,
+   "pose_scale": {
+    "a_pose_from_0_145": 0.84,
+    "relaxed": 1.0,
+    "forward_offset": 0.058,
+    "backward_offset": 0.006,
+    "squat_from_0_148": 1.37
+   }
+  },
+  "thigh_abduction_extra_rad": {
+   "min": -0.03,
+   "base": 0.01,
+   "fullness_from_neg_0_38": 0.064,
+   "thighs": 0.082,
+   "muscle": 0.025,
+   "hips": 0.008,
+   "squat": {
+    "fullness_from_neg_0_1": 0.045,
+    "thighs": 0.083,
+    "hips": -0.052
+   }
+  }
+ }
+}

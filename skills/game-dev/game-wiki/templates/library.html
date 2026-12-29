@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="%%LANG%%"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Library: %%GAMETITLE%%</title><link rel="stylesheet" href="site.css"></head><body>
+%%NAV%%
+<div class="lib"><aside aria-label="Contents">%%SIDE%%</aside><main>%%ARTICLES%%<div class="pn"><button id="pv">Previous</button><button id="nt">Next</button></div></main></div>
+<script>
+const G=%%GAME%%,A=[...document.querySelectorAll('article')],S=[...document.querySelectorAll('aside a')],side=document.querySelector('aside'),pv=document.querySelector('#pv'),nt=document.querySelector('#nt');let c=0
+function show(){const h=decodeURIComponent(location.hash.slice(1));c=Math.max(0,A.findIndex(a=>a.id==h));A.forEach((a,i)=>a.hidden=i!=c);S.forEach((s,i)=>{s.classList.toggle('on',i==c);i==c?s.setAttribute('aria-current','page'):s.removeAttribute('aria-current')})
+document.title=A[c].dataset.t+': '+G;scrollTo(0,0);const on=S[c];if(on.offsetTop<side.scrollTop||on.offsetTop>side.scrollTop+side.clientHeight-60)side.scrollTop=on.offsetTop-160;pv.style.visibility=c?'':'hidden';nt.style.visibility=c<A.length-1?'':'hidden'}
+pv.onclick=()=>location.hash=A[c-1].id;nt.onclick=()=>location.hash=A[c+1].id;addEventListener('hashchange',show);show()
+</script></body></html>

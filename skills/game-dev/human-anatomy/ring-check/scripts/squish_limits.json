@@ -1,0 +1,8 @@
+{
+ "_": "share of the rest size (area inside the ring) and of the rest width in the worst squeezed direction that must be kept: ok = green, red = under this is squashed, between = look. swollen = more than this is reported. Sources and reasons: _reference/JOINT_LIMITS.md, 'How much squish is allowed'.",
+ "middle":  {"ok": 0.90, "red": 0.80, "swollen": 1.25, "what": "middle of upper arm, forearm, thigh, calf"},
+ "near":    {"ok": 0.80, "red": 0.70, "swollen": 1.40, "what": "beside the armpit, elbow, knee or hip"},
+ "fold":    {"ok": 0.65, "red": 0.55, "swollen": 1.60, "what": "in the crease of the elbow or knee, and the groin"},
+ "chest":   {"ok": 0.90, "red": 0.80, "swollen": 1.20, "what": "rib cage"},
+ "stomach": {"ok": 0.85, "red": 0.75, "swollen": 1.25, "what": "waist and belly"}
+}

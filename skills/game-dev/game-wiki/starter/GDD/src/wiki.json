@@ -1,0 +1,182 @@
+{
+ "out": "..",
+ "root": "../..",
+ "theme": "dark-throne",
+ "title": "The Last Lamp",
+ "short": "Last Lamp",
+ "tagline": "Eleven lamps kept the sea away. One is left, and somebody wants it out.",
+ "hero": {
+  "kicker": "Game wiki",
+  "bg": "art/harbour_v*.svg",
+  "figures": [],
+  "buttons": [
+   {
+    "label": "Meet the crew",
+    "href": "codex.html"
+   },
+   {
+    "label": "Read the story",
+    "href": "library.html"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "game",
+   "type": "facts",
+   "title": "The game",
+   "lead": "What it is, in one look.",
+   "items": [
+    {
+     "title": "Kind",
+     "text": "Turn-based story game"
+    },
+    {
+     "title": "You play",
+     "text": "A lamplighter who has to cross the marsh"
+    },
+    {
+     "title": "Main idea",
+     "text": "Light is both your health and your map"
+    },
+    {
+     "title": "Length",
+     "text": "About three hours"
+    }
+   ]
+  },
+  {
+   "id": "story",
+   "type": "steps",
+   "title": "Story",
+   "items": [
+    {
+     "title": "Act 1",
+     "text": "The lamps go out. Mara leaves the harbour."
+    },
+    {
+     "title": "Act 2",
+     "text": "The marsh is not empty."
+    },
+    {
+     "title": "Act 3",
+     "text": "The beacon, and the man who stopped writing."
+    }
+   ]
+  },
+  {
+   "id": "levels",
+   "type": "levels",
+   "title": "Levels",
+   "items": [
+    {
+     "title": "Harbour",
+     "img": "art/harbour_v*.svg",
+     "text": "Learn to move, light and fight.",
+     "facts": {
+      "Enemies": "Hollow",
+      "Reward": "Oil flask"
+     }
+    },
+    {
+     "title": "Marsh",
+     "img": "art/marsh_v*.svg",
+     "text": "Find dry ground before the oil runs out.",
+     "facts": {
+      "Enemies": "Hollow"
+     }
+    },
+    {
+     "title": "Beacon",
+     "img": "art/beacon_v*.svg",
+     "text": "Climb."
+    }
+   ]
+  },
+  {
+   "id": "cast",
+   "type": "cast",
+   "title": "Characters",
+   "items": [
+    "mara",
+    "odo",
+    "wren"
+   ]
+  },
+  {
+   "id": "boards",
+   "type": "doors",
+   "title": "Boards",
+   "lead": "Every other page of the project, one door each.",
+   "items": [
+    {
+     "title": "The coast",
+     "text": "Places and their problems.",
+     "href": "library.html#world",
+     "img": "art/marsh_v*.svg"
+    }
+   ]
+  },
+  {
+   "id": "progress",
+   "type": "progress",
+   "title": "Progress",
+   "tasks": "Docs/coordination/tasks.json"
+  }
+ ],
+ "codexTitle": "Codex",
+ "codexLead": "Everyone you meet on the coast.",
+ "codex": [
+  {
+   "id": "people",
+   "label": "People",
+   "data": "GDD/src/characters.json",
+   "groups": [
+    "Crew",
+    "Travellers"
+   ],
+   "colors": {
+    "Crew": "#d9a441",
+    "Travellers": "#8c86d8"
+   }
+  },
+  {
+   "id": "enemies",
+   "label": "Enemies",
+   "entries": [
+    {
+     "id": "hollow",
+     "name": "Hollow",
+     "title": "What the dark leaves behind",
+     "group": "Marsh",
+     "image": "art/hollow_v*.svg",
+     "lore": "It only walks where no lamp has burned for a week.",
+     "spoiler": true
+    }
+   ]
+  }
+ ],
+ "library": [
+  {
+   "group": "The book",
+   "docs": [
+    {
+     "src": "story/ch_*.md"
+    }
+   ]
+  },
+  {
+   "group": "World",
+   "docs": [
+    {
+     "src": "story/world.md"
+    },
+    {
+     "src": "story/secrets.md",
+     "spoiler": true
+    }
+   ]
+  }
+ ],
+ "footer": "Sample project. Every name and picture here is a placeholder."
+}

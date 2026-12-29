@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>%%TITLE%%</title>
+<style>
+/* ---- layout (theme-free). Colours, fonts and decoration come from the theme block below. ---- */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); }
+header { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 14px 24px; background: var(--head-bg); border-bottom: var(--head-border); }
+.brand h1 { margin: 0; font: var(--font-title); letter-spacing: .04em; text-transform: uppercase; color: var(--title); }
+.brand .sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+.brand .sub a { color: var(--accent); }
+.controls { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+.sep { width: 1px; height: 22px; background: var(--line); margin: 0 4px; }
+.pill { font: 700 12px var(--font-ui); padding: 6px 13px; cursor: pointer; color: var(--pill-text); background: var(--pill-bg); border: var(--pill-border); border-radius: var(--pill-radius); transition: transform .12s, background .12s; }
+.pill:hover { transform: translateY(-1px); }
+.pill.active { color: var(--pill-on-text); background: var(--pill-on-bg); border-color: var(--pill-on-border); }
+.pill.primary { color: var(--primary-text); background: var(--primary-bg); border-color: var(--primary-border); }
+.stats { display: flex; flex-wrap: wrap; gap: 20px; padding: 9px 24px; font-size: 12px; color: var(--muted); background: var(--stats-bg); border-bottom: 1px solid var(--line); }
+.stats b { color: var(--text); }
+.stats .keys { margin-left: auto; }
+.stats kbd { font: 700 10px var(--font-ui); padding: 1px 5px; border: 1px solid var(--line); border-radius: 3px; background: var(--kbd-bg); color: var(--text); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: var(--gap, 20px); padding: 22px 24px 70px; }
+.sect { margin: 16px 24px 0; }
+.sect:last-of-type { margin-bottom: 70px; }
+.sect > summary { display: flex; align-items: center; gap: 12px; padding: 12px 16px; cursor: pointer; list-style: none; user-select: none; background: color-mix(in srgb, var(--text) 11%, var(--bg)); border: var(--card-border); border-radius: var(--card-radius); font: var(--font-card-title); color: var(--text); }
+.sect > summary::-webkit-details-marker { display: none; }
+.sect > summary::before { content: "\25B6"; font-size: 12px; transition: transform .15s; }
+.sect[open] > summary::before { transform: rotate(90deg); }
+.sect > summary:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.sect .tally { margin-left: auto; display: flex; gap: 14px; font: 700 12px var(--font-ui); color: var(--muted); }
+.sect .grid { padding: 18px 0 10px; }
+.empty { padding: 14px 4px; color: var(--muted); }
+.file-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.file-row .path { flex: 1 1 120px; }
+.sect .ver-now { font: 700 13px var(--font-ui); color: var(--accent); }
+.old { font: 700 11px var(--font-ui); color: var(--warn); }
+.arch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; padding: 18px 0 10px; }
+.arch { background: var(--card-bg); border: var(--card-border); border-radius: var(--card-radius); padding: 8px; display: flex; flex-direction: column; gap: 7px; font: 600 12px var(--font-ui); }
+.arch img { width: 100%; aspect-ratio: 16/9; object-fit: contain; background: var(--img-bg); filter: saturate(.5); }
+.arch .vbtn { align-self: flex-start; }
+.card { position: relative; display: flex; flex-direction: column; background: var(--card-bg); border: var(--card-border); border-radius: var(--card-radius); box-shadow: var(--card-shadow); transition: transform .15s, box-shadow .15s; scroll-margin: 130px; }
+.card.cur { box-shadow: var(--card-cur-shadow); }
+.card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding: 12px 14px 10px; background: var(--card-head-bg); border-bottom: var(--card-head-border); }
+.cat-tag { font: 700 10px var(--font-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.card-title { font: var(--font-card-title); color: var(--title); margin-top: 2px; }
+.count { font: 700 11px var(--font-ui); color: var(--muted); white-space: nowrap; }
+.img-wrap { position: relative; aspect-ratio: 16/9; overflow: hidden; cursor: zoom-in; background: var(--img-bg); margin: var(--img-margin, 0); border: var(--img-border, 0); }
+.img-wrap img:not([src]), .arch img:not([src]) { visibility: hidden; }
+.img-wrap img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.ver-badge { position: absolute; top: 8px; left: 8px; font: 700 11px var(--font-ui); padding: 3px 9px; color: var(--badge-text); background: var(--badge-bg); border: var(--badge-border); border-radius: var(--pill-radius); }
+.ver-nav { display: flex; align-items: center; gap: 8px; padding: 9px 12px; background: var(--nav-bg); border-block: var(--nav-border); }
+.ver-pills { flex: 1; display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; }
+.vbtn { font: 600 11px var(--font-ui); padding: 3px 9px; cursor: pointer; color: var(--pill-text); background: var(--pill-bg); border: var(--pill-border); border-radius: var(--pill-radius); }
+.vbtn.active { color: var(--pill-on-text); background: var(--pill-on-bg); border-color: var(--pill-on-border); }
+.arrow { flex: none; width: 28px; height: 26px; cursor: pointer; font-weight: 800; color: var(--text); background: var(--pill-bg); border: var(--pill-border); border-radius: var(--pill-radius); }
+.body { display: flex; flex-direction: column; gap: 9px; padding: 11px 13px 13px; }
+.status-row { display: flex; gap: 7px; }
+.sbtn { flex: 1; font: 800 11px var(--font-ui); letter-spacing: .06em; text-transform: uppercase; padding: 6px 4px; cursor: pointer; color: var(--muted); background: var(--sbtn-bg); border: var(--sbtn-border); border-radius: var(--sbtn-radius); transition: transform .12s; }
+.sbtn.active.approved { color: var(--ok); border-color: var(--ok); background: var(--ok-bg); transform: var(--stamp-tilt, none); }
+.sbtn.active.iterate { color: var(--warn); border-color: var(--warn); background: var(--warn-bg); transform: var(--stamp-tilt, none); }
+.sbtn.active.pending { color: var(--pend); border-color: var(--pend); background: var(--pend-bg); transform: var(--stamp-tilt, none); }
+.note { width: 100%; min-height: 40px; resize: vertical; padding: 7px 9px; font: var(--font-note); color: var(--text); background: var(--note-bg); border: var(--note-border); border-radius: 4px; }
+.path { font: 10px Consolas, monospace; color: var(--muted); word-break: break-all; }
+.lightbox { position: fixed; inset: 0; z-index: 50; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px; background: var(--lb-bg); }
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 96vw; max-height: 82vh; object-fit: contain; box-shadow: 0 10px 40px #0008; border: var(--lb-img-border, 0); }
+.lb-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; padding: 8px 14px; font: 700 13px var(--font-ui); color: var(--text); background: var(--lb-bar-bg); border: var(--card-border); border-radius: var(--card-radius); }
+.toast { position: fixed; left: 50%; bottom: 26px; z-index: 60; translate: -50% 120px; padding: 10px 18px; font: 700 13px var(--font-ui); color: var(--pill-on-text); background: var(--pill-on-bg); border-radius: var(--pill-radius); transition: translate .25s; }
+.toast.show { translate: -50% 0; }
+@media (max-width: 700px) { .grid { grid-template-columns: 1fr; padding: 14px; } header { padding: 12px 14px; } .stats .keys { display: none; } }
+/* ---- theme ---- */
+%%THEME_CSS%%
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><h1 id="title"></h1><div class="sub" id="sub"></div></div>
+  <div class="controls" id="controls"></div>
+</header>
+<div class="stats" id="stats"></div>
+<main id="grid"></main>
+<div class="lightbox" id="lb"><img id="lbImg" alt="" /><div class="lb-bar"><button class="arrow" id="lbPrev">◀</button><span id="lbLabel"></span><button class="arrow" id="lbNext">▶</button><button class="pill" id="lbClose">Close (Esc)</button></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const HUB = %%DATA%%;
+const ITEMS = HUB.items;
+// localStorage is blocked for file:// pages in some embedded browsers: keep working without it.
+let LS = null; try { LS = window.localStorage; LS.getItem("x"); } catch (e) { LS = null; }
+const KEY = HUB.storageKey;
+const saved = JSON.parse((LS && LS.getItem(KEY)) || "{}");
+let cat = "all", filter = "all", cur = null, curEl = null, lbOpen = false;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// Archived pictures are only hidden: the files stay where they are and can be put back from the Archive at the bottom.
+const vArch = (it, v) => (saved[it.id]?.varch || {})[v.src] ?? !!v.archived;
+const live = it => it.versions.map((v, i) => i).filter(i => !vArch(it, it.versions[i]));
+const cardArch = it => (saved[it.id]?.arch ?? !!it.archived) || !live(it).length;
+function st(it) {
+  const s = saved[it.id] || {}, l = live(it), all = l.length ? l : it.versions.map((v, i) => i);
+  return { list: all, ver: all.includes(s.ver) ? s.ver : all[all.length - 1], status: s.status || it.status || it.defaultStatus || "pending", note: s.note !== undefined ? s.note : (it.note ?? it.defaultNote ?? "") };
+}
+function put(id, p) { saved[id] = { ...(saved[id] || {}), ...p }; if (LS) try { LS.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
+function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 1800); }
+
+// Sections come from the builder in a logical order; the first one is always the game as it is now.
+const secOf = it => it.sec || it.cat, GAME = HUB.game || {};
+const CATS = HUB.sections || [...new Set(ITEMS.map(secOf))];
+const order = { iterate: 0, pending: 1, approved: 2 };
+const inCat = c => ITEMS.filter(it => secOf(it) === c && !cardArch(it)).sort((a, b) => order[st(a).status] - order[st(b).status]);
+// The game as it is now, the first screens and anything to change start open. After that a section stays how you left it.
+const isOpen = c => (saved._open || {})[c] ?? (c !== "_archive" && (ITEMS.length <= 8 || c === GAME.section || c === CATS.find(x => x !== GAME.section) || inCat(c).some(it => st(it).status === "iterate")));
+const setOpen = (c, v) => put("_open", { [c]: v });
+const passes = it => filter === "all" || st(it).status === filter;
+const sections = () => CATS.filter(c => cat === "all" || c === cat);
+function shown() { return sections().filter(isOpen).flatMap(c => inCat(c).filter(passes)); }
+
+// Pictures: a card loads its small copy just before it scrolls into view and lets go of it far outside the view, so the
+// page stays light with hundreds of pictures. The original is loaded only in the full-size view.
+const near = "IntersectionObserver" in window && new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) x.target.removeAttribute("src"); else if (!x.target.getAttribute("src")) x.target.src = x.target.dataset.src; }), { root: document, rootMargin: "1200px 0px" });
+function picture(img, v) {
+  const small = v.thumb || v.src;
+  img.onerror = () => { if (small !== v.src && img.dataset.src === small) { img.dataset.src = v.src; img.src = v.src; } };   // the small copy is missing on this PC
+  img.dataset.src = small;
+  if (img.getAttribute("src") || !near) img.src = small;
+  if (near) near.observe(img);
+}
+
+function header() {
+  $("#title").textContent = HUB.title;
+  $("#sub").innerHTML = esc(HUB.subtitle || "") + (HUB.links || []).map(l => ` · <a href="${esc(l.href)}">${esc(l.label)}</a>`).join("");
+  $("#controls").innerHTML = `<button class="pill active" data-cat="all">All</button>` + CATS.map(c => `<button class="pill" data-cat="${esc(c)}">${esc(c)}</button>`).join("") +
+    `<span class="sep"></span>` + ["all", "approved", "iterate", "pending"].map(f => `<button class="pill${f === "all" ? " active" : ""}" data-filter="${f}">${f === "all" ? "All status" : f[0].toUpperCase() + f.slice(1)}</button>`).join("") +
+    `<button class="pill primary" id="copy">Copy review summary</button>`;
+  document.querySelectorAll("[data-cat]").forEach(b => b.onclick = () => { document.querySelectorAll("[data-cat]").forEach(x => x.classList.remove("active")); b.classList.add("active"); cat = b.dataset.cat; if (cat !== "all") setOpen(cat, true); render(); });
+  document.querySelectorAll("[data-filter]").forEach(b => b.onclick = () => { document.querySelectorAll("[data-filter]").forEach(x => x.classList.remove("active")); b.classList.add("active"); filter = b.dataset.filter; if (filter !== "all") sections().forEach(c => { if (inCat(c).some(passes)) setOpen(c, true); }); render(); });
+  $("#copy").onclick = () => {
+    const txt = ITEMS.filter(it => !cardArch(it)).map(it => { const s = st(it); return `[${s.status.toUpperCase()}] ${it.title} (${it.versions[s.ver].label})${s.note ? " - " + s.note : ""}`; }).join("\n") + "\n\nArchived: " + (archived().map(x => x.name).join(", ") || "nothing");
+    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast("Review summary copied"), () => toast("Copy blocked here: open the page in a browser"));
+  };
+}
+
+function archived() {
+  return ITEMS.flatMap(it => cardArch(it)
+    ? [{ it, name: it.title, pic: it.versions[st(it).ver] }]
+    : it.versions.filter(v => vArch(it, v)).map(v => ({ it, v, name: `${it.title}: ${v.label}`, pic: v })));
+}
+function archive(it, v) {
+  if (v) put(it.id, { varch: { ...(saved[it.id]?.varch || {}), [v.src]: true }, ver: undefined }); else put(it.id, { arch: true });
+  if (cur === it.id && cardArch(it)) { cur = null; closeLb(); }
+  toast("Moved to the Archive at the bottom"); render();
+}
+function restore(x) {
+  const varch = { ...(saved[x.it.id]?.varch || {}) };
+  if (x.v) varch[x.v.src] = false; else if (!live(x.it).length) x.it.versions.forEach(v => varch[v.src] = false);
+  put(x.it.id, x.v ? { varch } : { arch: false, varch }); toast("Put back in " + secOf(x.it)); render();
+}
+function section(id, title, tally, fill) {      // the cards of a closed section are made when it is opened
+  const d = document.createElement("details"); d.className = "sect"; d.dataset.sect = id; d.open = isOpen(id);
+  d.innerHTML = `<summary>${esc(title)}<span class="tally">${tally}</span></summary>`;
+  const box = document.createElement("div"); let full = false; d.appendChild(box);
+  const make = () => { if (!full) { full = true; fill(box); } };
+  d.addEventListener("toggle", () => { if (d.isConnected && d.open !== isOpen(id)) setOpen(id, d.open); if (d.open) make(); });
+  $("#grid").appendChild(d); if (d.open) make(); return d;
+}
+
+function render() {
+  const y = scrollY; if (near) near.disconnect(); curEl = null; $("#grid").innerHTML = "";
+  const arch = archived();
+  sections().forEach(sectionOf);
+  if (arch.length) {
+    section("_archive", `Archive (${arch.length})`, "hidden, not deleted", g => { g.className = "arch-grid"; arch.forEach(x => { const el = document.createElement("div"); el.className = "arch"; el.innerHTML = `<img alt="" decoding="async" /><span>${esc(x.name)}</span><button class="vbtn">Put back</button>`; el.querySelector("button").onclick = () => restore(x); picture(el.querySelector("img"), x.pic); g.appendChild(el); }); });
+  }
+  stats(); scrollTo(0, y);
+  if (lbOpen) updLb();
+}
+// One section with its cards. After a new status only this section is made again, not the whole page.
+function sectionOf(name) {
+  const all = inCat(name), list = all.filter(passes), k = s => all.filter(it => st(it).status === s).length;
+  const tally = [["iterate", "warn", "to change"], ["pending", "pend", "waiting"], ["approved", "ok", "approved"]].filter(t => k(t[0])).map(t => `<span style="color:var(--${t[1]})">${k(t[0])} ${t[2]}</span>`).join("");
+  return section(name, `${name} (${all.length})`, (name === GAME.section && GAME.version ? `<span class="ver-now">Version ${esc(GAME.version)}</span>` : "") + tally, grid => {
+  if (list.length) { grid.className = "grid"; cards(list, grid); } else { grid.className = "empty"; grid.textContent = all.length ? "Nothing here with this status." : name === GAME.section ? GAME.empty : "Everything here is in the Archive."; }
+  });
+}
+function restamp(it) {
+  const y = scrollY, old = document.querySelector(`.sect[data-sect="${CSS.escape(secOf(it))}"]`); if (!old) return render();
+  if (near) old.querySelectorAll("img").forEach(i => near.unobserve(i));
+  old.replaceWith(sectionOf(secOf(it))); stats(); scrollTo(0, y);
+}
+function stats() {
+  const on = ITEMS.filter(it => !cardArch(it)), arch = archived();
+  const c = { total: on.length, approved: 0, iterate: 0, pending: 0 }; on.forEach(it => c[st(it).status]++);
+  $("#stats").innerHTML = `<span>Screens <b>${c.total}</b></span><span style="color:var(--ok)">Approved <b>${c.approved}</b></span><span style="color:var(--warn)">Iterate <b>${c.iterate}</b></span><span>Pending <b>${c.pending}</b></span><span>Archived <b>${arch.length}</b></span>
+    <button class="vbtn" id="openAll">Open all</button><button class="vbtn" id="closeAll">Close all</button>
+    <span class="keys"><kbd>↑</kbd><kbd>↓</kbd> card &nbsp; <kbd>←</kbd><kbd>→</kbd> version &nbsp; <kbd>Enter</kbd> zoom &nbsp; <kbd>Esc</kbd> close</span>`;
+  for (const [id, v] of [["openAll", true], ["closeAll", false]]) $("#" + id).onclick = () => { CATS.forEach(n => setOpen(n, v)); if (!v) setOpen("_archive", false); render(); };
+}
+
+function cards(list, grid) { const f = document.createDocumentFragment(); list.forEach((it, n) => f.appendChild(card(it, n))); grid.appendChild(f); }
+function card(it, n) {
+    const s = st(it), v = it.versions[s.ver];
+    const el = document.createElement("div");
+    el.className = "card" + (cur === it.id ? " cur" : ""); el.dataset.status = s.status; el.dataset.id = it.id; el.style.setProperty("--n", n); if (cur === it.id) curEl = el;
+    el.innerHTML = `<div class="card-head"><div><div class="cat-tag">${esc(it.cat)}</div><div class="card-title">${esc(it.title)}</div>${it.info ? `<div class="path">${esc(it.info)}</div>` : ""}${it.old ? `<div class="old">${esc(it.old)}</div>` : ""}</div><span class="count">${s.list.indexOf(s.ver) + 1}/${s.list.length}</span></div>
+      <div class="img-wrap" title="Click to zoom"><img alt="${esc(it.title)} ${esc(v.label)}" decoding="async" /><span class="ver-badge">${esc(v.label)}</span></div>
+      <div class="ver-nav"><button class="arrow prev">◀</button><div class="ver-pills">${s.list.map(i => `<button class="vbtn${i === s.ver ? " active" : ""}" data-i="${i}">${esc(it.versions[i].label)}</button>`).join("")}</div><button class="arrow next">▶</button></div>
+      <div class="body"><div class="status-row">${["approved", "iterate", "pending"].map(k => `<button class="sbtn ${k}${s.status === k ? " active" : ""}" data-s="${k}">${{ approved: "✓ Approved", iterate: "↻ Iterate", pending: "• Pending" }[k]}</button>`).join("")}</div>
+      <textarea class="note" placeholder="Notes / changes needed...">${esc(s.note)}</textarea><div class="file-row"><div class="path">${esc(v.src)}</div>${s.list.length > 1 ? `<button class="vbtn arch-v">Archive this version</button>` : ""}<button class="vbtn arch-c">Archive card</button></div></div>`;
+    el.querySelector(".arch-c").onclick = () => archive(it);
+    if (s.list.length > 1) el.querySelector(".arch-v").onclick = () => archive(it, v);
+    el.onmouseenter = () => select(it.id, false);
+    el.querySelector(".img-wrap").onclick = () => { select(it.id, false); openLb(); };
+    el.querySelector(".prev").onclick = () => step(it, -1);
+    el.querySelector(".next").onclick = () => step(it, 1);
+    el.querySelectorAll(".ver-pills .vbtn").forEach(b => b.onclick = () => { put(it.id, { ver: +b.dataset.i }); redraw(it); });
+    el.querySelectorAll(".sbtn").forEach(b => b.onclick = () => { put(it.id, { status: b.dataset.s }); restamp(it); });
+    el.querySelector(".note").oninput = e => put(it.id, { note: e.target.value });
+    picture(el.querySelector(".img-wrap img"), v);
+    return el;
+}
+// Another version of one card: only that card changes. The old picture stays until the new one is there.
+function redraw(it) {
+  const old = document.querySelector(`.card[data-id="${CSS.escape(it.id)}"]`);
+  if (old) {
+    const at = [old.querySelector(".prev"), old.querySelector(".next")].indexOf(document.activeElement), el = card(it, old.style.getPropertyValue("--n")), img = old.querySelector(".img-wrap img"), fresh = el.querySelector(".img-wrap img");
+    if (near) near.unobserve(fresh);
+    img.alt = fresh.alt; fresh.replaceWith(img); picture(img, it.versions[st(it).ver]);
+    old.replaceWith(el);
+    if (at >= 0) el.querySelector(at ? ".next" : ".prev").focus({ preventScroll: true });
+  }
+  if (lbOpen) updLb();
+}
+
+function item(id) { return ITEMS.find(x => x.id === id); }
+function select(id, scroll) {
+  cur = id;
+  const el = document.querySelector(`.card[data-id="${CSS.escape(id)}"]`);
+  if (curEl !== el) { if (curEl) curEl.classList.remove("cur"); if (el) el.classList.add("cur"); curEl = el; }
+  if (scroll && el) el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  if (lbOpen) updLb();
+}
+function step(it, d) { const s = st(it); const l = s.list; put(it.id, { ver: l[(l.indexOf(s.ver) + d + l.length) % l.length] }); redraw(it); }
+function moveCard(d) {
+  const list = shown(); if (!list.length) return;
+  let i = list.findIndex(x => x.id === cur);
+  i = i < 0 ? 0 : (i + d + list.length) % list.length;
+  select(list[i].id, true);
+}
+function openLb() { if (!cur) return; lbOpen = true; $("#lb").classList.add("open"); updLb(); }
+function closeLb() { lbOpen = false; $("#lb").classList.remove("open"); $("#lbImg").removeAttribute("src"); }
+function updLb() { const it = item(cur); if (!it) return; const s = st(it), v = it.versions[s.ver]; $("#lbImg").src = v.src; $("#lbLabel").textContent = `${it.title} · ${v.label} (${s.list.indexOf(s.ver) + 1}/${s.list.length})`; }
+$("#lbPrev").onclick = () => step(item(cur), -1);
+$("#lbNext").onclick = () => step(item(cur), 1);
+$("#lbClose").onclick = closeLb;
+$("#lb").onclick = e => { if (!e.target.closest(".lb-bar")) closeLb(); };
+document.addEventListener("keydown", e => {
+  if (e.target.matches && e.target.matches("textarea, input, select")) { if (e.key === "Escape") e.target.blur(); return; }
+  if (e.key === "Enter" && e.target.closest && e.target.closest("button, summary, a")) return;
+  const it = cur && item(cur);
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); moveCard(e.key === "ArrowDown" ? 1 : -1); }
+  else if ((e.key === "ArrowRight" || e.key === "ArrowLeft") && it) { e.preventDefault(); step(it, e.key === "ArrowRight" ? 1 : -1); }
+  else if (e.key === "Enter" && it && !lbOpen) openLb();
+  else if (e.key === "Escape" && lbOpen) closeLb();
+});
+header(); render();
+</script>
+</body>
+</html>

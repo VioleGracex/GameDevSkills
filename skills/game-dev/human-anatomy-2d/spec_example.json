@@ -1,0 +1,27 @@
+{
+  "name": "Demon Girl",
+  "species": "humanoid_winged_tailed",
+  "race": "Horned Demon",
+  "humanoid": true,
+  "style": "anime_stylized",
+  "chibi_tier": "chibi_classic",
+  "limb_count": 4,
+  "expected_traits": {
+    "horns": "2 curved ribbed dark horns (symmetrical)",
+    "wings": "none (current form)",
+    "tail": "none (current form)",
+    "ears": "pointed demon ears (verify visibility across views)",
+    "eyes": "purple glowing eyes with intact irises and pupils",
+    "hair": "long pale blonde parted hair",
+    "outfit": "crimson and purple high-slit dress, crossed halter collar, thigh-high dark stockings",
+    "prop": "floating dark purple hex crystal with pink swirl VFX"
+  },
+  "optional_traits": [
+    "pink swirl aura may be separated into VFX layer for animation"
+  ],
+  "forbidden_traits": [
+    "extra fingers",
+    "deleted or blank irises",
+    "unexpected wings or tail in current form"
+  ]
+}

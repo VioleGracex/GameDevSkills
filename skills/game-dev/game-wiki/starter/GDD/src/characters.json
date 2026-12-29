@@ -1,0 +1,107 @@
+[
+ {
+  "id": "mara",
+  "name": "Mara Venn",
+  "title": "Lamplighter",
+  "group": "Crew",
+  "meta": [
+   "Guard",
+   "Age 24"
+  ],
+  "image": "art/mara_v*.svg",
+  "quote": "Hold the ladder. No, really hold it.",
+  "lore": "She has lit the same eleven lamps since she was twelve.\n\nShe is afraid of deep water and tells everyone it is the cold.",
+  "facts": {
+   "Height": "168 cm",
+   "Home": "Harbour"
+  },
+  "stats": {
+   "Health": {
+    "v": 90,
+    "max": 120
+   },
+   "Attack": {
+    "v": 12,
+    "max": 30
+   },
+   "Defence": {
+    "v": 18,
+    "max": 30
+   }
+  },
+  "skills": [
+   {
+    "name": "Ladder swing",
+    "cost": "1 AP",
+    "text": "Hits everyone in front of her."
+   },
+   {
+    "name": "Keep it burning",
+    "cost": "2 AP",
+    "text": "Heals the crew while a lamp is lit."
+   }
+  ],
+  "views": [
+   {
+    "label": "At night",
+    "src": "art/beacon_v*.svg"
+   }
+  ],
+  "stamp": "On duty",
+  "note": "She still owes Odo a ladder."
+ },
+ {
+  "id": "odo",
+  "name": "Odo",
+  "title": "Harbour master",
+  "group": "Crew",
+  "meta": [
+   "Support",
+   "Age 61"
+  ],
+  "image": "art/odo_v*.svg",
+  "quote": "I have a form for that.",
+  "lore": "He knows every boat by its sound.",
+  "stats": {
+   "Health": {
+    "v": 70,
+    "max": 120
+   },
+   "Attack": {
+    "v": 6,
+    "max": 30
+   },
+   "Defence": {
+    "v": 12,
+    "max": 30
+   }
+  }
+ },
+ {
+  "id": "wren",
+  "name": "Wren",
+  "title": "Map maker",
+  "group": "Travellers",
+  "meta": [
+   "Scout",
+   "Age 19"
+  ],
+  "image": "art/wren_v*.svg",
+  "quote": "The map is right. The marsh is wrong.",
+  "lore": "Draws places first and visits them later.",
+  "stats": {
+   "Health": {
+    "v": 60,
+    "max": 120
+   },
+   "Attack": {
+    "v": 20,
+    "max": 30
+   },
+   "Defence": {
+    "v": 7,
+    "max": 30
+   }
+  }
+ }
+]

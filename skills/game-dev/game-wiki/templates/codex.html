@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="%%LANG%%"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%%TITLE%%: %%GAMETITLE%%</title><link rel="stylesheet" href="site.css"></head><body>
+%%NAV%%
+<main class="cx"><h2>%%TITLE%%</h2><p class="lead">%%LEAD%%</p><div class="tools"><input type="search" id="q" placeholder="Search a name" aria-label="Search a name"><div id="tabs" class="seg"></div><div id="groups" class="seg"></div></div><p id="cnt" class="cnt" aria-live="polite"></p><div class="grid" id="gr"></div></main>
+<div class="pf" id="pf" role="dialog" aria-modal="true" aria-label="Profile" hidden></div>
+<script>
+const T=%%DATA%%,$=q=>document.querySelector(q),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),P=$('#pf')
+let tab=T[0],g='',list=[],cur=null,back=null,made=0
+const LOT=60,more=document.createElement('div'),io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting))lot()},{root:document,rootMargin:'900px'})
+const col=(t,x)=>t.colors[x.group]?` style="--g:${E(t.colors[x.group])}"`:'',para=s=>E(s).split(/\n\s*\n/).map(p=>`<p>${p}</p>`).join('')
+function draw(){$('#tabs').innerHTML=T.length>1?T.map((t,i)=>`<button data-i="${i}" aria-pressed="${t==tab}">${E(t.label)}</button>`).join(''):''
+$('#groups').innerHTML=tab.groups.length>1?['',...tab.groups].map(x=>`<button data-g="${E(x)}" aria-pressed="${x==g}">${E(x)||'All'}</button>`).join(''):'';grid()}
+function grid(){const s=$('#q').value.trim().toLowerCase();list=tab.entries.filter(x=>(!g||x.group==g)&&[x.name,x.title,x.group,...(x.meta||[])].join(' ').toLowerCase().includes(s))
+$('#cnt').textContent=list.length+' of '+tab.entries.length
+made=0;$('#gr').innerHTML=list.length?'':'<p class="none">Nobody by that name. Try fewer letters.</p>';$('#gr').after(more);lot()}
+// long lists are made in lots, the next one just before it is needed
+function lot(){io.unobserve(more);$('#gr').insertAdjacentHTML('beforeend',list.slice(made,made+LOT).map(x=>`<a class="cd" href="#${encodeURIComponent(x.id)}"${col(tab,x)}>${x.thumb?`<img loading="lazy" decoding="async" src="${x.thumb}" alt="">`:`<span class="noart">${E(x.name[0])}</span>`}<div>${E(x.name)}<small>${E([x.group,(x.meta||[])[0]].filter(Boolean).join(' · '))}</small></div></a>`).join(''));made+=LOT;if(made<list.length)io.observe(more)}
+function show(k){const t=T.find(t=>t.entries.some(x=>x.id==k)),x=t&&t.entries.find(x=>x.id==k)
+if(!x){if(!P.hidden){P.hidden=true;P.innerHTML='';const i=list.findIndex(y=>'#'+encodeURIComponent(y.id)==back);while(made<=i)lot();document.body.style.overflow='';if(back)[...document.querySelectorAll('.cd')].find(a=>a.hash==back)?.focus()}cur=null;return}
+if(t!=tab||!list.some(y=>y.id==k)){tab=t;g='';$('#q').value='';draw()}
+cur=k;back='#'+encodeURIComponent(k);const story=x.lore?para(x.lore):'<p>No story written yet.</p>'
+P.innerHTML=`<div class="big">${x.views.length?`<img decoding="async" src="${x.views[0].src}" alt="${E(x.name)}">`:`<span class="noart">${E(x.name[0])}</span>`}</div><div class="info">${x.stamp?`<span class="stamp">${E(x.stamp)}</span>`:''}<p class="meta">${E([x.group,...(x.meta||[])].filter(Boolean).join(' · '))}</p><h2>${E(x.name)}</h2>${x.title?`<p class="ti">${E(x.title)}</p>`:''}${x.quote?`<blockquote>“${E(x.quote)}”</blockquote>`:''}${x.facts?`<dl class="ft">${Object.entries(x.facts).map(([a,b])=>`<div><dt>${E(a)}</dt><dd>${E(b)}</dd></div>`).join('')}</dl>`:''}${x.spoiler?`<details class="sp"><summary>Spoilers. Open to read.</summary>${story}</details>`:story}${x.stats.length?`<h3>In battle</h3><div class="sts">${x.stats.map(s=>`<div><span>${E(s.n)}</span>${s.max?`<i><u style="width:${Math.max(0,Math.min(100,100*s.v/s.max))}%"></u></i>`:''}<b>${E(s.v)}</b></div>`).join('')}</div>`:''}${x.skills?`<h3>Skills</h3><ul class="sk">${x.skills.map(s=>`<li><b>${E(s.name)}</b>${s.cost?` <em>${E(s.cost)}</em>`:''} ${E(s.text)}</li>`).join('')}</ul>`:''}${x.views.length>1?`<h3>Pictures</h3><div class="seg mv">${x.views.map((v,i)=>`<button data-src="${v.src}" aria-pressed="${!i}">${E(v.label)}</button>`).join('')}</div>`:''}${x.note?`<p class="sticky">${E(x.note)}</p>`:''}</div><div class="x"><button data-d="-1">Previous</button><button data-d="1">Next</button><button data-d="0">Close</button></div>`
+P.setAttribute('style',(col(t,x).match(/"(.*)"/)||[])[1]||'');P.hidden=false;P.scrollTop=0;document.body.style.overflow='hidden';P.querySelector('[data-d="0"]').focus({preventScroll:true})}
+// some browsers refuse replaceState on local files, so closing never depends on it
+function go(d){if(!d){show('');try{history.replaceState(null,'',location.href.split('#')[0])}catch{location.hash='all'}return}
+const i=list.findIndex(x=>x.id==cur);location.replace('#'+encodeURIComponent(list[(i+d+list.length)%list.length].id))}
+$('#q').oninput=grid
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=T[+b.dataset.i];g='';draw()}}
+$('#groups').onclick=e=>{const b=e.target.closest('button');if(b){g=b.dataset.g;draw()}}
+P.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.src){P.querySelectorAll('.mv button').forEach(z=>z.setAttribute('aria-pressed',z==b));P.querySelector('.big img').src=b.dataset.src}else go(+b.dataset.d)}
+addEventListener('keydown',e=>{if(P.hidden)return;if(e.key=='Escape')go(0);if(e.key=='ArrowRight')go(1);if(e.key=='ArrowLeft')go(-1);if(e.key=='Tab'){const f=[...P.querySelectorAll('button,summary')],a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement==a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement==z){e.preventDefault();a.focus()}}})
+const route=()=>show(decodeURIComponent(location.hash.slice(1)));draw();addEventListener('hashchange',route);route()
+</script></body></html>

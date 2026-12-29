@@ -1,0 +1,20 @@
+{
+ "cards": [
+  {
+   "title": "Harbour level",
+   "status": "done"
+  },
+  {
+   "title": "Crew portraits",
+   "status": "done"
+  },
+  {
+   "title": "Marsh level",
+   "status": "doing"
+  },
+  {
+   "title": "Beacon level",
+   "status": "todo"
+  }
+ ]
+}

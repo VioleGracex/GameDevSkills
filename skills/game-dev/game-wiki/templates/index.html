@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="%%LANG%%"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%%GAMETITLE%%</title><link rel="stylesheet" href="site.css"></head><body>
+<header class="hero"><div class="bg"%%BG%%></div>%%FIGS%%<div class="t"><p class="kick">%%KICKER%%</p><h1>%%TITLE%%</h1><p class="tag">%%TAGLINE%%</p><div class="act">%%BUTTONS%%</div></div></header>
+%%NAV%%
+<main>%%SECTIONS%%</main>
+<footer>%%FOOT%%</footer>
+<script>
+// mark the section being read in the menu
+const N=[...document.querySelectorAll('nav.top a')].filter(a=>a.hash),io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)N.forEach(a=>a.classList.toggle('on',a.hash=='#'+x.target.id))}),{rootMargin:'-30% 0px -60% 0px'})
+document.querySelectorAll('section[id]').forEach(s=>io.observe(s))
+</script></body></html>

@@ -1,0 +1,15 @@
+{
+ "project": "My Game",
+ "out": "../MyGame_UI_Iteration_Hub.html",
+ "theme": "dark-crimson",
+ "storageKey": "mygame_ui_hub_v1",
+ "title": "My Game: UI Iteration Hub",
+ "subtitle": "Every UI iteration in one place.",
+ "links": [{"label": "GDD", "href": "../GDD/index.html"}],
+ "items": [
+  {"id": "main_menu", "title": "Main Menu", "cat": "Menus", "status": "pending", "note": "",
+   "versions": [{"label": "Main menu", "glob": "ui/main_menu_v*.jpg"}]},
+  {"id": "battle_hud", "title": "Battle HUD", "cat": "Battle HUD", "status": "iterate", "note": "Round 2: fewer panels.",
+   "versions": [{"label": "Round 1", "glob": "ui/hud_r1_*_v*.jpg", "latest": true}, {"label": "Round 2", "glob": "ui/hud_r2_v*.jpg"}]}
+ ]
+}

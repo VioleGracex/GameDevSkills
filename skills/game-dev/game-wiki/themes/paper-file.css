@@ -1,0 +1,5 @@
+/* paper-file: evening sky pages, profiles on cream paper with a rubber stamp and a sticky note. For stories and visual novels. */
+:root{--bg:#17132a;--bar:#17132af2;--panel:#231d3d;--panel2:#342c56;--line:#3d3563;--field:#8a80b0;--text:#f6ecdf;--muted:#c0b4d0;--title:#fff6e8;--accent:#ff9a55;--btn:#ff9a55;--btn-text:#1d1430;--round:2px;
+--head:Georgia,"Times New Roman",serif;--body:"Segoe UI",system-ui,sans-serif;
+--hero:linear-gradient(#3c2a5c,#c8643f 58%,#17132a 94%);--hero-shade:linear-gradient(0deg,#17132a 4%,#17132acc 30%,#17132a00 66%);--hero-side:flex-start;--hero-align:left;
+--card-text:#fff6e8;--card-sub:#ffb884;--card-shade:#17132aee;--stage:linear-gradient(#ffc9a0,#b97b9a 60%,#4b3a75);--sheet:#f1e8d6;--sheet-text:#2c2440;--sheet-accent:#a03c22;--track:#d3c6ac;--stamp:#b3323f;--note:#8fdccb;--note-text:#17332d}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UI Hubs</title><link rel="icon" href="ui_hubs.ico">
+<style>
+:root{--bg:#181b21;--panel:#22262e;--line:#383e4a;--text:#eceff4;--muted:#aab2c0;--accent:#f2b84b;--ok:#6fd3a2;--warn:#ff9d7a}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 "Segoe UI",system-ui,sans-serif}
+[hidden]{display:none!important}a{color:inherit}button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:14px 28px;border-bottom:1px solid var(--line)}
+h1{font-size:24px;margin:0;font-weight:650}#count{color:var(--muted)}
+#q{margin-left:auto;width:min(300px,100%);background:var(--panel);border:1px solid #6d7688;border-radius:6px;padding:8px 12px}#q::placeholder{color:var(--muted)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:28px 24px;padding:26px 28px 60px;max-width:1900px}
+.p{min-width:0}.p .open{display:block;text-decoration:none}
+.pic{aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;color:var(--muted)}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}.open:hover .pic{border-color:var(--accent)}
+.name{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-top:10px;font-size:19px;font-weight:620}.name span{font-size:14px;font-weight:400;color:var(--muted);white-space:nowrap}
+.meta{color:var(--muted);font-size:14px;margin-top:2px}.meta .i{color:var(--warn)}.meta .a{color:var(--ok)}.links{margin-top:4px;font-size:14px;display:flex;flex-wrap:wrap;gap:4px 16px}.links a{color:var(--accent)}
+#view{height:100%;display:flex;flex-direction:column}#view .bar{padding:8px 16px;background:var(--panel)}
+.b{background:none;border:1px solid #6d7688;border-radius:6px;padding:6px 14px;cursor:pointer;text-decoration:none}.b:hover{border-color:var(--accent)}
+#pick{background:var(--bg);border:1px solid #6d7688;border-radius:6px;padding:7px 10px;font-weight:600;max-width:60vw}#view .links{margin:0 0 0 auto;align-items:center}
+#tabs{display:flex;gap:4px;padding:0 16px;background:var(--panel);border-bottom:1px solid var(--line);overflow-x:auto}#tabs a{padding:9px 14px;text-decoration:none;color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap}#tabs a:hover{color:var(--text)}#tabs a[aria-current]{color:var(--text);font-weight:650;border-color:var(--accent)}
+iframe{flex:1;width:100%;border:0;background:var(--bg)}#none{padding:28px;color:var(--muted)}
+@media(max-width:600px){.bar{padding:12px 16px}#grid{padding:18px 16px 40px;grid-template-columns:1fr}#q{margin:0;width:100%}}
+</style></head><body>
+<div id="home"><header class="bar"><h1>UI Hubs</h1><span id="count"></span><input id="q" type="search" placeholder="Find a project" aria-label="Find a project"></header>
+<main id="grid"></main><p id="none" hidden></p></div>
+<div id="view" hidden><div class="bar"><a class="b" href="#">All projects</a><button class="b" id="prev" aria-label="Previous project">◀</button><select id="pick" aria-label="Project"></select><button class="b" id="next" aria-label="Next project">▶</button><span class="links" id="vlinks"></span></div><nav id="tabs" aria-label="Pages of this project"></nav><iframe id="frame" title="UI iteration hub"></iframe></div>
+<script>
+const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let hubs = [], last = "", shown = "";
+function stamps(h) {                                      // your own stamps live in the browser, the page's defaults in the hub
+  const c = { approved: 0, iterate: 0, pending: 0, all: 0 };
+  h.pages.forEach(p => { let mine = {}; try { mine = JSON.parse(localStorage.getItem(p.key) || "{}"); } catch (e) {} p.items.forEach(i => { c[(mine[i.id] || {}).status || i.s]++; c.all++; }); }); return c;
+}
+const label = h => h.name + (hubs.filter(x => x.name.toLowerCase() === h.name.toLowerCase()).length > 1 && h.engine ? ` (${h.engine})` : "");
+const tabList = h => [...h.pages.map((p, i) => ({ id: String(i), label: `${p.label} (${p.items.length})`, url: p.url })), ...h.docs];
+const tabs = (h, at) => tabList(h).map(t => `<a href="#${esc(h.id)}~${t.id}"${t.id === at ? ' aria-current="page"' : ""}>${esc(t.label)}</a>`).join("");
+const day = t => new Date(t * 1000).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+function grid() {
+  const q = $("#q").value.trim().toLowerCase(), l = hubs.filter(h => (h.name + " " + h.engine + " " + h.folder).toLowerCase().includes(q));
+  $("#count").textContent = hubs.length + (hubs.length === 1 ? " project" : " projects");
+  $("#grid").innerHTML = l.map(h => { const c = stamps(h), n = c.all; return `<article class="p"><a class="open" href="#${esc(h.id)}"><div class="pic">${h.cover ? `<img loading="lazy" decoding="async" src="${esc(h.cover)}" alt="">` : "No UI pictures yet"}</div><div class="name">${esc(label(h))}<span>${esc([h.version, h.engine].filter(Boolean).join(" · "))}</span></div></a>
+<div class="meta">${n} ${n === 1 ? "screen" : "screens"}${c.iterate ? ` · <span class="i">${c.iterate} to change</span>` : ""}${c.approved ? ` · <span class="a">${c.approved} approved</span>` : ""}${c.pending ? ` · ${c.pending} pending` : ""} · updated ${day(h.time)}</div><div class="links">${tabs(h)}</div></article>`; }).join("");
+  $("#none").hidden = !!l.length; $("#none").textContent = hubs.length ? "No project matches. Clear the search to see them all." : "No hubs yet. Build one with the ui-iteration-hub skill and it shows up here.";
+}
+function route() {
+  const [id, n] = decodeURIComponent(location.hash.slice(1)).split("~"), h = hubs.find(x => x.id === id), page = h && (tabList(h).find(t => t.id === n) || tabList(h)[0]);
+  $("#home").hidden = !!h; $("#view").hidden = !h; document.title = h ? label(h) + " · UI Hubs" : "UI Hubs";
+  if (!h) { shown = ""; $("#frame").removeAttribute("src"); grid(); return; }
+  $("#pick").innerHTML = [...hubs].sort((a, b) => a.name.localeCompare(b.name)).map(x => `<option value="${esc(x.id)}"${x === h ? " selected" : ""}>${esc(label(x))}</option>`).join("");
+  $("#tabs").innerHTML = tabs(h, page.id); $("#vlinks").innerHTML = `<a href="${esc(page.url)}" target="_blank">Open in its own tab</a>`;
+  if (shown !== page.url + h.time) { shown = page.url + h.time; $("#frame").src = page.url; $("#frame").onload = () => $("#frame").focus(); }
+}
+function step(n) { const t = location.hash.split("~")[1], o = [...$("#pick").options], i = $("#pick").selectedIndex; location.hash = o[(i + n + o.length) % o.length].value + (t ? "~" + t : ""); }
+window.gotHubs = l => { const s = JSON.stringify(l); if (s === last) return; last = s; const at = shown; hubs = l; if (at) shown = at; route(); };
+function load() { const s = document.createElement("script"); s.src = "hubs.js?" + Date.now(); s.onload = s.onerror = () => s.remove(); document.head.append(s); }
+$("#q").oninput = grid; $("#pick").onchange = e => location.hash = e.target.value; $("#prev").onclick = () => step(-1); $("#next").onclick = () => step(1);
+addEventListener("hashchange", route); addEventListener("focus", () => { load(); if ($("#view").hidden) grid(); }); setInterval(() => { if (!document.hidden) load(); }, 4000); load();
+</script></body></html>

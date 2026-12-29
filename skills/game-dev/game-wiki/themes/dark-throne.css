@@ -1,0 +1,5 @@
+/* dark-throne: near-black stone, crimson buttons, gold lettering. For dark fantasy. */
+:root{--bg:#0a0b10;--bar:#0a0b10f2;--panel:#151924;--panel2:#222938;--line:#2b3346;--field:#69758f;--text:#e4e8f0;--muted:#a3adbf;--title:#fff;--accent:#e6bd68;--btn:#97242b;--btn-text:#fff;--round:3px;
+--head:"Bahnschrift","Rajdhani","Arial Narrow",sans-serif;--body:"Segoe UI",system-ui,sans-serif;
+--hero:radial-gradient(60% 60% at 50% 35%,#5b4320,#1a1320 60%,#0a0b10);--hero-shade:linear-gradient(0deg,#0a0b10 4%,#0a0b10bb 32%,#0a0b1000 66%);--hero-side:center;--hero-align:center;
+--card-text:#fff;--card-sub:#e6bd68;--card-shade:#0a0b10ee;--stage:radial-gradient(70% 60% at 50% 45%,#2b2434,#0a0b10);--sheet:#0f121a;--sheet-text:#e4e8f0;--sheet-accent:#e6bd68;--track:#2b3346;--stamp:#ec7178;--note:#2b2434;--note-text:#efe4ff}

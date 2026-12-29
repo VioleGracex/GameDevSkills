@@ -1,0 +1,19 @@
+/* dark-crimson: dark fantasy look (dark slate, gold, crimson). Neutral default for any game. */
+:root {
+  --bg: #0c0f15; --text: #e6ebf2; --muted: #8b95a8; --title: #fff; --accent: #d9a441; --line: #2b3548;
+  --font-body: 'Segoe UI', system-ui, sans-serif; --font-ui: 'Segoe UI', system-ui, sans-serif;
+  --font-title: 800 18px 'Segoe UI', system-ui, sans-serif; --font-card-title: 700 14px 'Segoe UI', sans-serif; --font-note: 12px 'Segoe UI', sans-serif;
+  --head-bg: rgba(12,15,21,.94); --head-border: 1px solid #2b3548; --stats-bg: #151a24; --kbd-bg: #1b2230;
+  --pill-bg: #151a24; --pill-border: 1px solid #2b3548; --pill-text: #8b95a8; --pill-radius: 6px;
+  --pill-on-bg: #261b1e; --pill-on-border: #c23b3b; --pill-on-text: #fff;
+  --primary-bg: #2d1818; --primary-border: #d9a441; --primary-text: #d9a441;
+  --card-bg: #151a24; --card-border: 1px solid #2b3548; --card-radius: 10px; --card-shadow: none; --card-cur-shadow: 0 0 0 2px #d9a441;
+  --card-head-bg: #1b2230; --card-head-border: 1px solid #2b3548; --img-bg: #080a0e;
+  --badge-bg: rgba(12,15,21,.86); --badge-border: 1px solid #d9a441; --badge-text: #d9a441;
+  --nav-bg: #11151d; --nav-border: 1px solid #2b3548;
+  --sbtn-bg: #1b2230; --sbtn-border: 1px solid #2b3548; --sbtn-radius: 5px;
+  --ok: #7ff0b8; --ok-bg: rgba(56,184,124,.2); --warn: #ffd085; --warn-bg: rgba(226,155,56,.2); --pend: #fff; --pend-bg: rgba(139,149,168,.2);
+  --note-bg: #0e121a; --note-border: 1px solid #2b3548; --lb-bg: rgba(5,7,10,.94); --lb-bar-bg: #151a24;
+}
+.card[data-status="approved"] { border-color: rgba(56,184,124,.55); }
+.card[data-status="iterate"] { border-color: rgba(226,155,56,.65); }

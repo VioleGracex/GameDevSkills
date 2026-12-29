@@ -1,0 +1,52 @@
+/* diary-park: survival diary x vintage theme park. Cream paper, navy ink, coral red,
+   polaroid cards with washi tape, ticket pills, rubber-stamp status buttons, lined-paper notes. */
+:root {
+  --navy: #23304a; --coral: #e2475a; --cream: #f7efdc; --paper: #fffaf0; --tape: #e9b44c;
+  --bg: #e8dcc0; --text: #23304a; --muted: #7a6f5c; --title: #23304a; --accent: #d83c46; --line: #cdbb97;
+  --font-body: 'Segoe UI', system-ui, sans-serif; --font-ui: Bahnschrift, 'Arial Narrow', 'Segoe UI', sans-serif;
+  --font-title: 700 24px 'Bahnschrift Condensed', Bahnschrift, 'Arial Narrow', sans-serif; --font-card-title: 700 16px 'Bahnschrift Condensed', Bahnschrift, sans-serif;
+  --font-note: 14px/24px 'Segoe Print', 'Ink Free', 'Comic Sans MS', cursive;
+  --head-bg: var(--cream); --head-border: 0; --stats-bg: #efe4cb; --kbd-bg: var(--paper);
+  --pill-bg: var(--paper); --pill-border: 1.5px solid #d99a8e; --pill-text: var(--navy); --pill-radius: 3px;
+  --pill-on-bg: var(--coral); --pill-on-border: var(--coral); --pill-on-text: #fff;
+  --primary-bg: var(--navy); --primary-border: var(--navy); --primary-text: var(--cream);
+  --card-bg: var(--paper); --card-border: 0; --card-radius: 2px; --gap: 30px;
+  --card-shadow: 0 1px 1px #0000001a, 0 8px 18px -6px #5a3f1a55; --card-cur-shadow: 0 0 0 3px var(--coral), 0 14px 26px -8px #5a3f1a77;
+  --card-head-bg: transparent; --card-head-border: 0; --img-bg: #2a2438; --img-margin: 0 12px; --img-border: 0;
+  --badge-bg: var(--paper); --badge-border: 1.5px solid var(--coral); --badge-text: var(--accent);
+  --nav-bg: transparent; --nav-border: 0;
+  --sbtn-bg: transparent; --sbtn-border: 2px dashed #c9b893; --sbtn-radius: 4px; --stamp-tilt: rotate(-3deg);
+  --ok: #2e8a5e; --ok-bg: #2e8a5e14; --warn: #d8473a; --warn-bg: #d8473a14; --pend: #3f5f8a; --pend-bg: #3f5f8a12;
+  --note-bg: repeating-linear-gradient(#0000 0 23px, #b9c8e0 23px 24px) var(--paper); --note-border: 1px solid #e3d6b8;
+  --lb-bg: rgba(35,48,74,.93); --lb-bar-bg: var(--cream);
+}
+/* paper desk: warm paper with a faint dot grid */
+body { background: radial-gradient(#b9a77f55 1px, #0000 1.4px) 0 0/22px 22px, linear-gradient(180deg, #efe4cb, #e3d4b2); background-attachment: fixed; }
+/* header: a ticket strip, perforation dots along its bottom edge */
+header { box-shadow: 0 4px 10px -4px #5a3f1a55; }
+header:after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 12px; background: radial-gradient(circle at 50% 50%, #e3d4b2 0 4px, #0000 4.5px) 0 0/18px 12px repeat-x; }
+.brand h1:before { content: "★ "; color: var(--coral); }
+.stats { border: 0; padding-top: 14px; }
+/* pills: little admission tickets, notched ends */
+.pill, .vbtn { -webkit-mask: radial-gradient(circle at 0 50%, #0000 4px, #000 4.5px) left/51% 100% no-repeat, radial-gradient(circle at 100% 50%, #0000 4px, #000 4.5px) right/51% 100% no-repeat;
+  mask: radial-gradient(circle at 0 50%, #0000 4px, #000 4.5px) left/51% 100% no-repeat, radial-gradient(circle at 100% 50%, #0000 4px, #000 4.5px) right/51% 100% no-repeat; padding-inline: 15px; }
+.vbtn { padding-inline: 12px; }
+.arrow { background: var(--navy); color: var(--cream); border: 0; border-radius: 50%; width: 26px; }
+/* cards: polaroids, slightly turned, washi tape coloured by status */
+.card { padding-top: 6px; }
+.card:nth-child(3n+1) { rotate: -.5deg; } .card:nth-child(3n+2) { rotate: .4deg; } .card:nth-child(3n) { rotate: -.2deg; }
+.card:hover, .card.cur { rotate: 0deg; transform: translateY(-2px); }
+.card:before { content: ""; position: absolute; top: -11px; left: 50%; width: 110px; height: 24px; translate: -50% 0; rotate: -2deg; z-index: 2;
+  background: repeating-linear-gradient(45deg, #fff3 0 6px, #0000 6px 12px), var(--tape-c, var(--tape)); opacity: .88; box-shadow: 0 1px 2px #0002; }
+.card[data-status="approved"] { --tape-c: #7cc6a4; } .card[data-status="iterate"] { --tape-c: #f08a7e; } .card[data-status="pending"] { --tape-c: #e9c46a; }
+.card-head { padding: 14px 16px 8px; }
+.img-wrap { box-shadow: inset 0 0 0 1px #0000001a; }
+.ver-badge { box-shadow: 0 2px 4px #0003; }
+.count { font-family: var(--font-ui); background: var(--navy); color: var(--cream); padding: 2px 7px; border-radius: 2px; }
+.path { color: #a09276; }
+/* status buttons: rubber stamps */
+.sbtn { font-family: 'Bahnschrift Condensed', Bahnschrift, sans-serif; font-size: 12px; }
+.sbtn.active { border-style: solid; box-shadow: inset 0 0 0 1px currentColor; }
+.lightbox img { border: 10px solid var(--paper); border-bottom-width: 34px; }
+.lb-bar { border-radius: 3px; }
+.toast { background: var(--navy); color: var(--cream); }

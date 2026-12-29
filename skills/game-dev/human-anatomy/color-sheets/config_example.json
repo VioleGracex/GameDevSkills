@@ -1,0 +1,20 @@
+{
+  "out": "C:/work/color_sheets",
+  "fps": 30, "tile_px": 640,
+  "characters": [
+    {"name": "hero", "file": "C:/work/hero.fbx", "clip_files": ["C:/work/hero_handover.fbx"], "head_meshes": ["hair", "brow"]},
+    {"name": "partner", "file": "C:/work/partner.fbx", "role": "other", "location": [0, -0.7, 0], "rotation_deg": [0, 0, 180]}
+  ],
+  "props": ["cup"],
+  "prop_files": ["C:/work/cup.glb"],
+  "limits": {"spacing_cm": 45},
+  "phases": [
+    {"name": "1_reach", "actions": {"hero": "handover", "partner": "receive"}, "frames": ["start", 10, 20],
+     "areas": [{"name": "hands", "focus": ["hero:@hand_R", "partner:@hand_R"], "scale": 0.8, "views": ["front_3q", "left", "right", "above"], "xray": ["above"]}]},
+    {"name": "2_pass", "actions": {"hero": "handover", "partner": "receive"}, "frames": [30, 40, "end"],
+     "held": [{"prop": "cup", "by": "hand_R", "frames": [30, 40]}],
+     "areas": [
+       {"name": "hands", "focus": ["hero:@hand_R", "partner:@hand_R"], "scale": 0.8, "views": ["front_3q", "left", "right", "above"], "xray": ["above"]},
+       {"name": "body", "focus": ["hero:@spine", "partner:@spine"], "scale": 2.4, "views": ["left", "behind_3q"], "xray": ["left"]}]}
+  ]
+}
