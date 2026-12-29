@@ -35,7 +35,7 @@ Illustrated guide with right and wrong renders: `D:/UnrealProjects/_share/Clothe
 - **Every visible edge has thickness:** shirt 2 to 3 mm, coat 5 to 6 mm, leather 4 to 10 mm. Folded hems for close-ups. Delete inner layers deeper than about 5 cm.
 - **Weld a glTF body before copying clothes from it** (`remove_doubles`, 0.02 mm). glTF splits the mesh along UV seams, and smoothing or pushing out then opens those seams.
 - **Geometry Nodes: yes** for many small copies along a line or surface (stitches, studs, rivets, chain, braid, fringe). **No** for the garment itself, single buckles, or anything needing hand-made weights.
-- **After nodes:** Realize Instances, apply, Data Transfer the weights from the garment, one weight per stud or button, then check UVs and material slots. Realized copies come without skin weights and stay behind when the character moves.
+- **After nodes:** Realize Instances, apply, then check that every copy has skin weights (measured in Blender 5.3.1: copies placed on the garment's own points inherit them; copies placed on a separate curve or point object have none and stay behind when the character moves). Missing: Data Transfer from the garment. Then one weight per stud or button, and check UVs and material slots.
 - **Shader nodes do not export:** bake them or rebuild them in Unreal.
 - **Cloth simulation** is for finding folds on skirts, capes and loose shirts. Freeze the frame and rebuild it clean. Never for boots, belts, gloves or armour.
 - **Budgets in four-sided faces (Reallusion guideline):** shirt 3,000 to 10,000, jacket 5,000 to 12,000, long coat 5,000 to 10,000, trousers 3,000 to 7,000, gloves pair 1,000 to 3,000, boots pair 2,000 to 4,000.
