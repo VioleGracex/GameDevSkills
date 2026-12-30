@@ -12,7 +12,7 @@ Skills that run a script in `_tools/` or `_shared/` still need those folders fro
 ## Update
 Run `python sync.py`, then commit and push.
 
-## game-dev (61)
+## game-dev (62)
 
 | Skill | What it does |
 |---|---|
@@ -68,6 +68,7 @@ Run `python sync.py`, then commit and push.
 | [game-animation-integration](skills/game-dev/game-animation-integration/SKILL.md) | Wire approved clips into movement and combat. |
 | [game-audio-workflow](skills/game-dev/game-audio-workflow/SKILL.md) | Game sound bank: voices, foley, impacts, UI, ambience. |
 | [game-level-design](skills/game-dev/game-level-design/SKILL.md) | Plan a level layout, encounters or terrain. |
+| [horror-game-design](skills/game-dev/horror-game-design/SKILL.md) | Make a horror game scary: dread, sound, jump scares, tension curve, gore and age rating, hiding among people. With the 10-page horror research PDF. |
 | [game-logic-inspector](skills/game-dev/game-logic-inspector/SKILL.md) | Study how an installed PC game works, without changing it. |
 | [game-vfx-workflow](skills/game-dev/game-vfx-workflow/SKILL.md) | Game effects from reference to engine. |
 | [gameplay-visual-review](skills/game-dev/gameplay-visual-review/SKILL.md) | Check a visual change in the running game. |
