@@ -11,7 +11,7 @@ description: "Clothes, boots, armour, uniforms, hats, wigs for rigged characters
 - Flat colour was used with no cloth texture.
 - The character was never checked in a pose.
 
-**What worked on SedanCharge** (1745 soldiers and Lord Puff, accepted 3 Dec 2026), in order:
+**What worked on ExampleGame** (1745 soldiers and ExampleGame, accepted 3 Dec 2026), in order:
 1. **Good starting assets.** An artist-made, rigged, CC0 base body with a full skeleton, plus a legal clip library. Never a mannequin and never code-made anatomy.
 2. **Clothes from the body.** Each garment is a copy of the body's own surface, cut, smoothed like cloth and pushed out. It inherits the skin weights, so it bends exactly like the body.
 3. **Model what still shows anatomy.** Coat torso and welded sleeves, skirts, cuffs, epaulettes are each modelled to numbers measured from a turnaround. Weights come from the body or the cloth under the piece, then are smoothed.
@@ -21,7 +21,7 @@ description: "Clothes, boots, armour, uniforms, hats, wigs for rigged characters
 Load `human-anatomy` and `depth-fighting` too. Joint limits are in `_reference/JOINT_LIMITS.md`. All Blender runs go through `python D:/UnrealProjects/_tools/heavy_lock.py --game <Game> -- <blender ...>`. 3D work runs on Opus 5.5 high, 3 rounds per asset, then rebuild.
 
 ## First: one mesh, own piece, separate asset or picture (person's rule, 29 Dec)
-Illustrated guide with right and wrong renders: `D:/UnrealProjects/_share/ClothesGuide/Game_Clothes_Guide.pdf`. Sort every part of the turnaround into these four groups **before** modelling, and write the list on the card.
+Illustrated guide with right and wrong renders: `the clothes picture guide (PDF, not in this kit)` in this skill folder (26 pages). Sort every part of the turnaround into these four groups **before** modelling, and write the list on the card.
 
 | Group | Test | Parts |
 |---|---|---|
@@ -40,6 +40,35 @@ Illustrated guide with right and wrong renders: `D:/UnrealProjects/_share/Clothe
 - **Cloth simulation** is for finding folds on skirts, capes and loose shirts. Freeze the frame and rebuild it clean. Never for boots, belts, gloves or armour.
 - **Budgets in four-sided faces (Reallusion guideline):** shirt 3,000 to 10,000, jacket 5,000 to 12,000, long coat 5,000 to 10,000, trousers 3,000 to 7,000, gloves pair 1,000 to 3,000, boots pair 2,000 to 4,000.
 
+**Part by part** (which group each piece of a garment belongs to):
+
+| Clothing | Main group | One connected surface | Own pieces laid on top | Picture only |
+|---|---|---|---|---|
+| Boots, shoes | One surface | Upper from shaft to toe | Sole and heel, laces, eyelets, strap, buckle | Creases, small stitches |
+| Trousers | One surface | Both legs and the seat, waist to hem | Belt loops, pocket flaps, fly button | Side seams, knee wrinkles |
+| Shirt, tunic | One surface | Body and both sleeves, welded at the shoulder | Collar, cuffs, buttons, button strip | Seams, weave |
+| Jacket, coat | One surface | Collar line to hem, sleeves welded in | Lapels, cuffs, pockets, buttons, lining | Seams, small folds |
+| Gloves | One surface | Palm, back and all five fingers | Wrist strap, knuckle plate | Finger seams |
+| Short skirt, kilt | One surface | One ring at the waist, then a panel over each thigh | Belt, trim band | Fine pleats |
+| Long skirt, robe, cape | Separate asset | One clean sheet | Clasp, hem weights | Weave, stains |
+| Belt, strap | Own piece, same mesh | One band with thickness, shaped on the cloth | Buckle, loop, holes at the end | Edge stitches |
+| Armour plate | Separate asset | One plate per bone | Rivets, straps | Scratches, engraving |
+| Hood | One surface | With the garment it is sewn to | Drawstring | Seams |
+| Hat, helmet | Separate asset | Crown and brim | Band, badge, chin strap | Felt, dents |
+| Chainmail | Picture only | A plain shirt under the pattern | Edge row of real rings, only for close-ups | All the other rings |
+| Zip | Own piece, same mesh | | Slider and pull tab | Teeth, unless it is a close-up |
+
+**Delivering the outfit to Unreal:**
+
+| The game | Export | Good | Cost |
+|---|---|---|---|
+| One fixed outfit | Everything joined in one skeletal mesh, one material slot per cloth type | Cheapest to draw, nothing slips | No swapping |
+| Armour changes in play | One skeletal mesh per slot (head, top, legs, hands, feet), all on the same skeleton | Any mix of pieces | Each piece is drawn on its own |
+| Many outfits, many characters on screen | Separate pieces, merged when the outfit is chosen | Flexible and cheap to draw | Most setup, and no morph targets |
+| Helmet, holster, hat | A stiff mesh on one bone or socket | Easy to drop or throw | Cannot bend |
+
+With swappable pieces, choose fixed cut lines at the waist, wrist and shin, and make every garment obey them.
+
 ## Scripts (`.claude/skills/game-clothes/scripts/`)
 | File | What it does |
 |---|---|
@@ -47,7 +76,7 @@ Illustrated guide with right and wrong renders: `D:/UnrealProjects/_share/Clothe
 | `build_outfit.py` | A worked example. It builds trousers, shirt, lined jacket with eased sleeves and elbow folds, cuffs, collar, boots on a shoe last, belt and hat. It then trims, hides skin, sets UVs and AO, checks the clips, exports the FBX and renders 4 views. Every height comes from the bones. Copy it to `<Game>/Tools/` and change the OUTFIT block.<br>Tested on Quaternius UBC on 4 Dec 2026; its 4-view render is `example_outfit.jpg`. It is a starting scaffold, not a finished costume. In that render:<ul><li>The jacket still shows chest shape: build the torso as a modelled piece (step 5).</li><li>The belt stands off at the sides.</li><li>Trouser specks show at the boot tops: raise the boot top or trim the trousers under the boots.</li></ul> |
 | `cloth_maps.py` | Tileable cloth maps, made by us, CC0. Plain Python with numpy and PIL. Kinds: Wool (twill broadcloth), Braid (metal galloon), Hair, Linen, Lace, WigLock, Felt.<br>Run `python cloth_maps.py --out <Game>/asset-library/Textures/Original/<Hero> --prefix <Hero> [Kind ...]`.<br>It writes two maps per kind:<ul><li>`_N`: OpenGL normal. Flip green in UE.</li><li>`_M`: R occlusion, G roughness offset around 0.5, B colour variation around 0.5.</li></ul> |
 
-The original, longer SedanCharge scripts are at `F:\UnrealArchive\SedanCharge\Tools\` (not on this machine, checked 6 Dec 2026: work from `scripts/` here):
+The original, longer ExampleGame scripts are at `F:\UnrealArchive\ExampleGame\Tools\` (not on this machine, checked 6 Dec 2026: work from `scripts/` here):
 - `sc_human.py`: the whole cast, garment layers, straps, epaulettes, jabot.
 - `sc_coat.py`: the modelled 1745 coat from turnaround tables.
 - `sc_puff_v3.py`: textured cloth, wig, jabot.
@@ -62,7 +91,7 @@ Read those when a garment type is not in the example.
 ## Order of work (one character fully done before the next)
 1. **Base body and clips.** Use an artist-made rigged body with a face, eyes and a full skeleton.
    - **Body:** Quaternius Universal Base Characters (CC0, UE-named 65 bones, T pose), Microsoft Rocketbox (MIT), or a CC0/CC-BY body with its licence recorded.
-   - **Clips:** Quaternius Universal Animation Library on the same skeleton. Search `_tools/clip_catalog` first. Mixamo is fine too, except for games in `_reference/parsewave/games.txt`.
+   - **Clips:** Quaternius Universal Animation Library on the same skeleton. Search `_tools/clip_catalog` first. Mixamo is fine too, except for games in `_reference/contract/games.txt`.
    - **Reshape the body in rest pose before any garment:**
      - Slim superhero arms (×0.78 about the arm axis) and the chest.
      - Scale the head ×1.06 to ×1.08 by Head weight.
@@ -129,7 +158,7 @@ Read those when a garment type is not in the example.
     - Fix the biggest mismatch first.
 
 ## Failures already paid for (each is a check)
-- **Capes, cloaks, hoods, long coat tails:** use the baked-cloth method in `_reference/CAPE_CLOTH_PIPELINE.md` (kit `_share/cape_cloth_kit.zip`, AuditorBelow, approved 14 Dec 2026). Cloth that sits on the body (shoulders, collar, hood) rides the body's weights, never the per-frame-fitted cloth helpers, which shook at the neck.
+- **Capes, cloaks, hoods, long coat tails:** use the baked-cloth method in `_reference/CAPE_CLOTH_PIPELINE.md` (kit `_share/cape_cloth_kit.zip`, ExampleGame, approved 14 Dec 2026). Cloth that sits on the body (shoulders, collar, hood) rides the body's weights, never the per-frame-fitted cloth helpers, which shook at the neck.
 - **Sleeve as a separate cylinder:** a black ring at the shoulder and a gap in motion. Sleeves are welded or come from the body.
 - **Cut edge following the body's triangles:** reads as torn. Run `edge_smooth` on every hem.
 - **Waistcoat between the thighs:** a nappy. Use an inverted-V front hem.
@@ -155,17 +184,17 @@ Read those when a garment type is not in the example.
 
   Start a new hero with those two built in.
 
-## Where this came from (SedanCharge)
+## Where this came from (ExampleGame)
 | Session | Dates | What happened |
 |---|---|---|
 | aa570790 | 22–30 Nov | Quaternius UBC + UAL picked by a search agent (CC0, head 1/6–1/7 of height, rigged, matching clips; Rocketbox rejected for modern clothes); `sc_human.py` v2 written (commit 0fe90e7) |
 | 435863f9 | 26–27 Nov | T-86 clothes upgrade on pushed-out layers ("they could be a little better") |
 | 3377c509 | 28–29 Nov | The turning point: turnaround → modelled coat `sc_coat.py`; "looks way better" |
 | a0c8776a | 29 Nov | Same method for the General; fixed "pants above shirt" at the belly |
-| 58e9c57b / 990c5313 | 1–2 Dec | Lord Puff v3 textured cloth and `sc_puff_tex.py` maps, v4 wig |
+| 58e9c57b / 990c5313 | 1–2 Dec | ExampleGame v3 textured cloth and `sc_puff_tex.py` maps, v4 wig |
 | d3b6ec7d | 2 Dec | T-140 v5: shoulder fix (roll clamp, coat weights, correctives), folds (commit a89041d) |
 
-No session from another account was found: `.codex` has no SedanCharge hits, and `.gemini` could not be searched in full.
+No session from another account was found: `.codex` has no ExampleGame hits, and `.gemini` could not be searched in full.
 
 ## Full description (for search)
-Load before making, remaking or fixing clothes, costumes, uniforms, armour, hats or wigs on any rigged character in this folder (Blender to UE 5.8). The method that produced well-rigged, good-looking clothes on SedanCharge (accepted): an artist-made rigged base body, garments made from the body's own surface so they keep its weights, modelled pieces where anatomy shows, smoothed weights, rigid props on one bone, shoulder correctives, procedural cloth maps, posed checks. Includes the scripts.
+Load before making, remaking or fixing clothes, costumes, uniforms, armour, hats or wigs on any rigged character in this folder (Blender to UE 5.8). The method that produced well-rigged, good-looking clothes on ExampleGame (accepted): an artist-made rigged base body, garments made from the body's own surface so they keep its weights, modelled pieces where anatomy shows, smoothed weights, rigid props on one bone, shoulder correctives, procedural cloth maps, posed checks. Includes the scripts.

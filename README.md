@@ -1,18 +1,29 @@
 # Game development skills
 
-Claude Code skills for making games with Unreal, Unity and Blender.
+Skills for making games with Unreal, Unity and Blender. They work in Claude Code, Antigravity and Gemini CLI.
 
-**Keep this repo private.** Some skills are by other authors, and not all of them have a licence that allows sharing. A `LICENSE` file inside a skill belongs to its author.
+Some skills are by other authors: a `LICENSE` file or an author named inside a skill is theirs, and their terms apply.
 
 ## Install
-Copy the skill folders you want into `.claude/skills/` in your project, or into `~/.claude/skills/` for every project. Copy `_reference/` into the project root: many skills read it.
+```
+python install.py claude antigravity gemini --project D:/MyGame
+```
+Name only the programs you use. Add `--groups game-dev unreal` (or `unity`, `blender`) for engine skills, `--only <skill> <skill>` for a few, `--global` instead of `--project` for every project. Fewer skills work better: each program has limited room for the list.
+
+| Program | In a project | For every project |
+|---|---|---|
+| Claude Code | `.claude/skills/` | `~/.claude/skills/` |
+| Antigravity | `.agents/skills/` | `~/.gemini/config/skills/` |
+| Gemini CLI | `.gemini/skills/` | `~/.gemini/skills/` |
+
+A skill you changed yourself is never overwritten. `--check` tests what is installed. The reminder hooks (`hooks/` in some skills) are for Claude Code only.
 
 Skills that run a script in `_tools/` or `_shared/` still need those folders from the games PC.
 
 ## Update
 Run `python sync.py`, then commit and push.
 
-## game-dev (62)
+## game-dev (69)
 
 | Skill | What it does |
 |---|---|
@@ -21,6 +32,8 @@ Run `python sync.py`, then commit and push.
 | [human-anatomy-2d](skills/game-dev/human-anatomy-2d/SKILL.md) | Anatomy check for 2D characters: sprites, sheets, GIFs, chibi, portraits, Spine, pixel art. Load before making or judging any. Draws a red-pen fix list. |
 | [fp-hand-posing](skills/game-dev/fp-hand-posing/SKILL.md) | Hands and grips (FP Hand Studio): pose first-person hands or any character holding an item, then check contact and clipping. |
 | [fp-video-report](skills/game-dev/fp-video-report/SKILL.md) | Make a step-by-step MP4 of a first-person hand grip from its Blender file. |
+| [machines-and-buildings](skills/game-dev/machines-and-buildings/SKILL.md) | Robots, machines, buildings and stairs: joints, pistons, gears and tracks that never look disconnected; what is one mesh, which wall runs longer, no flicker at joins. Load before modelling or rigging any of them. |
+| [combat-feel](skills/game-dev/combat-feel/SKILL.md) | Combat you can read, with no clipping: attack warnings, block, parry, dodge, roll, dash; long weapons, spears, arms and jumps that never go through walls or enemies. Load before making or judging any fight or attack clip. |
 | [game-clothes](skills/game-dev/game-clothes/SKILL.md) | Clothes, boots, armour, uniforms, hats, wigs for rigged characters: what is one mesh, a separate part, a normal map or nodes. Load before making or fixing any. |
 | [skeleton-swap](skills/game-dev/skeleton-swap/SKILL.md) | Rig a new human or retarget clips: choose the skeleton once. Also for twisted arms or broken wrists after a retarget. |
 | [paired-move](skills/game-dev/paired-move/SKILL.md) | Two bodies or a body and an object moving together: hand over, open, pull, sit, grab, takedown, dock. Also for shaky or drifting interactions. |
@@ -62,13 +75,12 @@ Run `python sync.py`, then commit and push.
 | [fetch-9slice](skills/game-dev/fetch-9slice/SKILL.md) | Buttons, panels, frames, bars and icons as 9-slice PNG. |
 | [ref2assets](skills/game-dev/ref2assets/SKILL.md) | One reference picture into a full 2D and UI asset pack. |
 | [ref2game](skills/game-dev/ref2game/SKILL.md) | One reference picture into a playable game slice. |
-| [game-ui-craft](skills/game-dev/game-ui-craft/SKILL.md) | Game UI polish: HUD, menus, tooltips, micro-interactions. |
+| [game-ui-craft](skills/game-dev/game-ui-craft/SKILL.md) | UI guide: margins, spacing, theme, icons before words, HUD, menus. Load before any game UI. |
 | [game-ui-workflow](skills/game-dev/game-ui-workflow/SKILL.md) | Build a game's HUD, menus and icons from an approved concept. |
 | [web-to-ugui](skills/game-dev/web-to-ugui/SKILL.md) | Web UI design into Unity UGUI prefabs. |
 | [game-animation-integration](skills/game-dev/game-animation-integration/SKILL.md) | Wire approved clips into movement and combat. |
 | [game-audio-workflow](skills/game-dev/game-audio-workflow/SKILL.md) | Game sound bank: voices, foley, impacts, UI, ambience. |
 | [game-level-design](skills/game-dev/game-level-design/SKILL.md) | Plan a level layout, encounters or terrain. |
-| [horror-game-design](skills/game-dev/horror-game-design/SKILL.md) | Make a horror game scary: dread, sound, jump scares, tension curve, gore and age rating, hiding among people. With the 10-page horror research PDF. |
 | [game-logic-inspector](skills/game-dev/game-logic-inspector/SKILL.md) | Study how an installed PC game works, without changing it. |
 | [game-vfx-workflow](skills/game-dev/game-vfx-workflow/SKILL.md) | Game effects from reference to engine. |
 | [gameplay-visual-review](skills/game-dev/gameplay-visual-review/SKILL.md) | Check a visual change in the running game. |
@@ -78,6 +90,12 @@ Run `python sync.py`, then commit and push.
 | [img2threejs](skills/game-dev/img2threejs/SKILL.md) | Picture into a Three.js model in code. |
 | [video-watch](skills/game-dev/video-watch/SKILL.md) | Look through a video as frames and timestamps, for motion reference. |
 | [workspace-authoring](skills/game-dev/workspace-authoring/SKILL.md) | Workspace cards, report tabs and Markdown reports. |
+| [game-design-check](skills/game-dev/game-design-check/SKILL.md) | Game design check: is it fun, a new idea, one rule or mechanic, a small prototype test, boss and enemy fights, economy and upgrades, first minutes, control feel, camera for the genre. Load before building a new game's core or when play feels dull. |
+| [game-story](skills/game-dev/game-story/SKILL.md) | Game story: write or check scenes, dialogue, choices, quests and endings; find plot holes and people who know too much. |
+| [game-translate](skills/game-dev/game-translate/SKILL.md) | Translate a game: text IDs, placeholders, subtitles, Arabic and right-to-left, fonts with missing letters. Has a checker script. |
+| [game-online](skills/game-dev/game-online/SKILL.md) | Multiplayer and accounts: co-op, host or server, lobby, rejoin, host leaves, login, cloud saves, cheating. Load before network code. |
+| [game-release](skills/game-dev/game-release/SKILL.md) | Release a game: market check, Steam, Google Play and itch page, capsule sizes, trailer, build check, purchases, ads, publisher offer. |
+| [horror-game-design](skills/game-dev/horror-game-design/SKILL.md) | Make a horror game scary: dread, sound, jump scares, tension curve, gore and age rating, hiding among people. With the 10-page horror research PDF. |
 
 ## unreal (54)
 
@@ -101,7 +119,6 @@ Run `python sync.py`, then commit and push.
 | [ue-tool-rigify](skills/unreal/ue-tool-rigify/SKILL.md) | Rig a generated or scanned humanoid with Rigify for Unreal. |
 | [ue-tool-surge-xt](skills/unreal/ue-tool-surge-xt/SKILL.md) | Synthesised game sounds, loudness and click checks (Surge XT). |
 | [ue-tool-unreal-insights](skills/unreal/ue-tool-unreal-insights/SKILL.md) | Low fps: find what a frame costs with Unreal Insights. |
-| [ue-settings-and-power](skills/unreal/ue-settings-and-power/SKILL.md) | Settings menus and optimization: sliders that do nothing, sound too quiet, 60 fps that is not smooth, high power use. |
 | [ue5-pcg-building](skills/unreal/ue5-pcg-building/SKILL.md) | Modular buildings with PCG and Shape Grammar. |
 | [unhobblex-physics-perf](skills/unreal/unhobblex-physics-perf/SKILL.md) | Physics hitches: debris, cloth, fluid and sleeping bodies (Unreal, Unity). |
 | [ue-akil-character-movement](skills/unreal/ue-akil-character-movement/SKILL.md) | Copy of ue-character-movement with our folder's rules on top. |
@@ -137,8 +154,9 @@ Run `python sync.py`, then commit and push.
 | [ue-testing-debugging](skills/unreal/ue-testing-debugging/SKILL.md) | Automation tests, logs, asserts, crash debugging. |
 | [ue-ui-umg-slate](skills/unreal/ue-ui-umg-slate/SKILL.md) | UMG, Slate, CommonUI, focus and input modes. |
 | [ue-world-level-streaming](skills/unreal/ue-world-level-streaming/SKILL.md) | World Partition, level streaming, travel. |
+| [ue-settings-and-power](skills/unreal/ue-settings-and-power/SKILL.md) | Settings menus and optimization: sliders that do nothing, sound too quiet, 60 fps that is not smooth, high power use. |
 
-## unity (22)
+## unity (23)
 
 | Skill | What it does |
 |---|---|
@@ -157,6 +175,7 @@ Run `python sync.py`, then commit and push.
 | [fetch-9slice](skills/unity/fetch-9slice/SKILL.md) | Buttons, panels, frames, bars and icons as 9-slice PNG. |
 | [fp-hand-posing](skills/unity/fp-hand-posing/SKILL.md) | Hands and grips (FP Hand Studio): pose first-person hands or any character holding an item, then check contact and clipping. |
 | [game-clothes](skills/unity/game-clothes/SKILL.md) | Clothes, boots, armour, uniforms, hats, wigs for rigged characters: what is one mesh, a separate part, a normal map or nodes. Load before making or fixing any. |
+| [game-ui-workflow](skills/unity/game-ui-workflow/SKILL.md) | Build a game's HUD, menus and icons from an approved concept. |
 | [ground-check](skills/unity/ground-check/SKILL.md) | Props planted in the ground: floating, sunk, tilted or clipping plants, poles, rocks, stalls; dropped weapons and corpses. Load before placing props or writing drop and death code. |
 | [lane-coordinator](skills/unity/lane-coordinator/SKILL.md) | Lanes and the heavy queue: long waits, slow PC, "how long will this take". Load before queueing more than one heavy job. |
 | [nav-check](skills/unity/nav-check/SKILL.md) | Bots and enemies walking: stuck, bunched up, lost, and ways out of the map. Load before writing how they move and after any layout change. |

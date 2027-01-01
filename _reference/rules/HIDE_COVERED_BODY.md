@@ -1,6 +1,6 @@
 # Hiding body parts under clothes and armour (every character; person's rule, 15 Dec)
 
-**The rule:** where clothes or armour cover the body completely, that part of the body is not drawn. A body that stays under its clothes always pokes through somewhere: a knee in a stride, a shoulder in a swing. The other cause of see-through clothes is a garment with inside-out faces: TerracottaTail's kilt let the thighs show from behind. Shipped games solve this by hiding the covered body, never by hoping the gap holds.
+**The rule:** where clothes or armour cover the body completely, that part of the body is not drawn. A body that stays under its clothes always pokes through somewhere: a knee in a stride, a shoulder in a swing. The other cause of see-through clothes is a garment with inside-out faces: ExampleGame's kilt let the thighs show from behind. Shipped games solve this by hiding the covered body, never by hoping the gap holds.
 
 ## How games do it (research, 15 Dec)
 | Method | How it works | Used in | When we use it |
@@ -36,7 +36,7 @@ Use `clothes_lib.Ctx.hide_body` in `.claude/skills/game-clothes/scripts/`. Like 
 4. Keep Nanite off on skeletal meshes: Nanite ignores `ShowMaterialSection` (UE-369410).
 
 ## Checks before calling it done
-- **In game, not Blender** (TerracottaTail: the kilt looked solid in Blender and was see-through in game). Check the play camera, front, side, back, from above and below, plus the widest pose of each clip.
+- **In game, not Blender** (ExampleGame: the kilt looked solid in Blender and was see-through in game). Check the play camera, front, side, back, from above and below, plus the widest pose of each clip.
 - `clothes_lib.poke_through` on 6 to 7 frames of every clip reports 0 body vertices outside the cloth.
 - Look into every opening from the play camera: no hollow body, no missing back faces.
 - With runtime regions, take one still before and one after each gear change: no hole, no poke-through, no frame where both show.

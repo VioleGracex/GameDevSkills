@@ -5,7 +5,7 @@ description: "Make a horror game scary: dread, sound, jump scares nobody sees co
 
 # Horror game design
 
-Pictures, sources and explanations: `horror_chapter.pdf` in this folder, 10 pages, printed page numbers 53 to 62 (PDF page = printed number minus 52). It is chapter 15 of `_reference/visual_guide/Visual_Prompt_Guide_v5.pdf` on the games PC, where chapter 8 (pages 26 to 29) has the horror picture words. Read the page that matches the work, not the whole PDF.
+Pictures, sources and explanations: `the horror picture guide (PDF, not in this kit)` in this folder, 10 pages, printed page numbers 53 to 62 (PDF page = printed number minus 52). It is chapter 15 of `_reference/visual_guide/the visual picture guide (PDF, not in this kit)` on the games PC, where chapter 8 (pages 26 to 29) has the horror picture words. Read the page that matches the work, not the whole PDF.
 
 | Work | Printed page |
 |---|---|

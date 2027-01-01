@@ -1,9 +1,11 @@
 Full text of these CLAUDE.md sections, moved here word for word on 2026-12-22. CLAUDE.md keeps the short form. Both apply; paths are relative to the games root.
 
-> **New projects (27 Dec):** steps 1 to 7 are the working order; skip `idea.json`, review stops, autoplay, submission and packaging. Those are for the games in `_reference/parsewave/games.txt`.
+> **New projects (27 Dec):** steps 1 to 7 are the working order; skip `idea.json`, review stops, autoplay, submission and packaging. Those are for the games in `_reference/contract/games.txt`.
+
+**Helpers, robots, workers or an incremental game:** read `HELPERS_AND_UPGRADES.md` before the balance is written. The player always stays worth playing.
 
 ## New game: order of work
-Read `_reference/PRE_TEST_CHECKLIST.md` and `_reference/SocksAndSuspects_retro/KICKOFF_CHECKLIST.md` first. Run `games_ledger.py find` before building any system. Every pre-test item is fixed or checked before the person's first test.
+Read `_reference/PRE_TEST_CHECKLIST.md` and `_reference/ExampleGame_retro/KICKOFF_CHECKLIST.md` first. Run `games_ledger.py find` before building any system. Every pre-test item is fixed or checked before the person's first test.
 1. **Project.** A C++ project in `<games folder>/<GameName>/`: letters and numbers only, starts with a letter, **at most 20 characters** (shorten long titles, keep the display title). Then `git init`, the shared `.gitignore` and a first local commit. Never push, create the GitHub repo or set `origin`: the person publishes with GitHub Desktop (File > Add local repository > Publish, private). Put that in the kanban's "need from you". Then switch on the anatomy gate (`_tools/anatomy_gate.py init`) and the v1 gate (`python _tools/v1_gate.py <Game> init`; checks in `_reference/V1_ACCEPTANCE_CHECKLIST.md`). Build in its 7 milestones (`_reference/V1_MILESTONES.json`): `v1_gate.py <Game> milestone` shows where the game is, and `check --stage M1`..`M7` must pass before the next milestone starts.
 2. **README.** Premise, the idea's text, how it differs from earlier games, and a rules table (rule, win, lose, restart, edge case, expected result).
 3. **Level first, then the hero model (person's rule, 18 Dec):** block out and dress the level first: it sets the style, scale, colours and the moves the hero needs (stairs, ledges, doors, cover). Then build or pick the hero to fit it (compare three renders, choose yourself) before any hero code. Stand-in offsets break on the real mesh.

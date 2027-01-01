@@ -15,17 +15,17 @@ Use this skill whenever the user asks for:
 
 ## 1. Quick CLI Commands
 
-The standalone tool is installed outside Unity at `D:\OuikiDev\UIShapeStudio\`.
+The standalone tool is installed outside Unity at `D:\VioleGracexDev\UIShapeStudio\`.
 
 ### A. Search 5,200+ Presets & Icons
 ```powershell
-node D:\OuikiDev\UIShapeStudio\cli.js search "<search terms>" [--category <category>] [--limit 10]
+node D:\VioleGracexDev\UIShapeStudio\cli.js search "<search terms>" [--category <category>] [--limit 10]
 ```
 *Categories*: `Basic`, `Panels`, `Buttons`, `Cards`, `Inventory`, `Frames`, `Bars`, `Tabs`, `Banners`, `Badges`, `Angled`, `Dividers`, `Icons`, `Custom`
 
 ### B. Fetch an Existing Preset (/Fetch_9slice)
 ```powershell
-node D:\OuikiDev\UIShapeStudio\cli.js fetch "<preset_id_or_keyword>" --out "<target_png_path>"
+node D:\VioleGracexDev\UIShapeStudio\cli.js fetch "<preset_id_or_keyword>" --out "<target_png_path>"
 ```
 * Generates a crisp base-white PNG asset.
 * Automatically creates `<target_png_path>.meta` with the exact 9-slice `spriteBorder: {x: L, y: B, z: R, w: T}` already set!
@@ -33,21 +33,21 @@ node D:\OuikiDev\UIShapeStudio\cli.js fetch "<preset_id_or_keyword>" --out "<tar
 
 ### C. Create a Custom Procedural 9-Slice Shape
 ```powershell
-node D:\OuikiDev\UIShapeStudio\cli.js create --algo <algorithm> --width <w> --height <h> --radius <r> --stroke <s> --mode <mode> --out "<target_png_path>"
+node D:\VioleGracexDev\UIShapeStudio\cli.js create --algo <algorithm> --width <w> --height <h> --radius <r> --stroke <s> --mode <mode> --out "<target_png_path>"
 ```
 *Algorithms*: `RoundedRectangle`, `Rectangle`, `Pill`, `Capsule`, `BeveledRectangle`, `ChamferedRectangle`, `DoubleCutCorner`, `Hexagon`, `Octagon`, `Shield`, `Ribbon`, `Chevron`
 *Modes*: `Filled`, `Outline`, `DoubleOutline`, `Inset`
 
 ### D. Find and Copy Game Icons
 ```powershell
-node D:\OuikiDev\UIShapeStudio\cli.js icon "<keyword>" --out "<target_png_path>"
+node D:\VioleGracexDev\UIShapeStudio\cli.js icon "<keyword>" --out "<target_png_path>"
 ```
 
 ### E. Launch Standalone Desktop Web GUI
 ```powershell
-node D:\OuikiDev\UIShapeStudio\cli.js gui
+node D:\VioleGracexDev\UIShapeStudio\cli.js gui
 ```
-Or run `D:\OuikiDev\UIShapeStudio\launch.bat` directly.
+Or run `D:\VioleGracexDev\UIShapeStudio\launch.bat` directly.
 
 ---
 

@@ -5,7 +5,7 @@ description: "Work on one game from its kanban: /game-work <Game>."
 
 # /game-work <Game>
 
-The argument is the game's folder name in D:/UnrealProjects (e.g. `SkimmingForTheSpring`). If it is missing, list the
+The argument is the game's folder name in D:/UnrealProjects (e.g. `ExampleGame`). If it is missing, list the
 folders that have `Docs/coordination/tasks.json` and ask which one.
 
 The split saves Claude tokens. **Claude:** game plan, level layout, 3D models, rigs, hand-keyed animation, level build

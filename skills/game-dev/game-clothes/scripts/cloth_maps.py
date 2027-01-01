@@ -1,5 +1,5 @@
 """Tileable procedural cloth maps (numpy + PIL), made by us: CC0, ship them in asset-library.
-From SedanCharge's sc_puff_tex.py (Lord Puff v3-v5, accepted).
+From ExampleGame's sc_puff_tex.py (ExampleGame v3-v5, accepted).
 
 Run:  python cloth_maps.py --out <Game>/asset-library/Textures/Original/<Hero> --prefix <Hero> [Kind ...]
 Writes <out>/T_<prefix><Kind>_N.png (OpenGL normal, green up; tick "Flip Green Channel" in UE) and

@@ -94,7 +94,7 @@ FINGERS = ("index", "middle", "ring", "pinky")
 
 def rest_box(m):
     """corners of a mesh at rest, from its points: right after a centimetre FBX import m.bound_box is stale and read a
-    1.77 m person as 0.58 m, so every stretch looked three times too long (BallastTrial, 22 Dec, person approved)"""
+    1.77 m person as 0.58 m, so every stretch looked three times too long (ExampleGame, 22 Dec, person approved)"""
     co = np.empty(len(m.data.vertices) * 3, np.float32); m.data.vertices.foreach_get("co", co); co = co.reshape(-1, 3)
     if not len(co): return []
     a, b = co.min(0), co.max(0)
@@ -271,14 +271,14 @@ class Skin:
 def limb_radius(rig, skin, bone, axis, above_only=False, other=None):
     """(mean radius, how far the joint sits from the middle) of the skin ring round a joint at rest.
     above_only (ankle): measure the shin ring just above the joint; a ring centred on the ankle also cuts the
-    instep and heel, whose forward bulge put real ankles 72-78% 'off the middle' (SodiumSwell, 14 Dec, person approved)."""
+    instep and heel, whose forward bulge put real ankles 72-78% 'off the middle' (ExampleGame, 14 Dec, person approved)."""
     c = np.array(rig.rest[bone]); d = np.array(axis); v = skin.rest - c
     along = v @ d; off = v - np.outer(along, d); rad = np.linalg.norm(off, axis=1)
     band = ((along < 0) & (along > -rig.size * 0.024)) if above_only else (np.abs(along) < rig.size * 0.012)
     near = band & (rad < rig.size * 0.09)
     if other is not None:  # paired limb (knee/ankle beside its twin): keep only skin closer to this limb's axis than the twin's,
         v2 = skin.rest - np.array(other); off2 = v2 - np.outer(v2 @ d, d)  # or close-standing feet put the other leg in the ring
-        near &= rad < np.linalg.norm(off2, axis=1)  # (false 'joint near skin' on 4 RollForRealms bodies, 16 Dec, person approved)
+        near &= rad < np.linalg.norm(off2, axis=1)  # (false 'joint near skin' on 4 ExampleGame bodies, 16 Dec, person approved)
     if near.sum() < 6: return None, None
     mid = (off[near].max(0) + off[near].min(0)) / 2
     return float(np.linalg.norm(off[near] - mid, axis=1).mean()), float(np.linalg.norm(mid))
@@ -451,7 +451,7 @@ class BodyFit:
                 b = base.arm.data.bones.get(bn); arm = False
                 while b is not None:
                     # hanging cape and cloak cloth is not body: it made a 34 cm wide pair of legs 77 cm wide, so sound walks failed
-                    # the knee and hand-in-hips rules (CoalPotFrozenRidge, 22 Dec, person approved)
+                    # the knee and hand-in-hips rules (ExampleGame, 22 Dec, person approved)
                     if b.name in armb or re.match(r"(cape|cloak)([_.\- ]|\d|$)", b.name, re.I): arm = True; break
                     b = b.parent
                 if not arm: pts.append(M @ v.co)
@@ -520,7 +520,7 @@ def check_clips(files):
         limb[n] = (role, s, rest.inverted() @ dw)
         # JOINT_LIMITS counts swing and twist from the anatomical neutral (upper arm hanging, thigh down), never from
         # the rig's rest: a T-pose rest made every hanging or overhead arm "over the limit" and the bake bent clean
-        # clips to pass (Deadstep, 18 Dec, person approved). Bones whose rest is already neutral are unchanged.
+        # clips to pass (ExampleGame, 18 Dec, person approved). Bones whose rest is already neutral are unchanged.
         if role in ("upperarm", "thigh"):
             neutral[n] = (Ri @ Vector((0, 0, -1))).normalized(); dn = -U
         else:
@@ -579,7 +579,7 @@ def check_clips(files):
             if hasattr(a2.animation_data, "action_slot") and act.slots and not a2.animation_data.action_slot: a2.animation_data.action_slot = act.slots[0]
             f0, f1 = (int(round(x)) for x in act.frame_range); worst, prev, unit, qprev = {}, {}, None, {}
             # a clip file may store bones with other rest axes (roll) than the approved rig: re-express every pose in
-            # the rig's bone axes, or a constant roll offset reads as a huge twist (CombatMegaPack, 19 Dec: hand 74 deg)
+            # the rig's bone axes, or a constant roll offset reads as a huge twist (ExampleGame, 19 Dec: hand 74 deg)
             # clip files from Blender/UE store a posed bind ("rebind using time zero pose"): a clip's own rest is
             # NOT the skeleton rest, so poses are judged absolutely against the approved rig (same bone axes).
             # 19 Dec: a per-clip rest correction here made faults vanish or appear falsely; never re-add it.

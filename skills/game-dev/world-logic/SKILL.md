@@ -56,16 +56,16 @@ Both answers must be yes. Numbers and layouts: `_reference/rules/CAMERA_SPACE_LA
 ## 3. Faults found in our games (check these first)
 | Game | Note | Rule it breaks |
 |---|---|---|
-| PriceOnYourHead | cover block's top floating; backpack glass not attached to its base | held up |
-| PriceOnYourHead | gangway stair overlapping the boat as it leaves; boat sliding, no wake | behaves |
-| PriceOnYourHead | backpack already on the boat before he brought it | behaves (state matches story) |
-| FrostOnTheAllotment | sprinkler watering concrete, pipe joined to no supply; pumpkin off its stem | connected |
-| FrostOnTheAllotment | "objects placed merely to fill empty spaces"; rooftop needs logical boundaries | why here, edges |
-| FeatherDaedalusKept | wooden blocks and pots floating; flying ropes; platforms set on windows | held up, reached |
-| SocksAndSuspects | a rod floating, attached to nothing | held up |
-| ExorcistsCut | red box sticking out of the wall; lamp too low for the room | why here, scale |
-| ExorcistsCut / GrannyHatchback | empty lot, empty far land, bland streets; cars unlike real ones | fits (busy setting looks busy), scale |
-| SphinxTapsTwice | item respawning floating higher | held up, arrivals |
+| ExampleGame | cover block's top floating; backpack glass not attached to its base | held up |
+| ExampleGame | gangway stair overlapping the boat as it leaves; boat sliding, no wake | behaves |
+| ExampleGame | backpack already on the boat before he brought it | behaves (state matches story) |
+| ExampleGame | sprinkler watering concrete, pipe joined to no supply; pumpkin off its stem | connected |
+| ExampleGame | "objects placed merely to fill empty spaces"; rooftop needs logical boundaries | why here, edges |
+| ExampleGame | wooden blocks and pots floating; flying ropes; platforms set on windows | held up, reached |
+| ExampleGame | a rod floating, attached to nothing | held up |
+| ExampleGame | red box sticking out of the wall; lamp too low for the room | why here, scale |
+| ExampleGame / ExampleGame | empty lot, empty far land, bland streets; cars unlike real ones | fits (busy setting looks busy), scale |
+| ExampleGame | item respawning floating higher | held up, arrivals |
 
 ## 4. Walk the real level
 Free camera in the running game, never code. One frame per row: `Review/v1/logic/<kind>.jpg`, showing the answer
@@ -117,7 +117,7 @@ Rejected: a 3 m flesh picture printed over the flagstones of a 280 m hall. The s
 3. A clean score is not a pass by itself: a flat or badly lit frame also scores low. The eye decides.
 
 ## 4d. Realism & physics specification (never say "make it realistic" or "apply real physics")
-When building, fixing, or briefing a level, material, water, light, vehicle, or crash in **Unreal, Unity, Blender, or Three.js**, name the exact rendering, shader, or physics technique. Vague requests (*"make it realistic"*, *"better textures"*, *"make it shiny"*, *"apply real physics"*, *"make it beautiful"*, *"8K/photorealistic"*) force the tool or artist to guess. Full wording and worked examples: `D:/UnrealProjects/_share/VisualPromptGuide/Visual_Prompt_Guide_v4.pdf` (Chapter 14).
+When building, fixing, or briefing a level, material, water, light, vehicle, or crash in **Unreal, Unity, Blender, or Three.js**, name the exact rendering, shader, or physics technique. Vague requests (*"make it realistic"*, *"better textures"*, *"make it shiny"*, *"apply real physics"*, *"make it beautiful"*, *"8K/photorealistic"*) force the tool or artist to guess. Full wording and worked examples: `D:/UnrealProjects/_share/VisualPromptGuide/the visual picture guide (PDF, not in this kit)` (Chapter 14).
 
 **Real-time rendering & shaders (pick only what the scene needs; check GPU cost):**
 | Fault / goal | Technique to specify | Cost / caveat |
@@ -202,6 +202,8 @@ Several worlds (1b): the top `## Premise rules` is the game premise, and each `#
 - Explaining a fault away with invented lore. Only what the idea names counts.
 - Checking only what the hero touches. Background pieces are judged too.
 - Fixing one spot instead of the placement rule or system that made it: the same fault repeats elsewhere.
+
+**Building walls, stairs or machines:** which piece is one mesh, which side runs longer at a join and how moving parts stay joined is in the `machines-and-buildings` skill.
 
 ## Full description (for search)
 Load when the person types /world-logic, or before laying out or dressing a level, placing buildings, bridges, stairs, doors, lights, props, spawn points, vehicles or moving parts, and before judging a level, in any 3D game (2D: world-logic-2d). Checks that every structure makes sense inside the idea's premise (why it is there, who uses it, what holds it up, how it is reached, what it connects to, whether it fits and behaves logically, and whether plants, poles and props are properly planted in the ground: runs the ground-check tool). Three modes, low / default / intense. Fills v1 gate item WD-11 (`v1_gate.py <Game> run logic`). Also holds the rules for floors, terrain and grown layers (flesh, moss, lava, snow) and tile_check.py, which finds visible repeats.

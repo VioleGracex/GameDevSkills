@@ -4,7 +4,7 @@ description: "Where to get models, textures, sounds, music, fonts, with licences
 ---
 
 > **Our rules first (D:/UnrealProjects/CLAUDE.md wins on any conflict).** Installed from AKIL3333/UE-Games (commit 66ec850, no LICENSE: internal use only, never ship its files in a game ZIP or asset library). Its `.sh` scripts are Linux; on this PC run them from Git Bash only after checking paths, and send every build, editor, Blender or render job through `_tools/heavy_lock.py`.
-> **Licence first:** use an asset only if its licence allows a commercial game, and note source and licence in `CREDITS.md`. Fab, Mixamo, MetaHuman and AI-made assets are allowed in new projects (never shared as raw files), whatever the ban lists below say. Not for games in `_reference/parsewave/games.txt`.
+> **Licence first:** use an asset only if its licence allows a commercial game, and note source and licence in `CREDITS.md`. Fab, Mixamo, MetaHuman and AI-made assets are allowed in new projects (never shared as raw files), whatever the ban lists below say. Not for games in `_reference/contract/games.txt`.
 
 # Asset sources
 

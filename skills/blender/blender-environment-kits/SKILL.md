@@ -46,5 +46,7 @@ scripts/kit_check.py -- --objects SM_Wall_4m SM_Floor_4m SM_Door_4m --grid 0.5 -
 - Huge Poisson counts are slow. Scatter per tile/area, or lower the density in the viewport and raise it for renders.
 - Validate terrain + scatter with `blender-asset-qa` (floating instances on cliffs, z-fighting decals) and `blender-game-optimization` (instances, LODs, draw calls).
 
+**Moving parts, buildings and stairs:** load `machines-and-buildings` too (joints that stay closed, one mesh or separate parts, which side runs longer).
+
 ## Full description (for search)
 Game environments in Blender 5.3 - terrain from noise or heightmaps (erosion, terraces, play areas, slope/height materials, 16-bit heightmaps + splat maps for UE/Unity), biome scatter by slope/height/mask with Poisson spacing, modular kit metrics and validation (grid, pivots, seams, texel density). Use for levels, landscapes, forests, modular buildings, dungeons.

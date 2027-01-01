@@ -1,6 +1,6 @@
 Full text of these CLAUDE.md sections, moved here word for word on 2026-12-22. CLAUDE.md keeps the short form. Both apply; paths are relative to the games root.
 
-> Autoplay, submit page and review-stop lines are for the games in `_reference/parsewave/games.txt`. New projects follow "New projects: what stays" in `CLAUDE.md`.
+> Autoplay, submit page and review-stop lines are for the games in `_reference/contract/games.txt`. New projects follow "New projects: what stays" in `CLAUDE.md`.
 
 ## How to work
 - **Lane titles show the game (person's rule, 14 Dec):** when a lane session starts on a game, it renames itself `Lane N · <Game> · <task in 2-4 words>` (mcp__ccd_session_mgmt__set_session_title with "self"), and renames again when it switches games.

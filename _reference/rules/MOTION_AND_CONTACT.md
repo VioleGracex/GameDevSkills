@@ -1,6 +1,6 @@
 # Motion and contact: no gliding, personal space, knockdowns (person's rule, 18 Dec)
 Applies to every character, enemy, animal and creature in every game, player and AI alike.
-Evidence: LeadboundVigil 18 Dec (husks inside the first-person camera, `_reference/anatomy_gallery/97_*`), DeadboltMotel 17 Dec (reversed fall clip used as get-up, body through the ground), SmudgeAndSheaf and FatesMiddleManager moderators ("gliding").
+Evidence: ExampleGame 18 Dec (husks inside the first-person camera, `_reference/anatomy_gallery/97_*`), ExampleGame 17 Dec (reversed fall clip used as get-up, body through the ground), ExampleGame and ExampleGame reviewers ("gliding").
 
 ## 1. No gliding: a body moves only as fast as its clip's feet
 Every clip that is not a walk/run cycle (stagger, hit react, attack, charged attack, wind-up, recovery, cast, interact) owns the body's movement while it plays.
@@ -12,7 +12,7 @@ Every clip that is not a walk/run cycle (stagger, hit react, attack, charged att
 - **Check:** log `QA-VIOLATION glide <actor> <clip> <cm/s>` when the capsule moves faster than 20 cm/s more than the clip's measured foot speed while a non-locomotion clip plays, or any planted foot slides > 2 cm.
 
 ## 1b. Walk and run cycles: the legs match the ground (person's rule, 22 Dec)
-Evidence: SixChargesOfPowder 22 Dec, enemies "running in place": the run's legs moved about four times faster than the enemy covered ground, because the clip speed written in the code was wrong. Two faults, one cause: legs too fast = running on the spot; legs too slow = gliding.
+Evidence: ExampleGame 22 Dec, enemies "running in place": the run's legs moved about four times faster than the enemy covered ground, because the clip speed written in the code was wrong. Two faults, one cause: legs too fast = running on the spot; legs too slow = gliding.
 - **Measure, never guess:** each gait's own speed is how fast the planted foot sweeps back under the body at rate 1, in cm/s, read frame by frame in Blender on the final mesh at its in-game scale. Not the clip's name, its source page or the average over a flight phase. Write it beside the clip name in code with the date and how it was measured.
 - **Play rate = real ground speed / the clip's own speed,** updated every frame from the body's actual velocity, not the wanted speed (a blocked enemy stops its legs).
 - **Rate stays between 0.8 and 1.3.** Outside that, use another gait, change the move speed or refit the stride in Blender. Never let a clamp hide it: a rate sitting on its clamp means the feet no longer match the ground.
@@ -23,6 +23,7 @@ Evidence: SixChargesOfPowder 22 Dec, enemies "running in place": the run's legs 
 - **Check:** at each speed the game uses, log ground speed, clip speed, rate and planted-foot slide. `QA-VIOLATION foot-pace <actor> <clip> <rate>` when the rate is on its clamp or outside 0.8 to 1.3 for more than 0.3 s, or a planted foot slides over 2 cm. Then a 12-frame side strip with a fixed camera and a mark on the ground: the planted foot stays on its mark, and the body passes over it.
 
 ## 2. Personal space in fights
+- **Anything that reaches past the capsule** (long weapon, stretched arm, jump, lunge, dash, roll): `WEAPON_CLIPPING.md` and the shared `ReachGuard`.
 - **Stop distance:** an enemy stops at (its radius + the target's radius + 10 cm) or at the range its attack really reaches, whichever is larger. It never keeps pushing once in range: it plants, attacks or circles.
 - **Bodies block.** Every character capsule blocks every other character (Pawn vs Pawn = Block); no overlap-only enemies. Crowds use avoidance (RVO or detour crowd) so they never stack into one spot.
 - **Attack clips stay outside the target.** No limb or weapon enters the target's capsule except the hit frame's contact, and then by at most 5 cm. Check each attack clip from the side at the stop distance.
@@ -72,7 +73,7 @@ The other half of section 4. For anything that can hit or miss: melee, shots, th
 - **Check:** loot 5 things quickly, take 5 hits quickly, press attack 10 times quickly, hit 3 enemies at once. Look at 12-frame strips of the joins, and listen to the sound of each burst.
 
 ## 5b. Fast taps never push a held item into anything (person's rule, 27 Dec)
-"if i spam WWWWW ADD movement there is not enough time for blend to retract spear" (ScarletPierHunt: the spear went up to 91 cm into a fountain and 60 cm into a ramp).
+"if i spam WWWWW ADD movement there is not enough time for blend to retract spear" (ExampleGame: the spear went up to 91 cm into a fountain and 60 cm into a ramp).
 **Cause:** each tap restarts the arm blend half way, so the item hangs between two holds; the wall check looked only ahead of the hand, never at the back end; the lift was an ease that lost the race.
 Every third-person game with a long held item (spear, rifle, staff, two-hander, tool):
 - **One steady hold while tapping.** A second change of the move keys within 0.4 s, or something solid within the item's reach (where he looks or wants to go), keeps one upright carry for 0.5 s more. Only the legs change clips.
@@ -81,7 +82,7 @@ Every third-person game with a long held item (spear, rifle, staff, two-hander, 
 - **Trace the drawn triangles**, the same as the detector does, and try leaning back when a ledge is over the hand.
 - **Detection:** in test runs trace both halves of the drawn item every frame against the drawn triangles. More than 2 cm inside for 3 frames logs `QA-VIOLATION pike-clip` (name it after the item). Any one fails the run.
 - **The test:** real key events, taps of 3 to 9 frames mixed with holds of 16 to 30, in W, A, S and D; at a wall, up, down and across a ramp, and on guard at a wall. Holding W alone never shows this fault.
-Working code: `ScarletPierHunt/Source/ScarletPierHunt/Private/SPHFighter.cpp` (`WatchKeys`, `PlaceWeapon`, `ShaftInside`, `WatchShaft`), test scenes G to K in `SPHMoveTest.cpp`. First person: `_shared/FPHoldGuard`.
+Working code: `ExampleGame/Source/ExampleGame/Private/SPHFighter.cpp` (`WatchKeys`, `PlaceWeapon`, `ShaftInside`, `WatchShaft`), test scenes G to K in `SPHMoveTest.cpp`. First person: `_shared/FPHoldGuard`.
 
 ## 6. Every clip knows the room it needs (person's rule, 23 Dec)
 Evidence: the person keeps seeing kicks that carry the body into a wall instead of bouncing off it, and bodies that fall backwards into walls and floors. One cause: the capsule guards only the root, while the clip moves the body away from it. This is planned when a clip is ADDED (M4), not found at the end.

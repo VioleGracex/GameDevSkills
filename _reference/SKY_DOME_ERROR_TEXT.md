@@ -1,6 +1,6 @@
 # Sky dome shows engine warning text / goes black
 
-Seen in DeckOfDrownedStreets, 29 Nov 2026.
+Seen in ExampleGame, 29 Nov 2026.
 
 ## What it looks like
 - The editor shows engine warning text tiled across the sky.

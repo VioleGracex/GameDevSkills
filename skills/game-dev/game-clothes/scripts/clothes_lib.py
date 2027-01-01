@@ -1,6 +1,6 @@
 """clothes_lib: rigged game clothes that bend with the body (Blender 4.x / 5.x, bpy + bmesh).
 
-The method that worked on SedanCharge (Nov-Dec 2026, accepted): every garment is made FROM the rigged body, so it
+The method that worked on ExampleGame (Nov-Dec 2026, accepted): every garment is made FROM the rigged body, so it
 keeps the body's skin weights and moves with it. Nothing is a floating primitive.
 
     ctx = Ctx(body_obj, armature_obj)              # rest pose, applied scale, metres
@@ -289,7 +289,7 @@ def skirt_weights(co, top_z, hem_z, cx=0.0, cy=0.0, root="pelvis", thigh_l="thig
                   left_is_plus_x=True):
     """Long coat skirts / kilts / robes: pelvis at the waist, following the thighs more toward the hem. The FRONT
     panels each belong to their own thigh (a raised knee carries its panel instead of punching through it); only
-    toward the back seam do the two thighs share the cloth. Measured on SedanCharge: knees no longer pierce."""
+    toward the back seam do the two thighs share the cloth. Measured on ExampleGame: knees no longer pierce."""
     t = max(0.0, min(1.0, (top_z - co.z) / max(1e-4, top_z - hem_z)))
     phi = abs(math.atan2(co.x - cx, cy - co.y))          # 0 = front (-Y), pi = back seam
     share = max(0.0, min(1.0, (phi - 2.0) / (math.pi - 2.0)))
@@ -374,7 +374,7 @@ class Ctx:
 
     def slim(self, arm_k=0.78, chest_k=0.12, depth_k=0.18, thigh_k=0.94):
         """Superhero base bodies (Quaternius UBC) show biceps, pecs and abs through every pushed-out layer. Slim the
-        BODY in rest pose before any garment (SedanCharge sc_human.py): arms toward their axis, upper chest narrower
+        BODY in rest pose before any garment (ExampleGame sc_human.py): arms toward their axis, upper chest narrower
         and flatter, thighs a little. Call before layer(); it refreshes the BVH."""
         sh = self.head("upperarm_l")
         z0 = self.head("spine_03").z - 0.19

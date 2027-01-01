@@ -46,10 +46,10 @@ Icons from game-icons.net are CC BY 3.0. When the result includes a `credit`, te
 ## Without MCP
 
 ```powershell
-node D:\OuikiDev\UIShapeStudio\cli.js search "sword"
-node D:\OuikiDev\UIShapeStudio\cli.js makeicon sword --theme gold --plate Hexagon --sizes 64,128,256 --out "C:\Game\UI\sword.png"
-node D:\OuikiDev\UIShapeStudio\cli.js fetch btn_theme_candy --states --scale 2 --out "C:\Game\UI\play.png"
-node D:\OuikiDev\UIShapeStudio\cli.js open     # web app in the background; also: status, stop
+node D:\VioleGracexDev\UIShapeStudio\cli.js search "sword"
+node D:\VioleGracexDev\UIShapeStudio\cli.js makeicon sword --theme gold --plate Hexagon --sizes 64,128,256 --out "C:\Game\UI\sword.png"
+node D:\VioleGracexDev\UIShapeStudio\cli.js fetch btn_theme_candy --states --scale 2 --out "C:\Game\UI\play.png"
+node D:\VioleGracexDev\UIShapeStudio\cli.js open     # web app in the background; also: status, stop
 ```
 
 `cli.js help` lists every option.

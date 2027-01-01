@@ -42,6 +42,9 @@ Full detail and the shake causes: [references/humans.md](references/humans.md).
    speed the gaits read, gait weights (cross-faded over ≥0.22 s, lined up on each clip's left heel strike).
 7. **One lift, not two.** Root motion and a clip must not both raise the body: take the capsule's rise out of a step-up clip.
 8. **Custom modes count as grounded** for the feet: pushing, rolling and actions keep foot lock and ground fit.
+9. **Locked on a target or acting on the move (our rule, 30 Dec):** the legs follow the travel, the chest follows the target, and the
+   waist between them never passes 45° (aim for 35°). Hips give first, then the chest, then the head turns back to the target.
+   Past about 110° off the target he runs backwards. Full rule: `_reference/rules/ANIMATION_RULES.md`, "The waist has a limit".
 
 ## Animals: our own code
 

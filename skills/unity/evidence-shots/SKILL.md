@@ -22,7 +22,7 @@ cam.transform.LookAt(target);
 for (int i = 0; i < 8; i++) yield return null;            // TAA and shadows settle
 ```
 - **Capture:** `cam.targetTexture` = a 1920x1080 RenderTexture, `cam.Render()`, `ReadPixels`, `EncodeToPNG`. This works in `-batchmode` as long as `-nographics` is **not** passed. `ScreenCapture` needs a visible Game view.
-- **UI is not in a camera render:** Screen Space Overlay canvases and UI Toolkit panels need their own target (Canvas on Screen Space Camera, or PanelSettings.targetTexture), then join the two pictures. Working example: `D:/UnityProjects/LostFromLight/Tools/` (`run_unity.sh`, `join_shots.py`).
+- **UI is not in a camera render:** Screen Space Overlay canvases and UI Toolkit panels need their own target (Canvas on Screen Space Camera, or PanelSettings.targetTexture), then join the two pictures. Working example: `D:/UnityProjects/ExampleGame/Tools/` (`run_unity.sh`, `join_shots.py`).
 - **Editor open:** use the Unity connection's Game view screenshot with the Editor paused at the frame.
 - Clip length and blending: pose the **blend** you suspect (set both weights), not only the clean clip.
 - Quality level = the one players get; LOD 0 forced (`LODGroup.ForceLOD(0)`) for body checks; motion blur off.

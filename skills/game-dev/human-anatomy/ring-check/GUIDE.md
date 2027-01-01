@@ -28,7 +28,7 @@ The rings do not check joint angles, clipping or hands: that is `../rom-check/GU
 ## Fixing a red ring, in this order
 1. The pose, if a joint is past its limit (raised arm without the collarbone lifting is the usual cause).
 2. The skin weights around that joint.
-3. A corrective shape key driven in game (example: PriceOnYourHead `make_arrest_corrective.py`).
+3. A corrective shape key driven in game (example: ExampleGame `make_arrest_corrective.py`).
 
 Then run the same command again and show before and after.
 

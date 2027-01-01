@@ -1,6 +1,6 @@
 # Flicker prevention: thin lines and shadow edges that crawl while the camera moves
 
-Every game, from the first playable build. It came from a Parsewave rejection: DeadboltMotel, moderator round 3 (14 Dec 2026), "long distance all houses door window border are flickering" and "road wire shadow also flickering". Fixed in commit 6096357.
+Every game, from the first playable build. It came from a contract rejection: ExampleGame, reviewer round 3 (14 Dec 2026), "long distance all houses door window border are flickering" and "road wire shadow also flickering". Fixed in commit 6096357.
 
 The flicker was in how the picture was drawn, not in the models:
 - **Borders thinner than a pixel.** The dark border lines were a comic-ink post-process that draws a line wherever depth jumps. From 25–35 m a door frame or window bar is less than one pixel wide, so each frame a pixel was "line" one moment and "wall" the next, and the line broke into crawling dots.
@@ -36,7 +36,7 @@ r.Shadow.RadiusThreshold=0.01
 ```
 - **FXAA is not the default any more.** Use it only when a measured pan test (section 4) shows TSR ghosting worse than FXAA crawl in that game, and write the numbers in the README.
 - **Post-process line or edge effects** (ink, outlines, edge glow) go at a blendable location before TSR (`BL_SceneColorBeforeDOF` or earlier), so TSR smooths them. A line effect after tonemapping is drawn fresh every frame and crawls whatever the anti-aliasing.
-- **No depth reads after tonemapping** (SixChargesOfPowder S-63, 15 Dec): the depth buffer is never anti-aliased and jitters by a sub-pixel every frame under TSR. A sky mask, fog or edge term built from depth in an after-tonemap pass flips every silhouette against the sky frame to frame. Do depth-based work before TSR; after it, only a soft multi-tap mask with a small weight.
+- **No depth reads after tonemapping** (ExampleGame S-63, 15 Dec): the depth buffer is never anti-aliased and jitters by a sub-pixel every frame under TSR. A sky mask, fog or edge term built from depth in an after-tonemap pass flips every silhouette against the sky frame to frame. Do depth-based work before TSR; after it, only a soft multi-tap mask with a small weight.
 - **Depth edges by 2nd difference** (`|d(+e) + d(-e) - 2 d0|`), never the 1st: flat planks and ground at a grazing angle have a big 1st difference and draw crawling lines on every seam. Normal-based lines fade out by about 10 m.
 - **Value bands / posterise steps** are a hard edge too: put them before TSR.
 
@@ -48,7 +48,7 @@ r.Shadow.RadiusThreshold=0.01
 - **Same-depth faces** are a separate cause: follow the `depth-fighting` skill (2 cm apart, decals with SortOrder).
 
 ## 2b. Small props and outlines
-- **Parts thick enough to ink.** Any part of a prop that can stand against the background (handles, posts, bails, straps, antennas) is at least 1 cm thick at game scale, so its ink outline stays at least 2 px wide at play distance. The DeadboltMotel tins had posts and bails at 6–8 mm and were thickened.
+- **Parts thick enough to ink.** Any part of a prop that can stand against the background (handles, posts, bails, straps, antennas) is at least 1 cm thick at game scale, so its ink outline stays at least 2 px wide at play distance. The ExampleGame tins had posts and bails at 6–8 mm and were thickened.
 - **One outline round the whole shape,** 2 to 4 px at 1080p, never a line on each bevel or face: `ART_STYLE.md`, "Outlines". Two thin lines side by side crawl, and a step right at the ink threshold breaks into dashes.
 - **Small proud details are fine.** Bands, plates and seams under about 1 cm proud of a surface draw no ink line: the depth step is under the ink threshold.
 
@@ -56,7 +56,7 @@ r.Shadow.RadiusThreshold=0.01
 Before placing any small detail, wall, trim, panel or texture, write down the nearest and farthest distance the player sees it from, then build for both:
 - **Sharp, never stretched:** texel density from the nearest view (about 5-10 texels per cm for things within 2 m, 1-2 per cm for walls); UV stretch under 2:1; no single texture spread across a large face (tile it or add a detail layer).
 - **Thin parts:** at least 1.5 px wide at the farthest view (lead came, rails, frames, cables); thinner ones get thicker, fade out with distance, or are baked into the texture.
-- **Layers never share a plane:** glass panes and their lead, decals, trims and overlapping cards sit at least 2 cm apart (decals 0.5-1 cm off walls) or are merged into one mesh; pieces of one window are one mesh, never overlapping cards (LeadboundVigil 18 Dec: overlapping glass pieces in one plane).
+- **Layers never share a plane:** glass panes and their lead, decals, trims and overlapping cards sit at least 2 cm apart (decals 0.5-1 cm off walls) or are merged into one mesh; pieces of one window are one mesh, never overlapping cards (ExampleGame 18 Dec: overlapping glass pieces in one plane).
 - **Check:** a slow camera pan past it at the nearest and farthest view (`pan_flicker.py`) plus one full-size still at the nearest view.
 
 ## 3. Lights and shadows
@@ -66,14 +66,14 @@ Before placing any small detail, wall, trim, panel or texture, write down the ne
 
 ## 4. The check: a camera pan, not a still camera
 Run it once at the proof scene (review stop 1), and again on any scene with thin far detail before review stop 2.
-1. **Shot list.** A free camera at the real play distance from the busiest far detail (houses, fences, wires), at the play FOV. Let the lights settle first (a wait of about 9 s). Then turn the camera smoothly and capture 30 **consecutive** frames: `camspin 1.8` (deg/s, which is 0.06° a frame at 30 fps), then `burst p 30 0.0333`. DeadboltMotel's `_work/cams/r3_h.txt` is the template, and `camspin` is in `DMGameMode.cpp` (copy it).
+1. **Shot list.** A free camera at the real play distance from the busiest far detail (houses, fences, wires), at the play FOV. Let the lights settle first (a wait of about 9 s). Then turn the camera smoothly and capture 30 **consecutive** frames: `camspin 1.8` (deg/s, which is 0.06° a frame at 30 fps), then `burst p 30 0.0333`. ExampleGame's `_work/cams/r3_h.txt` is the template, and `camspin` is in `DMGameMode.cpp` (copy it).
    - **Never** set `cam` once per frame with a `burst` after each: each such shot is about 20 game frames apart, so TSR settles in between and you are testing a still camera. Check it: the measured rate must equal the planned turn per frame (1.46 px at fov 50 and 1280 px wide).
 2. **Measure:**
    ```
    python D:/UnrealProjects/_tools/shimmer/pan_flicker.py <frames_dir> --glob "p*_00.png" --box x0 y0 x1 y1 --out heat.jpg
    ```
    The box covers the far detail and stays clear of the HUD.
-   - **FAIL** above 2% of pixels popping (the DeadboltMotel FXAA build: 2.8%).
+   - **FAIL** above 2% of pixels popping (the ExampleGame FXAA build: 2.8%).
    - **WARN** from 1% to 2%. **PASS** below 1% (the TSR build in true motion: 0.75%).
    - The box must hold only things that stand still. Spinning or bobbing pickups and characters move by themselves, and fine ground grain (sand, gravel) over-counts from the sub-pixel realign. Judge those by eye from the 4-frame strip instead. Look at the heat map: magenta on the borders is real flicker, while a faint even speckle comes from the measurement itself.
    - Use `--compare <old_dir>` to show a fix as a measured drop.

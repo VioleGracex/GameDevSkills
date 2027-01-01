@@ -9,8 +9,8 @@ argument-hint: "<prompt>"
 When the user runs `/mf-bei [prompt]` or asks to generate an image using BEI:
 
 ## Account rule (from the user)
-- **Never use `you@example.com` (account slot 0)**: its quota is finished, and it returns the reference image instead of following the prompt.
-- Default to `accountSlot: 1` with `preferredEmail: "you@example.com"`. Fall back to slot 2 (ouikigit3) or slot 5 (ouikiokoro). Never fall back to slot 0.
+- **Never use `your old account@gmail.com` (account slot 0)**: its quota is finished, and it returns the reference image instead of following the prompt.
+- Default to `accountSlot: 1` with `preferredEmail: "your account@gmail.com"`. Fall back to slot 2 (your second account) or slot 5 (your third account). Never fall back to slot 0.
 
 ## Save to the project (rule from the user, 9 Dec)
 - Every image made for a game is copied at once to `<Game>/Concept/<kind>/<name>_v<N>.jpg` (kinds: hero, level, props, ui, mood), with its prompt, date and account appended to `<Game>/Concept/prompts.md`. Ideas with no project go to `D:/UnrealProjects/IdeaConcepts/`. Never leave an image only in the MythicFrame outputs folder or Downloads. The images may be used in the game itself (the user's rule, 28 Dec): copy the cleaned, chosen file into the game's own assets (`Content/` in Unreal, `Assets/` in Unity) and note it in the project's credits.

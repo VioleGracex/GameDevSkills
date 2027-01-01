@@ -16,7 +16,7 @@ How to use it: fix each item or write its one-line result (pass, or what you cha
 - [ ] **Gravity and jump height** match the idea's feel. Test them with one jump from the start, not by reading the numbers.
 - [ ] **Debris and rubble** is solid enough to stop bodies, and no body gets stuck on it. A body stuck on rubble has a way out (kick aside, walk round or step up).
 
-## A2. Shimmer on fine detail (ChalklineClimb, 6 Dec)
+## A2. Shimmer on fine detail (ExampleGame, 6 Dec)
 
 - [ ] **Printed textures (labels, bar codes, signs, posters):** no stroke thinner than 1/40 of the print's width. A bar code has at most about 12 thick bars, and text is 1 to 2 big lines, never fine print.
 - [ ] **Thin geometry (railings, bars, wires, grilles, fences):** at least 2 screen px wide from the play camera, and gaps at least as wide as the bars. If a part can't be made that thick, make it thicker, use fewer of them, or bake it into a texture with mips.

@@ -61,5 +61,13 @@ command icons." Success includes consistent icons, real selection data, working
 commands, overflow behaviour and no click-through. Dependencies: the current UI
 sources, game captures and target-engine access for implementation.
 
+## Picture first, spacing and theme (person's rule, 30 Dec)
+Pictures of right and wrong: `the UI picture guide (PDF, not in this kit)` in the `game-ui-craft` skill. In `D:/UnrealProjects` the full text is `_reference/rules/UI_RULES.md`, and it wins over this skill.
+- **Picture first, few words:** every action, item, goal, upgrade and warning has its own picture with one or two words. Icon alone only for play, pause, close, sound, settings, heart, arrow. Upgrades show before and after with an arrow.
+- **Test:** hide all text for 3 seconds; prompts, goals and upgrades must still work. Icons differ as black shapes at 48 px.
+- **Spacing at 1920x1080:** only 8, 16, 24, 32, 48, 64. Card padding 24 on all sides, 32 between groups, 64 from the screen edge. Inside a group is always tighter than around it. One left edge per panel.
+- **Text:** at most four sizes, each at least 1.25 times the next one down, nothing under 28 px, 30% room for longer words.
+- **Theme:** two materials, one shape, one ornament, two fonts, four colours, all from the game's world. Hide the logo: if the UI fits another game, it is not done.
+
 ## Full description (for search)
 Design and implement game HUDs, menus, icons and portrait systems from visual proposals through reusable engine assets and input checks. Use when a game interface needs a coherent visual and behavior contract.

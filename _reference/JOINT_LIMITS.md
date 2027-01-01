@@ -60,21 +60,21 @@ Also: no twist jump over 45 degrees between two frames, and a hand or forearm ne
 - **Skin warp (edge stretch):** deformed hand/wrist skin edges must stay `<= 1.9×` rest length (catches candy-wrapper wrist twists and unweighted spikes).
 - **Wrist twist with twist bones:** the `60°` forearm-roll cap applies only when the skinned mesh actually carries `lowerarm_twist_*` weights; otherwise enforce the `35°` bare-wrist cap.
 
-## Retargeting checklist (the SkimmingForTheSpring throw broke on each of these, 29 Nov)
+## Retargeting checklist (the ExampleGame throw broke on each of these, 29 Nov)
 1. **Match the rest poses first.** If the source rests in a T-pose and the target in an A-pose, swing the target's arm rest bones onto the source's rest directions before copying rotations. Without this, every arm angle lands about 45 degrees low and goes through the body.
 2. **Clamp every frame** to the table above (swing-twist split about the bone axis). Log how many frames each bone was clamped, plus every twist jump.
 3. **Never "fix" a clipping hand by rotating the arm about the vertical axis or by large free rotations.** Small swing corrections only, capped at 30 degrees total, then clamp again.
 4. **Judge from three views**: front, side, and the play camera's view. A view where the throwing arm is hidden proves nothing.
 5. **Send the full-size frames to the `anatomy-reviewer` agent** before saying it is fixed. An arm hidden behind the body counts as "cannot be judged", not as a pass.
 
-Code: `SkimmingForTheSpring/Tools/naiad_m2m_retarget.py` (`LIMITS`, `clamp_joint`, the rest-pose alignment `ARM_CHAIN`).
+Code: `ExampleGame/Tools/naiad_m2m_retarget.py` (`LIMITS`, `clamp_joint`, the rest-pose alignment `ARM_CHAIN`).
 
 ## Body volume and roundness (person, 18 Dec: "so shoulders wont get squished, volume of legs")
 The skin is cut into rings across each limb bone, at 35%, 50% and 65% of its length. Every range-of-motion pose of `anatomy_gate.py model` (human bodies) must keep:
 - **Thickness:** each mid-limb ring keeps **at least 70%** of its rest area.
 - **Roundness:** each ring keeps **at least 70%** of its rest flatness (narrowest width divided by widest width).
 
-A ring that falls lower is a squashed limb. It usually means armpit or hip skin weighted to the limb bone, or a missing corrective. Calibration on 18 Dec: good bodies keep 75–99%; the SodiumSwell diver kept 58% and 65% with the arms down, with visibly pinched upper arms (gallery 92).
+A ring that falls lower is a squashed limb. It usually means armpit or hip skin weighted to the limb bone, or a missing corrective. Calibration on 18 Dec: good bodies keep 75–99%; the ExampleGame diver kept 58% and 65% with the arms down, with visibly pinched upper arms (gallery 92).
 
 **Rest sizes (notes only for now).** The largest mid-ring perimeter divided by height, as seen on good bodies:
 
@@ -90,7 +90,7 @@ These are measured over clothes. They become limits once the accepted games' her
 
 Tool: `_tools/anatomy_gate/volume_check.py`. It runs inside `model`, writes `Docs/anatomy/model/volume.json`, and calls a limb that fails "squashed".
 
-**See it in a held pose (person, 21 Dec: "very good way"):** use the `human-anatomy` skill, ring check (`/ring-check <model> [clip]`, any rig, arms and legs, finds the worst frame). Older single-pose version: `_tools/anatomy_gate/ring_wire_check.py` cuts the same rings in any posed clip frame and renders the body as wireframe with the rings drawn on it (green/orange/red), plus the view down each upper arm. Run it on every pose that lifts an arm above the shoulder or folds a limb hard (hands behind head, overhead reach, carry, sit). A red ring away from a joint point is a squashed limb: fix the pose, then the weights, then a corrective shape key driven in game (PriceOnYourHead `make_arrest_corrective.py`). Pair it with `_tools/anatomy_gate/bones_overlay.py` when a shoulder looks "dislocated": measure the shoulder joint's lift in the chest's frame (spine_03), because a world-axis clavicle lift on a leaning chest falls short.
+**See it in a held pose (person, 21 Dec: "very good way"):** use the `human-anatomy` skill, ring check (`/ring-check <model> [clip]`, any rig, arms and legs, finds the worst frame). Older single-pose version: `_tools/anatomy_gate/ring_wire_check.py` cuts the same rings in any posed clip frame and renders the body as wireframe with the rings drawn on it (green/orange/red), plus the view down each upper arm. Run it on every pose that lifts an arm above the shoulder or folds a limb hard (hands behind head, overhead reach, carry, sit). A red ring away from a joint point is a squashed limb: fix the pose, then the weights, then a corrective shape key driven in game (ExampleGame `make_arrest_corrective.py`). Pair it with `_tools/anatomy_gate/bones_overlay.py` when a shoulder looks "dislocated": measure the shoulder joint's lift in the chest's frame (spine_03), because a world-axis clavicle lift on a leaning chest falls short.
 **Shoulder blade too (person, 23 Dec: "you should also check the shoulder blade no only the arms"):** `ring_wire_check.py` also prints a `BLADE` line per side. The shoulder joint must rise (arm raise - 30) / 5 degrees in the chest's own frame, and at most 6% of the skin over the blade may be crushed. More than 7 degrees short reads as a dislocated shoulder.
 
 ## How much squish is allowed, per body part (person, 25 Dec: "research how much squish is allowed on any part of body")
@@ -115,7 +115,7 @@ Tool: `python .claude/skills/human-anatomy/ring-check/scripts/body_rings.py <mod
 
 ## Thick, short legs fold less (person, 26 Dec: "they are different races ... if so short maybe not same value range of motion and intensitity for crouch")
 135 to 140 is the knee of a slim person. On a thick calf and thigh the two muscles meet much earlier; forcing the slim person's angle pushes the calf 8 to 12 cm into the thigh and its clothes, which looks like a bulge or a torn cloth edge.
-**Measure it per body:** bend the knee alone in 10 degree steps and measure how deep the calf sinks into the thigh. The limit is the bend where that is about as deep as on the slim body the clip came from (5 to 6 cm at human size). RollForRealms, our judgement from that measurement:
+**Measure it per body:** bend the knee alone in 10 degree steps and measure how deep the calf sinks into the thigh. The limit is the bend where that is about as deep as on the slim body the clip came from (5 to 6 cm at human size). ExampleGame, our judgement from that measurement:
 
 | Body | Knee bend at most |
 |---|---|
@@ -125,7 +125,7 @@ Tool: `python .claude/skills/human-anatomy/ring-check/scripts/body_rings.py <mod
 | Dwarf woman | 110 |
 | Dwarf man, orc man | 106 |
 
-**Apply it by a softer crouch, not by a stiff knee:** slow the bend over the last 28 degrees; planted feet stay where they are and the hips stay higher; a foot in the air moves away from the hip. Code: `_side/RollForRealms/Tools/races_v3/knee_room.py`. The same holds for elbows on very thick arms and for the hip under a big belly.
+**Apply it by a softer crouch, not by a stiff knee:** slow the bend over the last 28 degrees; planted feet stay where they are and the hips stay higher; a foot in the air moves away from the hip. Code: `_side/ExampleGame/Tools/races_v3/knee_room.py`. The same holds for elbows on very thick arms and for the hip under a big belly.
 
 ## ROM v2 additions (19 Dec, pending with body_status)
 All numbers live in `_shared/JointROM/joint_rom.json` ("segments", "couplings"); `body_rom.coupled()` and `joint_check.py` (v2 only) enforce the ones marked gate:true.

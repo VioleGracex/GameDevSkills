@@ -2,7 +2,7 @@
 
 **Read this before modelling any character, creature, garment or prop by script** (signed-distance fields +
 marching cubes, Blender Python, or any code-made mesh), and before judging one. It is written from the
-PatchTheColossus review-2 rounds on 7 Dec 2026, where these faults cost a full day:
+ExampleGame review-2 rounds on 7 Dec 2026, where these faults cost a full day:
 - a melted keeper
 - a striped chest
 - a "squished clay" golem
@@ -10,7 +10,7 @@ PatchTheColossus review-2 rounds on 7 Dec 2026, where these faults cost a full d
 - identical stacked stones
 - a giant that looked too small in game
 
-Reference code: `PatchTheColossus/Tools/`:
+Reference code: `ExampleGame/Tools/`:
 - `ptc_sdf.py`: part evaluator, per-group meshing, `post` cleanup
 - `ptc_colossus2.py`: masonry, iron bands, faceted `stone()`, `gnoise`
 - `ptc_keeper2.py`: `GROUPS`, soft painted features

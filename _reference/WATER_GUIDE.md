@@ -1,17 +1,17 @@
 # Water and sea: build it right the first time
 
 Start here for any sea, lake, river or flood. Read this page, pick a recipe, copy the layers, then check the list at the end.
-Detail and full code: `WATER_TECHNIQUES.md` (every game's shader), `SEA_TECHNIQUE_BarrowSun.md` (beach surf).
+Detail and full code: `WATER_TECHNIQUES.md` (every game's shader), `SEA_TECHNIQUE_ExampleGame.md` (beach surf).
 
-**Basis (13 Dec 2026):** code of the archived games in `F:\UnrealArchive`, plus real video frames of DeckOfDrownedStreets, DrownedVigil, PowderBelow and SkimmingForTheSpring. BarrowSun and FeatherDaedalusKept were read from code only: their drive was not connected.
+**Basis (13 Dec 2026):** code of the archived games in `F:\UnrealArchive`, plus real video frames of ExampleGame, ExampleGame, ExampleGame and ExampleGame. ExampleGame and ExampleGame were read from code only: their drive was not connected.
 
 ## What the frames showed
 | Game | Water | Verdict from real frames | Keep | Avoid |
 |---|---|---|---|---|
-| DeckOfDrownedStreets | Night flood | Best of the four: long, broken light streaks | Few large ripples; lamps and windows near the water to reflect | Fine ripples (sparkle) |
-| SkimmingForTheSpring | Moonlit lake | Clean, readable, no moire | Ripples fade out when smaller than 4 px on screen; moon path; rings | One ripple size across the lake looks repetitive |
-| DrownedVigil | Shallow flood | Believable dark water by the stone edge | Colour by water depth, soft shore edge | Bright patches of one tiled normal |
-| PowderBelow | Open sea with ships | Weakest: grainy, the same everywhere; no foam line at the hulls in the frame | Swell in a ring-shaped grid | Fine noise without mid-size waves |
+| ExampleGame | Night flood | Best of the four: long, broken light streaks | Few large ripples; lamps and windows near the water to reflect | Fine ripples (sparkle) |
+| ExampleGame | Moonlit lake | Clean, readable, no moire | Ripples fade out when smaller than 4 px on screen; moon path; rings | One ripple size across the lake looks repetitive |
+| ExampleGame | Shallow flood | Believable dark water by the stone edge | Colour by water depth, soft shore edge | Bright patches of one tiled normal |
+| ExampleGame | Open sea with ships | Weakest: grainy, the same everywhere; no foam line at the hulls in the frame | Swell in a ring-shaped grid | Fine noise without mid-size waves |
 
 **Why seas failed:** one wave size, one colour, or nothing happening where water meets an object. All three read as a painted floor.
 
@@ -30,16 +30,16 @@ Detail and full code: `WATER_TECHNIQUES.md` (every game's shader), `SEA_TECHNIQU
 **Moving craft also need** bow spray and a wake (`AKitFx` puffs), and a splash for anything that enters the water.
 
 ## Distance to the shore (layers 4 and 8)
-- **Straight beach:** a `ShoreX` value (BarrowSun).
+- **Straight beach:** a `ShoreX` value (ExampleGame).
 - **A few rocks:** position and radius of each in the shader.
-- **Many rocks, piles or buildings:** a shore-distance texture. Slice every mesh at the water line, draw the shapes into a top-down image, and store the distance to the nearest one. Trenchline does this: `Tools/build_world_kit.py` (`world_prints.json`), then `Tools/world_layout.py` (`T_Shore`).
+- **Many rocks, piles or buildings:** a shore-distance texture. Slice every mesh at the water line, draw the shapes into a top-down image, and store the distance to the nearest one. ExampleGame does this: `Tools/build_world_kit.py` (`world_prints.json`), then `Tools/world_layout.py` (`T_Shore`).
 - **Moving boat or platform:** its outline as a formula in the shader, added with `min()`.
 
 ## Recipes
 | Water | Layers | Change |
 |---|---|---|
 | Open sea, day | 1 to 8 | Values above |
-| Beach | 1 to 8 | Add surf lines every 6.2 m and wet sand (BarrowSun) |
+| Beach | 1 to 8 | Add surf lines every 6.2 m and wet sand (ExampleGame) |
 | Calm lake | 2, 3, 5, 6, 8 | No swell. Ripples at 2.5 and 6 m, weak. Add the sun or moon path |
 | Night flood | 2, 5, 6, 8 | Near-black body, large weak ripples, roughness 0.17, screen-space reflections, lights at the water line |
 | Shallow flood | 2, 4, 5, 8 | Translucent; red fades first with depth; soft edge over 6 cm |
@@ -47,9 +47,9 @@ Detail and full code: `WATER_TECHNIQUES.md` (every game's shader), `SEA_TECHNIQU
 
 ## Build order
 1. Lay out the world first: islands, buildings, buoys, a far shore. Empty water looks fake however good the shader is.
-2. Make the textures with `Trenchline/Tools/make_sea_textures.py`. They are our own work (CC0) and tile without a seam.
-3. Copy the material from `Trenchline/Tools/build_level.py` (the `# the sea:` block).
-4. Build the mesh fine near the camera and coarse far away (`PowderBelow/Tools/blender_sea_grid.py`).
+2. Make the textures with `ExampleGame/Tools/make_sea_textures.py`. They are our own work (CC0) and tile without a seam.
+3. Copy the material from `ExampleGame/Tools/build_level.py` (the `# the sea:` block).
+4. Build the mesh fine near the camera and coarse far away (`ExampleGame/Tools/blender_sea_grid.py`).
 5. Take one full-size frame from the play camera. Fix in this order: contact foam, colour, swell, wind waves, gloss, whitecaps.
 
 ## Checks (each can fail)

@@ -39,10 +39,10 @@ Read the rules below first, then open only the guide you need. Words typed after
 3. **Wrong or shared clips.** A clip made for another weapon, sex or move (spell as kick, baton guard with empty hands, women in men's clips). Watch every clip before wiring it.
 4. **Code that bends the body.** Bone scale, roll on one bone, world-space head pitch, IK reaching past the arm. Bodies are moved only within human joint limits (below).
 5. **Judging in the wrong place.** Blender "0 intersections" and log checks passed while the game camera showed holes. Judge from full-size frames of the running game, from several sides.
-6. **Patching a bad base.** Re-tuning angles on a crowd-grade mesh or a wrong rig (TideInHerMirror T-15, 600 min). After 2 failed rounds, replace the mesh, rig or clip; never patch a third time.
-7. **Rig not locked before animating.** T vs A rest pose, facing, stray scale keys in clips, quaternion sign (`w >= 0`). Lock it once, record `RIG LOCKED` in the README, and never swap it mid-game (EverybodyDidIt: 3 swaps, 710 min).
+6. **Patching a bad base.** Re-tuning angles on a crowd-grade mesh or a wrong rig (ExampleGame T-15, 600 min). After 2 failed rounds, replace the mesh, rig or clip; never patch a third time.
+7. **Rig not locked before animating.** T vs A rest pose, facing, stray scale keys in clips, quaternion sign (`w >= 0`). Lock it once, record `RIG LOCKED` in the README, and never swap it mid-game (ExampleGame: 3 swaps, 710 min).
 8. **Arm raised without the shoulder girdle.** An arm above shoulder height rotated on the upper-arm bone alone, with the clavicle frozen or dropping, plus upper-arm weights reaching over the shoulder blade and chest: the shoulder looks dislocated, a bulge rises on the back, a ramp runs from neck to elbow (row 89). Above 30 degrees of raise, the collarbone lifts 1 degree per 3 (about 30 at full overhead); the skin inside the shoulder joint belongs to the clavicle and spine.
-9. **Runtime code fighting the clip.** IK or overlays correcting more than 5 cm or 10° cause pops and limb jumps (RetentionPolicy, CombatMegaPack). Fix the clip instead.
+9. **Runtime code fighting the clip.** IK or overlays correcting more than 5 cm or 10° cause pops and limb jumps (ExampleGame, ExampleGame). Fix the clip instead.
 
 ## ROM v2 (new games after the person approves it; `body_status` in joint_rom.json)
 Existing games keep the limits below. New games whose `gate.json` has `"rom":"v2"` are judged per axis from `_shared/JointROM/joint_rom.json` (`body`, `segments`, `couplings`), summary in `_reference/JOINT_LIMITS.md` ("ROM v2 additions"). Key points when posing or keying:
@@ -80,7 +80,7 @@ Existing games keep the limits below. New games whose `gate.json` has `"rom":"v2
 
 **Import and rig.** Facing measured from the rig (knee poles); armature modifier kept; cm units with a real root; every vertex skin-weighted (no spikes); feet parented to calves, not root IK targets.
 
-**Hands and fingers.** First-person hands and held grips: only through FP Hand Studio (`fp-hand-posing`) or keys inside JOINT_LIMITS checked by it; never typed finger angles. A bad studio result is fixed in the studio, not worked around (row 84). Curl from joint-position directions (use `_library/Reuse/TideInHerMirror/Tools/bl_fingers.py`). Render both hands from front, back, outside, top and below: no claws, no bent-back fingers, no broken wrists, thumbs forward, fingers closed in strikes.
+**Hands and fingers.** First-person hands and held grips: only through FP Hand Studio (`fp-hand-posing`) or keys inside JOINT_LIMITS checked by it; never typed finger angles. A bad studio result is fixed in the studio, not worked around (row 84). Curl from joint-position directions (use `_library/Reuse/ExampleGame/Tools/bl_fingers.py`). Render both hands from front, back, outside, top and below: no claws, no bent-back fingers, no broken wrists, thumbs forward, fingers closed in strikes.
 
 **Held props and weapons.** Pivot at the grip, attached to the hand socket, hand posed around the prop's real bounds. Thin objects gripped by an edge. Two-handed: both hands on their grip points, forearms never cross, left hand <= 9 cm off the handle. 0.00 cm weapon-vs-body/floor/limb test on every clip; weapon never rotates > 55° in one frame; muzzle >= 24 cm from the head; a dying holder drops its weapon through `_shared/LooseItems` (`ground-check` skill, last section), never a corpse holding it through the floor. Thrown or fired things leave from the hand.
 

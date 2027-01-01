@@ -72,7 +72,7 @@ Script checks, in Blender (Full Body Studio `check_clip`, or `motion_guard.py` u
 Front, side and the play camera, plus a 12-frame 30 fps strip of each action. Send them to the `anatomy-reviewer` before calling anything done. A hidden limb counts as "cannot judge", not as a pass.
 
 ## Step 6: who does the work, how many rounds, and your named tools (stops the Pip and Mesh2Motion faults)
-Evidence: PipsPineconePicnic's squirrel took 41 sheets. v1–v29 came in 3 h 8 min (one every ~6.5 min) from an Opus 5.5 session at low/medium effort. v20 and v29 look almost the same. Your note: "only making small fixes each time … GET PERFECTION IN ONE GO". You opened a new session at about v38. Separately, you named Mesh2Motion (PegasusParking horse legs, SkimmingForTheSpring throws) and work went on with hand-edited keys. Details in `animation_research/REPORT.md`.
+Evidence: ExampleGame's squirrel took 41 sheets. v1–v29 came in 3 h 8 min (one every ~6.5 min) from an Opus 5.5 session at low/medium effort. v20 and v29 look almost the same. Your note: "only making small fixes each time … GET PERFECTION IN ONE GO". You opened a new session at about v38. Separately, you named Mesh2Motion (ExampleGame horse legs, ExampleGame throws) and work went on with hand-edited keys. Details in `animation_research/REPORT.md`.
 
 ### Model and effort per job (main session and every subagent)
 | Job | Model | Effort |

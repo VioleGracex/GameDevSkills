@@ -1,6 +1,6 @@
 # Preload everything before play: the general no-lag strategy (every game; person's rule, 15 Dec)
 
-**The problem:** the game freezes for a moment the first time an effect plays, an enemy appears or a sound plays. ConcourseRepo, DeadboltMotel, Springblade and TwinDepthLance all had it.
+**The problem:** the game freezes for a moment the first time an effect plays, an enemy appears or a sound plays. ExampleGame, ExampleGame, Springblade and ExampleGame all had it.
 
 **The cause:** each of these "first times" makes Unreal do slow work in the middle of a frame:
 - read a file from disk,
@@ -13,7 +13,7 @@
 Proven on two games on 15 Dec:
 | Game | Before | After |
 |---|---|---|
-| DeadboltMotel | first silver shot 156 ms, first hound from a rift 71 ms, guest runs out 62 ms | all gone |
+| ExampleGame | first silver shot 156 ms, first hound from a rift 71 ms, guest runs out 62 ms | all gone |
 | Springblade | 50-70 ms garbage-collection pause every minute, first-hit stalls | no stall over 150 ms after the title |
 
 The cost is a title that loads 1 to 2 s longer.
@@ -24,8 +24,8 @@ Every VFX, every UI screen (pause, end cards, story cards, settings), every heav
 ## The five layers (do all five, in this order)
 
 ### 1. Load every asset before the title shows
-A `LoadObject` the first time something is used is a disk read in the middle of a fight. Sounds are the most common offender. ConcourseRepo's `Sfx` helper loads each sound by name the first time it plays.
-- In the GameInstance `Init` (or the GameMode's `InitGame`), load **the game's whole content folder**, not a hand-written list. Hand lists always miss something: DeadboltMotel's list missed the creature skins.
+A `LoadObject` the first time something is used is a disk read in the middle of a fight. Sounds are the most common offender. ExampleGame's `Sfx` helper loads each sound by name the first time it plays.
+- In the GameInstance `Init` (or the GameMode's `InitGame`), load **the game's whole content folder**, not a hand-written list. Hand lists always miss something: ExampleGame's list missed the creature skins.
   ```cpp
   IAssetRegistry& Reg = FModuleManager::LoadModuleChecked<FAssetRegistryModule>("AssetRegistry").Get();
   TArray<FAssetData> Found; Reg.ScanPathsSynchronous({ TEXT("/Game/<GP>") });
@@ -55,7 +55,7 @@ This is the GPU half, and it is usually the "lag the first time I see that VFX".
   1. Spawn one of every effect kind, one of every enemy kind, and every gate, portal and pickup, at about 1/100 of their size, just in front of the title camera and hidden behind a title UI element.
   2. Turn their lights to 0 and their audio to silent, and let them draw for 0.5 to 1 s.
   3. Park them (or destroy them once; this is before play).
-- Draw every game material once on a tiny plane or decal the same way, as DeadboltMotel's `WarmDraw` does for everything under `/Game/<GP>/`.
+- Draw every game material once on a tiny plane or decal the same way, as ExampleGame's `WarmDraw` does for everything under `/Game/<GP>/`.
 - Optional, for packaged builds only, if a check still shows PSO hitches: a bundled PSO cache (a `-logPSO` run, then `ShaderPipelineCache` in the package). Test a "first launch on a new PC" with `-clearPSODriverCache`.
 - If a short splash is needed to hide the shelf, use a 0.5 to 1 s themed splash before the title, never a black screen (Springblade: a 0.6 s paper splash).
 
@@ -79,7 +79,7 @@ This is the GPU half, and it is usually the "lag the first time I see that VFX".
 
 ## Pitfalls already paid for
 - **Slower arrivals break wake rules.** In Springblade, the hero outran a guard that was still being lowered in, so it never woke and the hall could not be cleared. After pooling, check every enemy still wakes and comes for the hero.
-- **The shelf showing on the title:** lights, eye glows and fire loops must be off, and the shelf hidden behind UI. DeadboltMotel's scarecrow fire sound played on the title until it was silenced.
+- **The shelf showing on the title:** lights, eye glows and fire loops must be off, and the shelf hidden behind UI. ExampleGame's scarecrow fire sound played on the title until it was silenced.
 - **The warm list in the wrong place:** a `TArray<UObject*>` without `UPROPERTY` is not a GC root, so the assets reload later.
 - **Hand-written folder lists:** load the whole `/Game/<GP>` tree and exclude only editor-only folders.
 
@@ -90,7 +90,7 @@ This is the GPU half, and it is usually the "lag the first time I see that VFX".
 4. Add the GC lines (layer 4).
 5. Build READY, then one play with `stat dumphitches` and `hitch_check.py log`. Report the before and after stall table.
 
-Reference code: DeadboltMotel `DMGameInstance::PreloadAll`, `ADMGameMode::WarmDraw` and `TickWarm` (commit c93794b); Springblade `Docs/loading_plan.md` (commit 79f6513).
+Reference code: ExampleGame `DMGameInstance::PreloadAll`, `ADMGameMode::WarmDraw` and `TickWarm` (commit c93794b); Springblade `Docs/loading_plan.md` (commit 79f6513).
 
 ## Sources
 - Epic, PSO precaching: https://dev.epicgames.com/documentation/en-us/unreal-engine/pso-precaching-for-unreal-engine

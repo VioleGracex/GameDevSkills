@@ -93,7 +93,7 @@ def entry(hub):
     else:
         page_label = 'Concept art'
     name = re.sub(r'(UI )?iteration hub', '', d.get('title', '').split(': ')[0], flags=re.I).strip()
-    name = re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', name)          # ThornMaze reads as Thorn Maze
+    name = re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', name)          # ExampleGame reads as ExampleGame
     return {'id': re.sub(r'\W+', '-', f'{root.name}-{engine}'.lower()).strip('-'), 'name': name or root.name,
             'engine': engine, 'folder': str(root), 'cover': cover(hub, items), 'time': int(hub.stat().st_mtime),
             'pages': [{'label': page_label, 'url': hub.as_uri(), 'key': d.get('storageKey', ''),

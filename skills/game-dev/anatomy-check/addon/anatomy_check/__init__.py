@@ -1,4 +1,4 @@
-bl_info = {"name": "Anatomy Check", "author": "Ouiki", "version": (1, 0, 2), "blender": (4, 2, 0), "location": "3D View > Sidebar (N) > Anatomy",
+bl_info = {"name": "Anatomy Check", "author": "VioleGracex", "version": (1, 0, 2), "blender": (4, 2, 0), "location": "3D View > Sidebar (N) > Anatomy",
            "description": "One button runs every anatomy check: range of motion, clip limits, twist, rings, colour sheets, clipping and hand grip", "category": "Animation"}
 import bpy, json, os, re, subprocess, sys, tempfile, time, webbrowser
 from bpy.props import BoolProperty, CollectionProperty, EnumProperty, IntProperty, PointerProperty, StringProperty

@@ -26,7 +26,7 @@ Final proof is always **in game** (the real mesh, LOD, materials, clip blend and
 3. Never shoot "some frame of the clip". A clip that clips for 4 frames looks clean in 90% of random frames.
 
 ## 3. Freeze the frame in game (UE 5.8 C++)
-Use a test switch, never the editor: `-<Prefix>Shot=<moment>` (pattern: `SodiumSwell/Source/SodiumSwell/Private/SSWMoveTest.cpp`, `-SSWHitShot`; ScarletPierHunt `SPHMoveTest.cpp`).
+Use a test switch, never the editor: `-<Prefix>Shot=<moment>` (pattern: `ExampleGame/Source/ExampleGame/Private/SSWMoveTest.cpp`, `-SSWHitShot`; ExampleGame `SPHMoveTest.cpp`).
 ```cpp
 // 1) Put the hero at the moment: play the real clip/montage, then hold it at the worst time T.
 Mesh->GetAnimInstance()->Montage_SetPosition(Montage, T);   // or SingleNode: Mesh->SetPosition(T, false)

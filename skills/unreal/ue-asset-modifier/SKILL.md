@@ -4,7 +4,7 @@ description: "Change library assets to fit the game: colours, weathering, shape,
 ---
 
 > **Our rules first (D:/UnrealProjects/CLAUDE.md wins on any conflict).** Installed from AKIL3333/UE-Games (commit 66ec850, no LICENSE: internal use only, never ship its files in a game ZIP or asset library). Its `.sh` scripts are Linux; on this PC run them from Git Bash only after checking paths, and send every build, editor, Blender or render job through `_tools/heavy_lock.py`.
-> **MetaHuman and Meshy retexture** are allowed in new projects (Meshy is paid: ask first). Not for games in `_reference/parsewave/games.txt`.
+> **MetaHuman and Meshy retexture** are allowed in new projects (Meshy is paid: ask first). Not for games in `_reference/contract/games.txt`.
 
 # Asset modifier: one asset, many looks
 

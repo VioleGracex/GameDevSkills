@@ -1,6 +1,6 @@
 """Twist check: fails any clip whose arm bones roll past human limits (the "candy-wrapper elbow").
 
-Why: SkimmingForTheSpring H-32 (5 Dec) - palms-up keyed as 85 deg of roll on the lowerarm alone, on a rig with no
+Why: ExampleGame H-32 (5 Dec) - palms-up keyed as 85 deg of roll on the lowerarm alone, on a rig with no
 twist bones: the elbow skin wrung into a spiral. JOINT_LIMITS.md already said lowerarm twist <= 20; nothing checked it.
 
 Run (through the gate) on exported FBX clips or a .blend with actions:
@@ -9,7 +9,7 @@ Prints one line per violation and exits 1 if any (TWIST-FAIL), 0 if clean (TWIST
 
 --rest <skinned .fbx | rig .blend>: the character's bind pose. NEEDED for animation-only FBX clips (no mesh): Blender's
 FBX importer has no bind pose for them and builds the rest skeleton from the clip's first frame, so matrix_basis twist
-is measured from a posed arm and mixes swing into twist (SkimmingForTheSpring A_Naiad_Bless, 5 Dec: read -71/76 deg,
+is measured from a posed arm and mixes swing into twist (ExampleGame A_Naiad_Bless, 5 Dec: read -71/76 deg,
 true twist 40; its BlessHold read ~0, true 40). With --rest, each bone's rotation relative to its parent is compared
 with the same relation in the reference rest skeleton (bones matched by name), then split into swing and twist.
 An animation-only FBX without --rest is reported TWIST-UNKNOWN (exit 2), never as a pass.
@@ -50,7 +50,7 @@ def load(path):
 def wrist_ref(data_bones, name):
     """UE-style forearms keep the twist bones beside the hand (both children of lowerarm): the hand's own wrist twist is then
     measured against the twist bone nearest the wrist, not against lowerarm, whose roll the twist bones already spread
-    (HeckleTheOracle, 13 Dec: hand 57 deg vs lowerarm, of which twist_02 carried 45 = 12 at the wrist). None = use the parent."""
+    (ExampleGame, 13 Dec: hand 57 deg vs lowerarm, of which twist_02 carried 45 = 12 at the wrist). None = use the parent."""
     b = data_bones[name]
     if not b.parent or not re.search(r"(^|_)hand(_|$)", name.lower()):
         return None

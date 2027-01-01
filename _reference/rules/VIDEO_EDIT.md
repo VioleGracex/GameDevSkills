@@ -1,6 +1,6 @@
 # Editing the person's recording for submission (every game; person's rule, 16 Dec)
 
-> Submit page, 3:00 limit and win-and-lose-on-tape: only for the games in `_reference/parsewave/games.txt`.
+> Submit page, 3:00 limit and win-and-lose-on-tape: only for the games in `_reference/contract/games.txt`.
 
 This is only about preparing a finished recording for upload. It never reviews or fixes the game: for that, see `VIDEO_REVIEW.md`.
 

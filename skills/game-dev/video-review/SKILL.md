@@ -4,7 +4,7 @@ description: "Review a gameplay video the person sends: find faults, stutter and
 ---
 Follow `_reference/rules/VIDEO_REVIEW.md` (D:/UnrealProjects): C stutter check, D review and fix. Scope words like "do not fix" win.
 ffmpeg is not on PATH: `C:\Program Files\ShareX\ffmpeg.exe` or `imageio_ffmpeg`. Tools: `_tools/film_scan.py`, `_tools/moment_frames.py`.
-Load `human-anatomy` when bodies are in frame, and for games in `_reference/parsewave/games.txt` read `_reference/parsewave/FEEDBACK_ROUNDS.md` for moderator notes.
+Load `human-anatomy` when bodies are in frame, and for games in `_reference/contract/games.txt` read `_reference/contract/FEEDBACK_ROUNDS.md` for reviewer notes.
 Enemies and NPCs are reviewed like the hero: strips of every move, glide/stop/loop/wall-clip checks, their clip files opened, colour sheets for each enemy clip (VIDEO_REVIEW.md D3.4).
 
 ## Full description (for search)

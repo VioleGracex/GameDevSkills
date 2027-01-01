@@ -1,9 +1,9 @@
 # Movement and locomotion: common issues (player and enemies)
 
-Guidance, not a gate. Harvested 17 Dec 2026 from every game's `Docs/coordination/tasks.json` (the 6 games in this folder, the 29 games in `_library/Reuse/`, and `G:/Finished_Unreal_Projects`), every `_prompts/` and `Review/` folder, the moderator text the person pasted, `V1_FAULT_STATS.md`, `LESSONS_DETAIL.md`, `ANATOMY_MISTAKES.md` and `ANIMATION_PLAYBOOK.md`. About 330 movement cards across 36 games.
+Guidance, not a gate. Harvested 17 Dec 2026 from every game's `Docs/coordination/tasks.json` (the 6 games in this folder, the 29 games in `_library/Reuse/`, and `G:/Finished_Unreal_Projects`), every `_prompts/` and `Review/` folder, the reviewer text the person pasted, `V1_FAULT_STATS.md`, `LESSONS_DETAIL.md`, `ANATOMY_MISTAKES.md` and `ANIMATION_PLAYBOOK.md`. About 330 movement cards across 36 games.
 Values are listed here only where a card proved them. For tuned numbers, see `MOVEMENT_BEST_VALUES.md` (kept by another session).
 
-Short game names: SSW SodiumSwell, POYH PriceOnYourHead, FR FalseRelief, PC PolarCapstan, TDL TwinDepthLance, DS Deadstep, FMM FatesMiddleManager, LATB LongbowAtTheBreach, FOTA FrostOnTheAllotment, PPP PipsPineconePicnic, PP PegasusParking, PTC PatchTheColossus, CC ChalklineClimb, SAS SocksAndSuspects, SFTS SkimmingForTheSpring, VL VerdictLive, BS BarrowSun, WD WyrmDerby, LW Lanternwake, SC SedanCharge, TIHM TideInHerMirror, F44 FangsInFourFour, BC BalloonCorps, TL Trenchline, CoT ChoirOfTeeth. UNF, EDI and RP are the early games named in `ANATOMY_MISTAKES.md`.
+Short game names: SSW ExampleGame, POYH ExampleGame, FR ExampleGame, PC ExampleGame, TDL ExampleGame, DS ExampleGame, FMM ExampleGame, LATB ExampleGame, FOTA ExampleGame, PPP ExampleGame, PP ExampleGame, PTC ExampleGame, CC ExampleGame, SAS ExampleGame, SFTS ExampleGame, VL ExampleGame, BS ExampleGame, WD ExampleGame, LW ExampleGame, SC ExampleGame, TIHM ExampleGame, F44 ExampleGame, BC ExampleGame, TL ExampleGame, CoT ExampleGame. UNF, EDI and RP are the early games named in `ANATOMY_MISTAKES.md`.
 
 ---
 
@@ -11,7 +11,7 @@ Short game names: SSW SodiumSwell, POYH PriceOnYourHead, FR FalseRelief, PC Pola
 
 ### A1. Feet glide, skate or moonwalk (play rate not tied to ground speed): 13+ games
 - **How it looks:** the legs cycle while the body slides over the ground. Too slow a rate reads as a moonwalk or ice skating, too fast as "legs jiggling" or scurrying. The planted foot visibly slips.
-- **Where and words:** `ANATOMY_MISTAKES` row 13 calls it "the single most repeated fault" (UNF, EDI, RP, 5+ rounds), row 62 (FOTA, LATB, SAS). FR moderator: "shaky camera, running movement" (run was sliding). POYH person: "moon walk, player movement feel". SSW reviewer: "the walking animation can be better"; person 17 Dec: "running looks like moon walk low gravity slow movement". VL: "courier gliding". PTC: "giant glides: step size too small, steps in place". PPP: "walk too fast/rapid". Also FMM F-38, PP PP-35, TIHM T-49, F44, CoT.
+- **Where and words:** `ANATOMY_MISTAKES` row 13 calls it "the single most repeated fault" (UNF, EDI, RP, 5+ rounds), row 62 (FOTA, LATB, SAS). FR reviewer: "shaky camera, running movement" (run was sliding). POYH person: "moon walk, player movement feel". SSW reviewer: "the walking animation can be better"; person 17 Dec: "running looks like moon walk low gravity slow movement". VL: "courier gliding". PTC: "giant glides: step size too small, steps in place". PPP: "walk too fast/rapid". Also FMM F-38, PP PP-35, TIHM T-49, F44, CoT.
 - **Root cause:** `MaxWalkSpeed` was chosen for game feel, then the clip was played at speed / stride. The rate landed far from 1 (POYH 0.8, SSW 0.9, PPP 2.6x). Or the stride was a guessed number, or the rate was clamped (PPP had a 0.45 rate floor that slid). The clip's own root drift was left in (VL). Mesh2Motion strafe clips play mirrored in UE (LESSONS_DETAIL: 7 cm/frame slide).
 - **Fix that worked:**
   - Measure each clip's stride in Blender (planted foot to the same foot planted again, cm per cycle at rate 1). Store it with the clip (SSW `FSSWLocoClip::Stride`, `SSWDiverAnim.h:23`; FMM `FMGait.h`; DS `Docs/strides.json`).
@@ -23,7 +23,7 @@ Short game names: SSW SodiumSwell, POYH PriceOnYourHead, FR FalseRelief, PC Pola
 
 ### A2. Turning is jittery, snaps or flutters the legs: 10 games
 - **How it looks:** the body turns in one frame, wobbles back and forth, or over-shoots. The legs flutter or cancel their stride mid-turn. Characters spin in place.
-- **Where and words:** SSW person 17 Dec: "when walking rotating it IS BUGGGGGYYYY… jittery rotation into smooth". CC moderator 6 Dec: "the character's movements … feels shaky at a lot of instances throughout the game" (turn rate 720 was part of it). POYH FB2-02, FMM P-14 ("one-frame rotation snap"), PPP G-98, FR M6-6, FOTA R2-MOVE ("no jerky starts, stops and turns"), SFTS H-38 (finale turn 240°/s with a hard start and stop: "the naiad's movement is a little jittery"), SAS (lock-on camera "keeps changing direction of my movement").
+- **Where and words:** SSW person 17 Dec: "when walking rotating it IS BUGGGGGYYYY… jittery rotation into smooth". CC reviewer 6 Dec: "the character's movements … feels shaky at a lot of instances throughout the game" (turn rate 720 was part of it). POYH FB2-02, FMM P-14 ("one-frame rotation snap"), PPP G-98, FR M6-6, FOTA R2-MOVE ("no jerky starts, stops and turns"), SFTS H-38 (finale turn 240°/s with a hard start and stop: "the naiad's movement is a little jittery"), SAS (lock-on camera "keeps changing direction of my movement").
 - **Root cause:**
   - The turn rate was too high (600 to 760°/s) with no easing.
   - `bOrientRotationToMovement` fought a separate yaw set in code.
@@ -38,7 +38,7 @@ Short game names: SSW SodiumSwell, POYH PriceOnYourHead, FR FalseRelief, PC Pola
 
 ### A3. "Shaky" movement overall (camera and body jolts): 8 games
 - **How it looks:** the whole picture judders on steps, slopes, landings, rides and hits. The reviewer cannot tell whether the cause is the body or the camera.
-- **Where and words:** CC moderator: "fix the character's movements as it feels shaky", "refine the characters movements and the game will be approved". PC moderator: "gameplay is very shaky and stuttering", "camera movement can be more steady and smooth". FR: "shaky camera". FOTA person: "movements seem a bit jerky". LW L-137/L-142 "jitter and glitch". PTC person: "golem movement janky/shaking in place". BS moderator: "movement animations can be improved a bit".
+- **Where and words:** CC reviewer: "fix the character's movements as it feels shaky", "refine the characters movements and the game will be approved". PC reviewer: "gameplay is very shaky and stuttering", "camera movement can be more steady and smooth". FR: "shaky camera". FOTA person: "movements seem a bit jerky". LW L-137/L-142 "jitter and glitch". PTC person: "golem movement janky/shaking in place". BS reviewer: "movement animations can be improved a bit".
 - **Root cause:**
   - The camera pivot followed the capsule's step-up pops with no smoothing (CC, LW, PC).
   - Shakes were too strong (FR).
@@ -58,7 +58,7 @@ Short game names: SSW SodiumSwell, POYH PriceOnYourHead, FR FalseRelief, PC Pola
 
 ### A4. Abrupt speed changes and jiggly or fluttering starts and stops: 7 games
 - **How it looks:** the hero lurches to full speed, slams to a stop, or the legs whirl for a few frames on a start ("legs move so fast jiggling"). Small stiff shuffle steps appear after an action.
-- **Where and words:** FOTA moderator: "Between (00:45-00:48) Granny's movement speed increases abruptly. Refine acceleration, deceleration, and animation blending". SSW person 17 Dec: "when i start moving the legs move so fast jiggling" (N-39), "movement so weird after using lever" (N-35). FR "softer start and stop", PPP G-98, F44 F-52, FOTA R9-5, `ANATOMY_MISTAKES` row 52 (legs snap between a run stride and a stance).
+- **Where and words:** FOTA reviewer: "Between (00:45-00:48) Granny's movement speed increases abruptly. Refine acceleration, deceleration, and animation blending". SSW person 17 Dec: "when i start moving the legs move so fast jiggling" (N-39), "movement so weird after using lever" (N-35). FR "softer start and stop", PPP G-98, F44 F-52, FOTA R9-5, `ANATOMY_MISTAKES` row 52 (legs snap between a run stride and a stance).
 - **Root cause:**
   - The short walk stride was played at a high rate on the way to jog speed, because the jog took over too late (110 cm/s).
   - Acceleration was too low, so the walk band lasted too long.
@@ -120,7 +120,7 @@ Short game names: SSW SodiumSwell, POYH PriceOnYourHead, FR FalseRelief, PC Pola
 
 ### A9. Hero steps onto props or catches on stairs: 6 games
 - **How it looks:** standing on top of valve housings, chests or bollards. Boots through stair steps. Stuck at the top of a stair.
-- **Where:** SSW N-40 ("make sure i cnat get on top of stuff like that"), TL M2-1 (boots on a bollard rim), FMM F-115, PC F31 (caught on single steps), POYH H-111 moderator 17 Dec: "there is the clipping issue while walking on the stair", FOTA F-8 (shed bench).
+- **Where:** SSW N-40 ("make sure i cnat get on top of stuff like that"), TL M2-1 (boots on a bollard rim), FMM F-115, PC F31 (caught on single steps), POYH H-111 reviewer 17 Dec: "there is the clipping issue while walking on the stair", FOTA F-8 (shed bench).
 - **Fix that worked:**
   - `MaxStepHeight` 30 → 18 (FMM).
   - `PerchRadiusThreshold` 24, and knee-high props not step-up-able (TL; `CanCharacterStepUpOn = ECB_No` on props).
@@ -130,7 +130,7 @@ Short game names: SSW SodiumSwell, POYH PriceOnYourHead, FR FalseRelief, PC Pola
 
 ### A10. Stiff or unnatural walk (clip choice, arms, gait): 8 games
 - **How it looks:** stiff arms, pinched shoulders, legs rubbing, arms locked by a carry pose, "hopping unnatural".
-- **Where and words:** FOTA moderator: "Her walking animation looks unnatural, almost like her trousers are chafing … Fix her gait, leg spacing, hip movement, foot placement and animation blending". PPP moderator: "The squirrel remains stiff … Its hopping movement looks unnatural". POYH AUDIT-01 and H-19 ("formal walk was stiff"), PTC ("legs clip through body … move like walking golem not running golem"), CC C-44 (a carry pose locked both hands), BC B-17, FR J3 (stiff arms in the air). Fault stats: "walking looks awkward", "squirrel stiff".
+- **Where and words:** FOTA reviewer: "Her walking animation looks unnatural, almost like her trousers are chafing … Fix her gait, leg spacing, hip movement, foot placement and animation blending". PPP reviewer: "The squirrel remains stiff … Its hopping movement looks unnatural". POYH AUDIT-01 and H-19 ("formal walk was stiff"), PTC ("legs clip through body … move like walking golem not running golem"), CC C-44 (a carry pose locked both hands), BC B-17, FR J3 (stiff arms in the air). Fault stats: "walking looks awkward", "squirrel stiff".
 - **Root cause:** a clip chosen by name, not watched; a clip made for another body type (`clip_search` BODY tag); a carry or idle layer overriding the arms; no gait research for creatures.
 - **Fix that worked:**
   - Choose by watching candidates on the real mesh (POYH H-18/H-19: Mesh2Motion walk with natural arm swing, plus a Quaternius sprint).
@@ -163,7 +163,7 @@ Short game names: SSW SodiumSwell, POYH PriceOnYourHead, FR FalseRelief, PC Pola
 
 ### B3. Bodies overlap, walk through the player or push-jitter: 9 games
 - **How it looks:** an enemy runs into or through the hero, crowds shake, and the camera ends up inside a crawler.
-- **Where and words:** FOTA moderator: "(01:40) Granny walks directly through the duck". PC F06: "Crawlers walk through the player and the camera goes inside them". POYH H-31: "guard runs into him (bodies overlap)". FMM F-77 (push jitter), F-101. VL T100: "people pass through each other". PPP G-28. SAS R3-H (64 cm gap). BS FB-45 (ghosts lunged through the thief).
+- **Where and words:** FOTA reviewer: "(01:40) Granny walks directly through the duck". PC F06: "Crawlers walk through the player and the camera goes inside them". POYH H-31: "guard runs into him (bodies overlap)". FMM F-77 (push jitter), F-101. VL T100: "people pass through each other". PPP G-28. SAS R3-H (64 cm gap). BS FB-45 (ghosts lunged through the thief).
 - **Fix that worked:**
   - A personal-space radius, and the enemy stops in front (BS: lunge stops 150 cm in front; PC: stop, hit and push back).
   - Eased separation at 80 cm/s instead of a per-frame shove (FMM).
@@ -209,9 +209,9 @@ Short game names: SSW SodiumSwell, POYH PriceOnYourHead, FR FalseRelief, PC Pola
 
 ---
 
-## Part D: SodiumSwell against this list (17 Dec, from `_prompts/` up to P-1217-175750 and the cards up to N-51)
+## Part D: ExampleGame against this list (17 Dec, from `_prompts/` up to P-1217-175750 and the cards up to N-51)
 
-| Pattern | Status in SodiumSwell |
+| Pattern | Status in ExampleGame |
 |---|---|
 | **A5 Slow motion / floaty / low gravity** | **Open, the main complaint now.** N-51, person 17:57: "running looks like moon walk low gravity slow movement". The jog plays at rate 1 at 425 cm/s (`SSWDiver.cpp:15`), so the rate is no longer the cause. The likely cause is the clip itself: N-7 chose the M2M jog (426 cm/s), a light jog. Next step: measure its cadence and flight height against a real jog (about 2.6 to 2.9 steps/s), and if it is slow or floaty, swap to a higher-cadence run or raise speed with a faster clip. Also check that bob is not exaggerated and that `GravityScale` 1.5 is used while running (it only affects jumps). |
 | **A1 Glide / moonwalk (rate vs speed)** | Mostly fixed (N-4 → N-7: rate 1, phase from distance in `SSWDiverAnim.cpp:122`). Re-check after any N-51 clip swap: the stride must be re-measured for the new clip. |
@@ -222,6 +222,6 @@ Short game names: SSW SodiumSwell, POYH PriceOnYourHead, FR FalseRelief, PC Pola
 | **A9 Steps onto props** | Fixed in N-40 (valve housings). |
 | **A10 / clothing in motion** | Open, related: N-50, the back suspenders are cut off when running; N-43 and N-44 belt and suspender rounds 1 and 2 of 3. Not locomotion itself, but it shows in every run frame. |
 | **Body vs world while interacting** | Open: N-47, backpack and shoulder clip through the lever handles (doing). |
-| **B-patterns (enemies)** | SodiumSwell has no walking enemies in the latest cards (the boom hit M-6 is fixed: fall-forward reaction, turn capped at 35°). Nothing open. |
+| **B-patterns (enemies)** | ExampleGame has no walking enemies in the latest cards (the boom hit M-6 is fixed: fall-forward reaction, turn capped at 35°). Nothing open. |
 
-**SodiumSwell short answer:** open now are A5 (moonwalk, low gravity, slow run: N-51) and the clothing seen in the run (N-50), plus the lever body clip (N-47). A1, A2, A4, A6, A7 and A9 all appeared there during 14 to 17 Dec and are closed by cards with values.
+**ExampleGame short answer:** open now are A5 (moonwalk, low gravity, slow run: N-51) and the clothing seen in the run (N-50), plus the lever body clip (N-47). A1, A2, A4, A6, A7 and A9 all appeared there during 14 to 17 Dec and are closed by cards with values.

@@ -1,7 +1,7 @@
 # Lava: build it right the first time
 
 Start here for any lava, magma or molten metal. Read it, copy the layers, run the checklist at the end.
-Written 15 Dec 2026 from the FalseRelief moderator note ("can be improved by a lot"), the frames `FalseRelief/_work/r6/lavaA.png`, `lavaB.png` and the code of `lavaflow` in `_tools/levelkit/ue_kit.py`. General method; the numbers are starting values to tune on a real frame.
+Written 15 Dec 2026 from the ExampleGame reviewer note ("can be improved by a lot"), the frames `ExampleGame/_work/r6/lavaA.png`, `lavaB.png` and the code of `lavaflow` in `_tools/levelkit/ue_kit.py`. General method; the numbers are starting values to tune on a real frame.
 
 ## Why lava reads flat
 Real lava is **not one bright liquid**. It is a dark, slow, cracked skin riding on a bright liquid: you see the skin (dark, rough, matt) and the glow showing through gaps. Flat lava = one colour, no dark, no gaps, nothing moving at a speed the eye notices. Three tests it must pass: (1) at least 4 clearly different brightness steps in one still, (2) dark crust and bright seams both visible at once, (3) in 2 seconds of video you can point at a plate and see it travel.
@@ -85,7 +85,7 @@ No fixed pattern in screen space, no full-screen effect.
  Usage: lava photos make good *height/seam* masks (take the luminance, blur 2 px, tile check), not a final colour. Colour always comes from the 3-colour ramp so it stays on the palette.
 
 ## Art-style hazards (post-process look)
- - A duotone or ink post-process flattens lava into 2 to 3 flat colours. Keep lava OUT of the posterise range: let red-dominant pixels bypass the duotone (FalseRelief's `h` mask does, but only when `r - max(b, 0.92g) > 0.1`; pale yellow hot spots fail that test and get posterised) or add lava to a stencil/custom-depth bypass.
+ - A duotone or ink post-process flattens lava into 2 to 3 flat colours. Keep lava OUT of the posterise range: let red-dominant pixels bypass the duotone (ExampleGame's `h` mask does, but only when `r - max(b, 0.92g) > 0.1`; pale yellow hot spots fail that test and get posterised) or add lava to a stencil/custom-depth bypass.
  - If the style already paints orange on sun-lit stone, the lava loses its separation. Lava must be clearly brighter and more saturated than any lit stone, or the stone overprint must be pulled back near lava.
  - Post grain must not be a fixed screen hash; prefer a tiled film-grain texture offset by frame count.
 
@@ -105,7 +105,7 @@ Clip (8 consecutive frames of a still camera, then of a camera pan):
  [ ] seams brighten and fade slowly; no flicker above 2 Hz
  [ ] pan test `_tools/shimmer/pan_flicker.py` under 2%
 
-## Current FalseRelief lava vs this guide
+## Current ExampleGame lava vs this guide
 `lavaflow` (`ue_kit.py:145`, called `build_level.py:16`, mesh slot `Inlay` of `Gorge`). What is right: no hash noise, two layers with domain warp, glossy-molten vs matt-crust roughness, bank crust from vertex R, point lights along the river (`build_level.py:146`, 5200 intensity, 2600 radius, unshadowed).
 
 What makes it flat (cause in the code, seen in `lavaA.png`/`lavaB.png`):

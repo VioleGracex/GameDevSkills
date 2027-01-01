@@ -3,7 +3,7 @@
  * js_9slice_bridge.js - High-level CLI & programmatic bridge for generating
  * procedural 9-slice UI containers and game icons.
  *
- * Interfaces with UIShapeStudio (D:\OuikiDev\UIShapeStudio\cli.js) or runs
+ * Interfaces with UIShapeStudio (D:\VioleGracexDev\UIShapeStudio\cli.js) or runs
  * embedded SVG/Canvas algorithms to output base-white PNGs and Unity .meta files.
  *
  * Usage:
@@ -18,7 +18,7 @@ const { execSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 
-const UI_STUDIO_CLI = 'D:\\OuikiDev\\UIShapeStudio\\cli.js';
+const UI_STUDIO_CLI = 'D:\\VioleGracexDev\\UIShapeStudio\\cli.js';
 
 function parseArgs() {
     const args = process.argv.slice(2);

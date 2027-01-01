@@ -1,13 +1,13 @@
 # Art style follows the idea's JSON (person's rule, 14 Dec)
 
-> New projects: use the design brief in the README wherever this file says `idea.json`, and any style the person likes. Moderator steps are for the games in `_reference/parsewave/games.txt`.
+> New projects: use the design brief in the README wherever this file says `idea.json`, and any style the person likes. Reviewer steps are for the games in `_reference/contract/games.txt`.
 
-Moderators have rejected several games for the same reason: the game didn't look like the art style the claimed idea named. For example, False Relief's brief said "risograph duotone grain in ice blue and signal orange", but the level read as "flat shaded grey stone".
+Reviewers have rejected several games for the same reason: the game didn't look like the art style the claimed idea named. For example, ExampleGame's brief said "risograph duotone grain in ice blue and signal orange", but the level read as "flat shaded grey stone".
 The idea's JSON is the contract for the look, just as it is for the mechanics. Concept art, materials, lighting, post-process and UI are all checked against it at four points: before concept art, after concept art, at the first in-game frame, and at both review stops.
 
 ## 0. Research the style in shipped games first (person's rule, 15 Dec)
 
-Before writing the style sheet, and before adding any screen filter, post-process or shader for the style, research how real shipped games with this art style get their look. Never assume that a full-screen filter is the answer: False Relief's risograph grain overlay read as "noise on camera", and its lava shader read as a "flat image".
+Before writing the style sheet, and before adding any screen filter, post-process or shader for the style, research how real shipped games with this art style get their look. Never assume that a full-screen filter is the answer: ExampleGame's risograph grain overlay read as "noise on camera", and its lava shader read as a "flat image".
 1. Find 3 to 5 shipped games (or art-directed demos) in this style. Use web search, developer talks and blogs, GDC and 80.lv breakdowns, and press shots.
 2. For each one, write down in `Docs/art_style.md` under **Reference games** how the look is made: which part comes from textures and modelling (painted maps, vertex colour, baked light, geometry), which from lighting, which from materials, and which (if any) from post-process. Add the source link.
 3. Copy the methods that ship, in the order the references rely on them: usually texture and model first, then lighting, then material, with post-process last and light-handed. A screen-wide filter is allowed only when the reference games use one, and it must stay stable in motion (see the flicker and motion-sparkle rules).
@@ -58,19 +58,19 @@ Concept images are only a reference for look, composition and palette. The game 
 ## 4. Verify in game: style check at the proof scene and at both review stops
 
 From real play-camera frames at 1080p: the brightest frame, the darkest frame and one mid-run frame.
-1. **Side by side:** put the frame next to the approved concept image and the style sheet's three pass/fail lines. Judge strictly, as a moderator who has only read the JSON.
+1. **Side by side:** put the frame next to the approved concept image and the style sheet's three pass/fail lines. Judge strictly, as a reviewer who has only read the JSON.
 2. **Palette measurement:** run `python D:/UnrealProjects/_tools/palette_check.py <frame.png> "#hex1,#hex2,..."` with the style sheet's hex colours. It passes only when all three hold:
-   - **Every palette colour is used:** each colour is the nearest match for at least 3% of the pixels. This is the line that fails a game that shows only one ink. False Relief's rejected 0:40 frame had 0% signal orange.
+   - **Every palette colour is used:** each colour is the nearest match for at least 3% of the pixels. This is the line that fails a game that shows only one ink. ExampleGame's rejected 0:40 frame had 0% signal orange.
    - **The frame stays on the palette:** at least 85% of pixels are within ΔE 15 of a palette colour, a blend of two palette colours, or an overprint, where two inks printed on top of each other multiply.
    - **Little flat grey:** neutral grey below saturation 0.08 covers under 15% of the frame, unless the JSON names a grey.
 
    The script is small, so copy it to the other PC along with this file.
 3. **Signature visible:** zoom to 100% on a wall, the ground and the hero. Each signature effect must be visible at 1080p, and it must also survive the video's compression. Grain finer than about 2 px disappears in H.264, so make it coarser.
-4. **Every section:** check one frame per section. The style holds everywhere, not only in the proof scene. A moderator's "fix all similar" means every level, prop, effect and menu.
+4. **Every section:** check one frame per section. The style holds everywhere, not only in the proof scene. A reviewer's "fix all similar" means every level, prop, effect and menu.
 
 Report the result in the review-stop notes as one line: `Art style vs idea.json: PASS (on-palette 91%, grey 6%, grain/duotone/misregister visible)`, or say what failed.
 
-## 5. On moderator art-style feedback
+## 5. On reviewer art-style feedback
 
 Re-read `art_style`, `visual_description` and `color_palette`. Fix the cause in the shared materials and post-process, not per asset. Re-check every section with part 4, then re-record.
 

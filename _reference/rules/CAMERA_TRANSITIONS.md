@@ -11,16 +11,16 @@ Animation pops are the same fault on a body: every clip change goes through `_re
 ## What went wrong (21 Nov to 16 Dec)
 | Where | What the person saw | Cause | What fixed it |
 |---|---|---|---|
-| IndigoTorcRun intro | "FIX INTRO TRANSITION CAMERA FROM GATE TO GUARD IT IS SNAPPY" | A hard cut from a wide gate shot to a close shot glued to the walking guard, which also jerked every time he turned | A dip to dark of 0.3 s at each shot change; each shot pushes in slowly over its 2.8 s; the follow shot trails the guard with lag (5a66333) |
-| BalloonCorps intro | "the camera intro snaps so fast as soon as i start game", "camera movement is still fast" | The title-to-play move was too short and too fast | A slower tour with eased start and end |
-| TerracottaTail | "cinematic transation sucks" (16 Dec) | Hard cuts between intro shots | In progress in that lane |
-| PowderBelow (moderator) | "the camera moment ... feels lil jerky" | Follow speed and rotation not damped | Smoothing on the follow |
-| SixChargesOfPowder (cannon) | "camera jumps so weirdly when i let go i see myself further than expected" | Dismount set the camera straight to the walking boom | Ease from the mounted view back to the boom |
-| AuditorBelow | "camera snaps to first gear always", "glitching on pillars" | Interaction focus snapped to a fixed target; collision pull-in jumped | Eased focus; pull in fast but release slowly |
-| CombatMegaPack | "when i space bar roll near wall ... camera weirdly snaps upward so fast" | Roll look-ahead put the probe inside the wall | Short look-ahead that stops at walls; rise slowly |
-| RetentionPolicy | "if free look dont snap to boss or rotate player it is FREE CAMERA" | Free look was auto-recentred on the boss | Free camera stays where the player put it |
-| SpringbladeGauntlet | "rooms map are so tight camera might move weirdly" | Tight rooms pull the boom in and out | Pull-in and release limits below |
-| DeadboltMotel, IndigoTorcRun (bodies) | Wings "snapping", hounds "snaps to another animation then back", character "snap left side" | Clips switched with no blend | AnimCrossfade on every switch (same rule, on bodies) |
+| ExampleGame intro | "FIX INTRO TRANSITION CAMERA FROM GATE TO GUARD IT IS SNAPPY" | A hard cut from a wide gate shot to a close shot glued to the walking guard, which also jerked every time he turned | A dip to dark of 0.3 s at each shot change; each shot pushes in slowly over its 2.8 s; the follow shot trails the guard with lag (5a66333) |
+| ExampleGame intro | "the camera intro snaps so fast as soon as i start game", "camera movement is still fast" | The title-to-play move was too short and too fast | A slower tour with eased start and end |
+| ExampleGame | "cinematic transation sucks" (16 Dec) | Hard cuts between intro shots | In progress in that lane |
+| ExampleGame (reviewer) | "the camera moment ... feels lil jerky" | Follow speed and rotation not damped | Smoothing on the follow |
+| ExampleGame (cannon) | "camera jumps so weirdly when i let go i see myself further than expected" | Dismount set the camera straight to the walking boom | Ease from the mounted view back to the boom |
+| ExampleGame | "camera snaps to first gear always", "glitching on pillars" | Interaction focus snapped to a fixed target; collision pull-in jumped | Eased focus; pull in fast but release slowly |
+| ExampleGame | "when i space bar roll near wall ... camera weirdly snaps upward so fast" | Roll look-ahead put the probe inside the wall | Short look-ahead that stops at walls; rise slowly |
+| ExampleGame | "if free look dont snap to boss or rotate player it is FREE CAMERA" | Free look was auto-recentred on the boss | Free camera stays where the player put it |
+| ExampleGame | "rooms map are so tight camera might move weirdly" | Tight rooms pull the boom in and out | Pull-in and release limits below |
+| ExampleGame, ExampleGame (bodies) | Wings "snapping", hounds "snaps to another animation then back", character "snap left side" | Clips switched with no blend | AnimCrossfade on every switch (same rule, on bodies) |
 
 ## The rules
 1. **Shot change inside a cut-scene, intro or title.** The default is a **soft cut**: dip to dark (or to the game's paper or ink colour) over 0.12–0.18 s, change the shot while dark, then fade in over 0.18–0.25 s. That is about 0.3–0.4 s in all.

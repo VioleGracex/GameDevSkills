@@ -49,9 +49,9 @@ Every pose-changing tool runs through the snapshot/restore gate. A change that a
 
 ## Acceptance tests (what proves it works)
 1. **Quaternius UAL human + Quaternius walk/run/attack:** after `retarget_clip` + `check_clip`, 0 rom, 0 self-hit, foot slide < 2 cm, balance clean on idle.
-2. **UE mannequin + RetentionPolicy `A_Hammer_A2`** (a known bad elbow): `check_clip` reports the elbow breach and the frame. After the clamp it passes, and the sheet shows the elbow bent.
-3. **CombatMegaPack Warhammer set** (17 warnings in its log): the prop-body and roll-pop faults are reproduced, then cleared by retarget + push-out.
-4. **Rocketbox crowd hand:** `grade_mesh` returns REPLACE (the TideInHerMirror T-13 lesson).
+2. **UE mannequin + ExampleGame `A_Hammer_A2`** (a known bad elbow): `check_clip` reports the elbow breach and the frame. After the clamp it passes, and the sheet shows the elbow bent.
+3. **ExampleGame Warhammer set** (17 warnings in its log): the prop-body and roll-pop faults are reproduced, then cleared by retarget + push-out.
+4. **Rocketbox crowd hand:** `grade_mesh` returns REPLACE (the ExampleGame T-13 lesson).
 5. **Scale-key clip:** `lock_base`/`check_clip` flag a ×7 scale key.
 6. **anatomy-reviewer** on the six-view sheets of tests 1–3: no faults.
 

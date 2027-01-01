@@ -1,6 +1,6 @@
 # Reviewing the person's gameplay video for fixes (every game; person's rule, 16 Dec)
 
-A video arrives as a path (`D:\Videos\...`, `G:\...`, `.mp4` or `.mkv`), often with screenshots, timestamps, a pasted moderator note, or a few fast words. Read the words first. This file is for finding and fixing faults. Compressing, renaming, cutting or speeding up a recording for upload, and "what improved since last video", are a separate job: `VIDEO_EDIT.md` (skill `video-edit`).
+A video arrives as a path (`D:\Videos\...`, `G:\...`, `.mp4` or `.mkv`), often with screenshots, timestamps, a pasted reviewer note, or a few fast words. Read the words first. This file is for finding and fixing faults. Compressing, renaming, cutting or speeding up a recording for upload, and "what improved since last video", are a separate job: `VIDEO_EDIT.md` (skill `video-edit`).
 
 **ffmpeg** is not on PATH. Use `C:\Program Files\ShareX\ffmpeg.exe`, or `python -c "import imageio_ffmpeg as i;print(i.get_ffmpeg_exe())"`. `_tools/film_scan.py` and `_tools/moment_frames.py` find it themselves.
 
@@ -9,7 +9,7 @@ A video arrives as a path (`D:\Videos\...`, `G:\...`, `.mp4` or `.mkv`), often w
 |---|---|---|
 | "is it laggy?", "what fps?", "why do games lag while I record?" | Stutter check | C |
 | A list of faults with times, "find all issues and fix", "here video of bug", "check last 5 seconds", "YOU DID NOT FIX ..." | Review and fix | D |
-| "changes requested on your video for <Game>" (moderator) | Review and fix, plus `FEEDBACK_ROUNDS.md` | D |
+| "changes requested on your video for <Game>" (reviewer) | Review and fix, plus `FEEDBACK_ROUNDS.md` | D |
 
 **Scope words win.** "do not fix, just write in kanban" means table and cards only. "dont start fixes yet" means table only. "only visual bugs" limits the categories. "make X first so I can record" means do X, build READY, and say so.
 
@@ -29,7 +29,7 @@ Order: request → re-check last round → analyse → table → cards → fixes
 - Every clause is a numbered row, asides included ("flowers bend weirdly", "the slider colour is so bad"). None is dropped.
 - Go to the person's timestamps first. A screenshot marks a kind of fault: find every other place it happens.
 - "so bad", "audit harshly", or a bare "here video of bug" with no words means a full audit of every category.
-- A pasted moderator or AI review is a list of leads. Check each claim on a frame before acting on it.
+- A pasted reviewer or AI review is a list of leads. Check each claim on a frame before acting on it.
 - **Design requests are built word for word.** Quote the person's words in the row ("W/S only, after mounting with E"). Never reinterpret a control scheme.
 
 ### D2. Re-check last round first

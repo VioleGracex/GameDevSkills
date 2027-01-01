@@ -9,7 +9,7 @@ Tool folder: `D:\UnrealProjects\_tools\fp_hand_studio`.
 Also load `human-anatomy` before posing or judging hands.
 
 ## Hard rule (the person's, 7 Dec)
-- Every first-person hand pose and grip is made here, through `dispatch_mcp_command` / the MCP tools, or keyed inside `_reference/JOINT_LIMITS.md` and then checked here. Never type finger angles into a script by eye (FangsInFourFour round 1: broken fingers).
+- Every first-person hand pose and grip is made here, through `dispatch_mcp_command` / the MCP tools, or keyed inside `_reference/JOINT_LIMITS.md` and then checked here. Never type finger angles into a script by eye (ExampleGame round 1: broken fingers).
 - If the studio gives a bad result, fix the studio and do not route around it. That covers a correct pose REFUSED, a wrong pose passing, a squeeze overshooting, or a check that disagrees with the frame. Reproduce it in a small headless script, find the cause in `_tools/fp_hand_studio`, fix it, bump the version and CHANGELOG, and re-run.
 - When the person asks to watch, work in a live Blender on their screen (bridge on), not headless.
 
@@ -25,10 +25,10 @@ Not only first-person hands: every grip of every character (hero, NPC, enemy) is
 ## Known causes (2.1.0)
 - The thumb wouldn't close on the index: the thumb pad frame was a fixed guess. It is now measured per rig; rebuild old edit files.
 - Snap Thumb was always REFUSED on thick hands (pads vs capsules). Fixed.
-- **A hand mesh fails before posing if** its fingers are fused (faces between fingers past the first third of the first section) or its capsules are too thick to pinch. Check with `FangsInFourFour/Tools/blender/hand_weight_audit.py`: FingerParts colours, magenta = two-finger skin. Cutting the fused faces tears holes. Replace the mesh instead.
+- **A hand mesh fails before posing if** its fingers are fused (faces between fingers past the first third of the first section) or its capsules are too thick to pinch. Check with `ExampleGame/Tools/blender/hand_weight_audit.py`: FingerParts colours, magenta = two-finger skin. Cutting the fused faces tears holes. Replace the mesh instead.
 
 ## Before posing
-0. **Check the hand mesh first.** Close up from the first-person camera: 3+ edge loops at every knuckle, weights blended across PIP/DIP, pivots at joint centres. A crowd-grade hand (e.g. Rocketbox crowd) fails: replace it before posing. Tuning angles on it cost TideInHerMirror 600 min.
+0. **Check the hand mesh first.** Close up from the first-person camera: 3+ edge loops at every knuckle, weights blended across PIP/DIP, pivots at joint centres. A crowd-grade hand (e.g. Rocketbox crowd) fails: replace it before posing. Tuning angles on it cost ExampleGame 600 min.
 1. **Need:** the arms rig (UE bone names), the prop mesh, which hand holds it, and the grip (pinch, hold or other, with a reference or description). If the hand or grip is unclear, ask one question.
 2. **Build the edit file** (once per game). Write `<Game>/Tools/fp_rig_config.json`. Required keys: `game_dir`, `out_blend`, `export_dir`, `arms_fbx`, `camera.eye`. Each entry in `props` needs `name`, `fbx`, `bone`, `frame_mode` (`box`: `bone_x`, `bone_z`; `shaft`: `bone_dir`, `bone_n`). The helper bones must exist in the arms FBX.
    ```powershell
@@ -79,7 +79,7 @@ For a quick look: `render_hand_preview` with `angle` = `fp`, `palm`, `side` or `
 - Key poses with `save_keyframe`. After keying, run `motion_guard.unwrap_action_eulers(action)` in Blender to stop 360° spins, and read quaternions sign-safe (`w >= 0`).
 - Run `check_grip_contact` on every 3rd frame across the whole held range, not only on key poses (contact is one frame at a time).
 - No roll jump over 45° between frames on the wrist or forearm (`motion_guard` reports it as `roll_jump_deg`).
-- Strip scale keys before export: any bone scale ≠ 1 is a fail (TideInHerMirror had ×7 scale baked into fetch clips).
+- Strip scale keys before export: any bone scale ≠ 1 is a fail (ExampleGame had ×7 scale baked into fetch clips).
 - Speed check on every frame (needs the saved file; mark deliberate fast beats with `--fast`):
   ```powershell
   python D:\UnrealProjects\_tools\heavy_lock.py --game <Game> -- python D:\UnrealProjects\_tools\fp_hand_studio\motion_guard.py --blend <edit.blend> --start <F0> --end <F1> --fps 30 --fast <A-B>

@@ -4,7 +4,7 @@ description: "Make premium characters, animals and props for Unreal by script."
 ---
 
 > **Our rules first (D:/UnrealProjects/CLAUDE.md wins on any conflict).** Installed from AKIL3333/UE-Games (commit 66ec850, no LICENSE: internal use only, never ship its files in a game ZIP or asset library). Its `.sh` scripts are Linux; on this PC run them from Git Bash only after checking paths, and send every build, editor, Blender or render job through `_tools/heavy_lock.py`.
-> **Licence bans below are not ours:** new projects may use Fab, Mixamo, MetaHuman, engine content and AI-made assets when the licence allows a commercial game. Only the games in `_reference/parsewave/games.txt` keep the bans.
+> **Licence bans below are not ours:** new projects may use Fab, Mixamo, MetaHuman, engine content and AI-made assets when the licence allows a commercial game. Only the games in `_reference/contract/games.txt` keep the bans.
 
 # Characters and assets for our Unreal games
 

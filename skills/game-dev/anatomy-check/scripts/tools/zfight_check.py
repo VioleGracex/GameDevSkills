@@ -102,7 +102,7 @@ def check_objects(objs, unit_cm=100.0, min_gap_cm=2.0, height_cm=None, max_repor
 
     Faces under min_area_cm2 are still checked against faces of a DIFFERENT loose part when the two are (almost) exactly
     coplanar (gap < coplanar_gap_cm) and at least coplanar_area_cm2: that is the corner of a frame built from separate boxes
-    whose end faces sit flush with a neighbour's face (ProbationaryHuman counter frame, 7 Dec: 36 cm2 corners flickered from
+    whose end faces sit flush with a neighbour's face (ExampleGame counter frame, 7 Dec: 36 cm2 corners flickered from
     the play camera and passed the old 80 cm2 cut). Such pairs are reported with kind "coplanar-parts".
     Cure: build the frame as ONE model (union / boolean the parts, or model it from one mesh), or stop each piece short of
     the face it meets (posts run full height, rails stop at the posts' inner faces), never two flush faces from two parts."""
@@ -238,7 +238,7 @@ def _load(path):
         bpy.ops.wm.obj_import(filepath=path)
     elif ext == ".blend":
         bpy.ops.wm.open_mainfile(filepath=path)
-    # UE collision hulls (UCX_/UBX_/USP_/UCP_) are never drawn: they cannot depth-fight (false findings on every hulled kit piece, Deadstep 18 Dec)
+    # UE collision hulls (UCX_/UBX_/USP_/UCP_) are never drawn: they cannot depth-fight (false findings on every hulled kit piece, ExampleGame 18 Dec)
     return [o for o in bpy.context.scene.objects if o.type == 'MESH' and not o.name.upper().startswith(('UCX_', 'UBX_', 'USP_', 'UCP_'))]
 
 

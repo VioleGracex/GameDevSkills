@@ -70,7 +70,7 @@ themes gets one block per theme. A prop, plant or creature belongs only to the t
 **Interiors:** a cut-away room shows wall and floor thickness at the cut; windows show this world's outside; every light has a lamp.
 
 ## 4b. 2D lighting, depth & physics feel (never say "make it prettier" or "add physics")
-Adapted from the 3D `world-logic` spec (section 4d) and `Visual_Prompt_Guide_v4.pdf` (Chapter 14) for **what actually works in 2D** (Unity URP 2D, Godot 2D, Spine, pixel or hand-drawn). Name the concrete effect instead of vague adjectives.
+Adapted from the 3D `world-logic` spec (section 4d) and `the visual picture guide (PDF, not in this kit)` (Chapter 14) for **what actually works in 2D** (Unity URP 2D, Godot 2D, Spine, pixel or hand-drawn). Name the concrete effect instead of vague adjectives.
 
 **2D rendering, light & atmosphere (what carries over):**
 | Fault / goal | 2D technique to specify | Note / caveat |

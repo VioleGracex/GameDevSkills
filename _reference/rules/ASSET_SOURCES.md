@@ -1,6 +1,6 @@
 # Moved from CLAUDE.md on 2026-12-06
 
-> New projects: Fab, Mixamo, MetaHuman, AI-made and engine assets are allowed when the licence permits a commercial game (never shared as raw files). The non-AI and CC0-only lines here are for the games in `_reference/parsewave/games.txt`.
+> New projects: Fab, Mixamo, MetaHuman, AI-made and engine assets are allowed when the licence permits a commercial game (never shared as raw files). The non-AI and CC0-only lines here are for the games in `_reference/contract/games.txt`.
 
 ## Assets
 | Need | Free sources | Notes |

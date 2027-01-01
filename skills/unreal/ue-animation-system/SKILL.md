@@ -28,6 +28,7 @@ Identify the area from the request and the codebase. Ask only when two plausible
 | Linked anim layers, per-mode locomotion swapping | [Linked Anim Graphs and Layers](#linked-anim-graphs-and-layers) |
 | Root motion extraction and modes | [Root Motion](#root-motion) |
 | Motion matching, warping, IK Rig, Control Rig, deformers | [5.8 Animation Plugins](#58-animation-plugins) |
+| Upper body on a target while the legs run (lock-on, aim, guard, strike on the move) | Waist limit first: `D:/UnrealProjects/_reference/rules/ANIMATION_RULES.md`, "The waist has a limit" (chest against hips <= 45°, hips give, then chest, then head turns back) |
 
 ## AnimInstance and Proxy
 

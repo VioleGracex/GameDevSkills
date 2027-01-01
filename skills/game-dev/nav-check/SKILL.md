@@ -17,7 +17,7 @@ It works in 5.8 and 5.9 games, with or without a NavMesh, and with levels built 
 | Need | Option |
 |---|---|
 | The game opens on a title or story card | `--keys "Enter@2+SpaceBar@4"` (key @ second), or the game's own start flag in `--args "-MyFlag"` |
-| The game has no jump button | `--nojump`. Unreal characters have a jump speed even when no key jumps; without this, rails he can never climb come up as LEAVES (PriceOnYourHead, 28 Dec) |
+| The game has no jump button | `--nojump`. Unreal characters have a jump speed even when no key jumps; without this, rails he can never climb come up as LEAVES (ExampleGame, 28 Dec) |
 | Bots that hunt the player | `--rabbit 6`: every 6 s the player is put at a far spot bots should be able to reach, so the hunt crosses the whole level |
 | Many bots at once | `--bots 20`: 20 copies of the first bot. If the game mode must set bots up itself, use the game's own spawner or wave flag |
 | Bots that are not Characters | `--class PartOfClassName` |

@@ -1,6 +1,6 @@
 ---
 name: game-ui-craft
-description: "Game UI polish: HUD, menus, tooltips, micro-interactions."
+description: "UI guide: margins, spacing, theme, icons before words, HUD, menus. Load before any game UI."
 ---
 
 # Game UI Craft
@@ -52,7 +52,7 @@ Never put slow entrance animations on keyboard/gamepad-triggered toggles players
 
 - **Entrances & exits:** Strong **`ease-out`** (e.g., cubic-bezier `(0.23, 1, 0.32, 1)` or exponential out). Starts fast, settles cleanly, feels immediate. **Never use `ease-in` for UI entrances** — it delays initial motion and feels laggy.
 - **On-screen movement / reordering:** **`ease-in-out`** (`(0.77, 0, 0.175, 1)`).
-- **Progress / resource bars:** **`linear`** for continuous fills; for health/damage bars, snap the primary bar immediately and trail a delayed `ease-out` ghost bar behind it.
+- **Progress / resource bars:** **`linear`** for continuous fills; health and damage bars ease too, in 0.2 to 0.8 s, with an optional slower ghost bar behind (never a jump).
 
 ### 3. Concrete Micro-Interaction Rules
 
@@ -75,6 +75,14 @@ When reviewing existing game UI (screenshots, widget trees, or UI code), report 
 | `Pause menu fades in over 450ms (ease-in)` | `Instant or 90ms ease-out, input active on frame 1` | High-frequency toggle; ease-in feels laggy |
 | `Tooltip scales from 0 at screen center` | `Scale 0.95 → 1.0 + alpha from slot pivot (120ms)` | Feels anchored to the hovered item |
 | `Variable-width font on ammo counter` | `Tabular numerals + 1px dark outline` | Prevents horizontal jitter and preserves contrast over bright VFX |
+
+## Picture first, spacing and theme (person's rule, 30 Dec)
+Pictures of right and wrong: `the UI picture guide (PDF, not in this kit)` in the `game-ui-craft` skill. In `D:/UnrealProjects` the full text is `_reference/rules/UI_RULES.md`, and it wins over this skill.
+- **Picture first, few words:** every action, item, goal, upgrade and warning has its own picture with one or two words. Icon alone only for play, pause, close, sound, settings, heart, arrow. Upgrades show before and after with an arrow.
+- **Test:** hide all text for 3 seconds; prompts, goals and upgrades must still work. Icons differ as black shapes at 48 px.
+- **Spacing at 1920x1080:** only 8, 16, 24, 32, 48, 64. Card padding 24 on all sides, 32 between groups, 64 from the screen edge. Inside a group is always tighter than around it. One left edge per panel.
+- **Text:** at most four sizes, each at least 1.25 times the next one down, nothing under 28 px, 30% room for longer words.
+- **Theme:** two materials, one shape, one ornament, two fonts, four colours, all from the game's world. Hide the logo: if the UI fits another game, it is not done.
 
 ## Full description (for search)
 Anti-slop visual craft, layout hierarchy, and responsive micro-interaction principles for game UI (HUDs, menus, inventories, tooltips, dialogs, and pause screens) across Unreal (UMG/Slate/CommonUI), Unity (uGUI/UI Toolkit), Godot (Control), and Web/Canvas games. Use when designing, polishing, animating, or reviewing game interfaces so they feel crisp, cohesive, and free of generic AI UI slop.

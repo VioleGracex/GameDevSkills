@@ -1,8 +1,8 @@
 # Cape and cloak pipeline: a simulated cloth that plays as plain bones
 
-Built for **AuditorBelow** (Maren's hooded slate cloak, 10–14 Dec 2026). The person approved the result on 14 Dec ("done fixed gj").
+Built for **ExampleGame** (Maren's hooded slate cloak, 10–14 Dec 2026). The person approved the result on 14 Dec ("done fixed gj").
 The kit with every script, the mesh, textures and diagnosis tools is `_share/cape_cloth_kit.zip`.
-**On this PC:** AuditorBelow isn't here. Every script, the mesh, the clips, the textures and the shake tools are in `_library/CapeClothKit/` (`blender/`, `model/`, `textures/`, `unreal/`, `shake_tools/`). Copy the scripts into `<Game>/Tools/blender/` and adapt their names and paths. Blender is at `D:/steam/steamapps/common/Blender/blender.exe` and Unreal at `D:/Unreal/UE_5.8`. Run everything through heavy_lock.
+**On this PC:** ExampleGame isn't here. Every script, the mesh, the clips, the textures and the shake tools are in `_library/CapeClothKit/` (`blender/`, `model/`, `textures/`, `unreal/`, `shake_tools/`). Copy the scripts into `<Game>/Tools/blender/` and adapt their names and paths. Blender is at `D:/steam/steamapps/common/Blender/blender.exe` and Unreal at `D:/Unreal/UE_5.8`. Run everything through heavy_lock.
 
 Read this before making any cape, cloak, robe, long coat tail or hood on a rigged character.
 Load `game-clothes`, `human-anatomy` and `depth-fighting` with it.
@@ -12,7 +12,7 @@ Load `game-clothes`, `human-anatomy` and `depth-fighting` with it.
 - The game plays ordinary skinned bones: no Chaos cloth, no runtime simulation, no Animation Blueprint. It costs nothing at runtime, looks the same on every machine, and never explodes or tunnels.
 - The price: offline time, and cache discipline (below).
 
-## Pipeline (scripts in `AuditorBelow/Tools/blender/`)
+## Pipeline (scripts in `ExampleGame/Tools/blender/`)
 | Step | Script | What it does |
 |---|---|---|
 | 0. clip poses | `hero_build.py --poses` | Dumps every clip's bone matrices to `clip_poses.npz`. The cloak is fitted against these, so rerun it when any clip changes. |
@@ -27,8 +27,8 @@ Load `game-clothes`, `human-anatomy` and `depth-fighting` with it.
 
 **Run** (from the games root, always through the gate):
 ```
-python _tools/heavy_lock.py --game AuditorBelow -- "C:/Program Files/Blender Foundation/Blender 5.3/blender.exe" -b --factory-startup -P AuditorBelow/Tools/blender/hero_build.py -- [--clips] [--poses]
-AB_IMPORT=hero python _tools/heavy_lock.py --game AuditorBelow -- "E:/Unreal/UE_5.8/Engine/Binaries/Win64/UnrealEditor-Cmd.exe" <proj>/AuditorBelow.uproject -run=pythonscript -script=<proj>/Tools/ue_content.py -unattended -nosplash -nullrhi -nop4
+python _tools/heavy_lock.py --game ExampleGame -- "C:/Program Files/Blender Foundation/Blender 5.3/blender.exe" -b --factory-startup -P ExampleGame/Tools/blender/hero_build.py -- [--clips] [--poses]
+AB_IMPORT=hero python _tools/heavy_lock.py --game ExampleGame -- "E:/Unreal/UE_5.8/Engine/Binaries/Win64/UnrealEditor-Cmd.exe" <proj>/ExampleGame.uproject -run=pythonscript -script=<proj>/Tools/ue_content.py -unattended -nosplash -nullrhi -nop4
 ```
 
 ## Caches: read this before touching `cloak_sim.py`

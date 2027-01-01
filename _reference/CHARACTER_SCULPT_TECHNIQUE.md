@@ -1,6 +1,6 @@
-# Character sculpt technique: SDF body + shell fur (PipsPineconePicnic, 2026-11-22)
+# Character sculpt technique: SDF body + shell fur (ExampleGame, 2026-11-22)
 
-Read this before modelling any furry or soft character by script. For clothes, accessories and multi-part characters, read `_reference/rules/SDF_CLAY_PIPELINE.md` too: only the skin is one field, and every other part is its own mesh. Code: `PipsPineconePicnic/Tools/blender/`
+Read this before modelling any furry or soft character by script. For clothes, accessories and multi-part characters, read `_reference/rules/SDF_CLAY_PIPELINE.md` too: only the skin is one field, and every other part is its own mesh. Code: `ExampleGame/Tools/blender/`
 (`pip_design.py`, `pip4_sdf.py`, `build_pip_v4.py`, `pip3_paint.py`, `pip3_rig.py`).
 
 ## Why

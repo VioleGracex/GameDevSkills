@@ -8,7 +8,7 @@ description: "Physics hitches: debris, cloth, fluid and sleeping bodies (Unreal,
 Distilled from **UnhobbleX** (`https://github.com/villevu/UnhobbleX`, MIT — multithreaded CPU PhysX 2.x patcher + standalone physics playground). Use this skill when physics, debris, cloth, glass shards, fluid/particles, or raycast queries cause frame-time spikes, jitter, or CPU bottlenecks.
 
 > **Scope & legacy contract note:**
-> - **Unreal (`D:\UnrealProjects`)**: New projects use **UE 5.9** (`D:/Unreal/UE_5.9`, Chaos Physics) with no Parsewave contract. Only the 6 games in `D:\UnrealProjects\_reference\parsewave\games.txt` stay on UE 5.8 + contract rules. Never run white-box physics audits inside a black-box `/parsewave-review` video-only session.
+> - **Unreal (`D:\UnrealProjects`)**: New projects use **UE 5.9** (`D:/Unreal/UE_5.9`, Chaos Physics) with no contract contract. Only the 6 games in `D:\UnrealProjects\_reference\contract\games.txt` stay on UE 5.8 + contract rules. Never run white-box physics audits inside a black-box `/contract-review` video-only session.
 > - **Unity (`D:\UnityProjects`)**: Mostly **Unity 6** (`6000.3–6000.7`, PhysX 5 / Jobs / Burst), no contract rules.
 > - Heavy builds, benchmarks, and headless captures must still go through `python D:/UnrealProjects/_tools/heavy_lock.py --game <Project> -- <command>`.
 
@@ -63,7 +63,7 @@ Distilled from **UnhobbleX** (`https://github.com/villevu/UnhobbleX`, MIT — mu
 
 `scripts/physics_hook.py` is a pure-stdlib, fast (`<20 ms`), **non-blocking** advisory hook for Claude Code `UserPromptSubmit` / `PostToolUse` (`Edit|Write`):
 - Only emits a one-line reminder when a prompt or edited file touches physics, Chaos, PhysX, debris, cloth, fluid, ragdoll, particle budgets, or raycast queries.
-- Automatically detects `D:\UnrealProjects` vs `D:\UnityProjects` and notes legacy Parsewave contract status if the active project is listed in `D:\UnrealProjects\_reference\parsewave\games.txt`.
+- Automatically detects `D:\UnrealProjects` vs `D:\UnityProjects` and notes legacy contract contract status if the active project is listed in `D:\UnrealProjects\_reference\contract\games.txt`.
 - Always exits `0` and never blocks edits or interferes with `recording_hold.py`, `kanban_guard.py`, `anatomy_gate.py`, `v1_gate.py`, or `editor_ready.py`.
 
 ## Full description (for search)
